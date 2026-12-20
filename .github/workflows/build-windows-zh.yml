@@ -12,7 +12,7 @@ on:
       - arena/17f82e94-desktop
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   NODE_VERSION: 24.22.2
@@ -53,3 +53,14 @@ jobs:
             dist/bundle-size.json
             dist/bundle-hash.json
           if-no-files-found: error
+      - name: Publish release with installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=zh-cn-v4.0.2-beta1
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES --clobber
+          else
+            gh release create "$TAG" --title "GitHub Desktop 简体中文版 (4.0.2-beta1)" --prerelease --notes "全界面简体中文汉化的 GitHub Desktop Windows x64 安装包（Squirrel Setup.exe），由仓库构建方式（build:prod + Electron Forge/Squirrel）在 GitHub Actions 上构建。注意：本构建未嵌入 GitHub 官方 OAuth 客户端凭据，新用户浏览器登录可能不可用；已有登录令牌的用户可正常使用。安装时如遇 SmartScreen 提示，请选择“仍要运行”。" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES
+          fi
