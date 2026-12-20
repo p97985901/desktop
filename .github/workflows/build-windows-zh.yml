@@ -35,11 +35,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           arch: x64
           update-submodules: 'false'
-      - name: Install desktop-trampoline dependencies
-        shell: bash
-        run: |
-          cd vendor/desktop-trampoline
-          npm ci
       - name: Build production app
         run: npm run build:prod
       - name: Package Windows installer (Squirrel Setup.exe)
