@@ -13,7 +13,7 @@ const createPullRequestLabel = __DARWIN__ ? '创建拉取请求' : '创建拉取
 const showPullRequestLabel = __DARWIN__
   ? '在 GitHub 上查看拉取请求'
   : '在 GitHub 上查看拉取请求(&P)'
-const defaultBranchNameValue = __DARWIN__ ? 'Default Branch' : 'default branch'
+const defaultBranchNameValue = __DARWIN__ ? '默认分支' : '默认分支'
 const confirmRepositoryRemovalLabel = __DARWIN__ ? '移除…' : '删除(&R)…'
 const repositoryRemovalLabel = __DARWIN__ ? '移除' : '删除(&R)'
 const confirmStashAllChangesLabel = __DARWIN__
@@ -153,7 +153,7 @@ export function buildDefaultMenuTemplate({
       { role: 'undo', label: __DARWIN__ ? '撤销' : '撤销(&U)' },
       { role: 'redo', label: __DARWIN__ ? '重做' : '重做(&R)' },
       separator,
-      { role: 'cut', label: __DARWIN__ ? '剪切' : '剪切(&C)' },
+      { role: 'cut', label: __DARWIN__ ? '剪切' : '剪切(&T)' },
       { role: 'copy', label: __DARWIN__ ? '复制' : '复制(&C)' },
       { role: 'paste', label: __DARWIN__ ? '粘贴' : '粘贴(&P)' },
       {
@@ -222,7 +222,7 @@ export function buildDefaultMenuTemplate({
       {
         label: __DARWIN__
           ? `${isChangesFilterVisible ? '隐藏' : '显示'} 显示更改筛选器`
-          : `${isChangesFilterVisible ? '隐藏' : '显示'} 切换&更改筛选器`,
+          : `${isChangesFilterVisible ? '隐藏' : '显示'} 切换更改筛选器(&G)`,
         id: 'toggle-changes-filter',
         accelerator: 'CmdOrCtrl+L',
         click: emit('toggle-changes-filter'),
@@ -334,8 +334,8 @@ export function buildDefaultMenuTemplate({
       },
       {
         label: __DARWIN__
-          ? `在以下程序中打开 ${selectedShell ?? 'Shell'}`
-          : `在以下程序中打开 ${selectedShell ?? 'shell'}`,
+          ? `在以下程序中打开 ${selectedShell ?? '终端'}`
+          : `在以下程序中打开 ${selectedShell ?? '终端'}`,
         id: 'open-in-shell',
         accelerator: 'Ctrl+`',
         click: emit('open-in-shell'),
@@ -352,8 +352,8 @@ export function buildDefaultMenuTemplate({
       },
       {
         label: __DARWIN__
-          ? `在以下程序中打开 ${selectedExternalEditor ?? 'External Editor'}`
-          : `在以下程序中打开 ${selectedExternalEditor ?? 'external editor'}`,
+          ? `在以下程序中打开 ${selectedExternalEditor ?? '外部编辑器'}`
+          : `在以下程序中打开 ${selectedExternalEditor ?? '外部编辑器'}`,
         id: 'open-external-editor',
         accelerator: 'CmdOrCtrl+Shift+A',
         click: emit('open-external-editor'),
@@ -457,7 +457,7 @@ export function buildDefaultMenuTemplate({
       click: emit('squash-and-merge-branch'),
     },
     {
-      label: __DARWIN__ ? '变基当前分支…' : '变基当前分支(&R)…',
+      label: __DARWIN__ ? '变基当前分支…' : '变基当前分支(&E)…',
       id: 'rebase-branch',
       accelerator: 'CmdOrCtrl+Shift+E',
       click: emit('rebase-branch'),
@@ -598,22 +598,22 @@ function getPushLabel(
   askForConfirmationOnForcePush: boolean
 ): string {
   if (!isForcePushForCurrentRepository) {
-    return __DARWIN__ ? 'Push' : 'P&ush'
+    return __DARWIN__ ? '推送' : '推送(&U)'
   }
 
   if (askForConfirmationOnForcePush) {
-    return __DARWIN__ ? 'Force Push…' : 'Force P&ush…'
+    return __DARWIN__ ? '强制推送…' : '强制推送…(&U)'
   }
 
-  return __DARWIN__ ? 'Force Push' : 'Force P&ush'
+  return __DARWIN__ ? '强制推送' : '强制推送(&U)'
 }
 
 function getStashedChangesLabel(isStashedChangesVisible: boolean): string {
   if (isStashedChangesVisible) {
-    return __DARWIN__ ? 'Hide Stashed Changes' : 'H&ide stashed changes'
+    return __DARWIN__ ? '隐藏贮藏的更改' : '隐藏贮藏的更改(&D)'
   }
 
-  return __DARWIN__ ? 'Show Stashed Changes' : 'Sho&w stashed changes'
+  return __DARWIN__ ? '显示贮藏的更改' : '显示贮藏的更改(&W)'
 }
 
 type ClickHandler = (

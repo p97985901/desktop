@@ -1570,19 +1570,16 @@ export class SideBySideDiff extends React.Component<
     let type = ''
 
     if (rangeType === DiffRangeType.Additions) {
-      type = __DARWIN__ ? 'Added' : 'added'
+      type = '新增'
     } else if (rangeType === DiffRangeType.Deletions) {
-      type = __DARWIN__ ? 'Removed' : 'removed'
+      type = '删除'
     } else if (rangeType === DiffRangeType.Mixed) {
-      type = __DARWIN__ ? 'Modified' : 'modified'
+      type = '修改'
     } else {
       assertNever(rangeType, `Invalid range type: ${rangeType}`)
     }
 
-    const plural = numLines > 1 ? 's' : ''
-    return __DARWIN__
-      ? `丢弃 ${type} 行${plural}${suffix}`
-      : `丢弃 ${type} 行${plural}${suffix}`
+    return __DARWIN__ ? `丢弃${type}行${suffix}` : `丢弃${type}行${suffix}`
   }
 
   private onDiscardChanges(startLine: number, endLine: number = startLine) {

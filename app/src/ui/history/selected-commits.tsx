@@ -383,7 +383,7 @@ export class SelectedCommits extends React.Component<
 
     const canOpenWithDefaultProgram = getDefaultFileAction(fullPath) === 'open'
     const openInExternalEditor = externalEditorLabel
-      ? `Open in ${externalEditorLabel}`
+      ? `在 ${externalEditorLabel} 中打开`
       : DefaultEditorLabel
 
     const items: IMenuItem[] = [

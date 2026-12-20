@@ -40,10 +40,10 @@ export const generateRepositoryListContextMenu = (
   const github =
     repository instanceof Repository && repository.gitHubRepository != null
   const openInExternalEditor = config.externalEditorLabel
-    ? `Open in ${config.externalEditorLabel}`
+    ? `在 ${config.externalEditorLabel} 中打开`
     : DefaultEditorLabel
   const openInShell = config.shellLabel
-    ? `Open in ${config.shellLabel}`
+    ? `在 ${config.shellLabel} 中打开`
     : DefaultShellLabel
 
   const items: ReadonlyArray<IMenuItem> = [
@@ -99,10 +99,10 @@ const buildAliasMenuItems = (
     return []
   }
 
-  const verb = repository.alias == null ? 'Create' : 'Change'
+  const verb = repository.alias == null ? '创建' : '更改'
   const items: Array<IMenuItem> = [
     {
-      label: __DARWIN__ ? `${verb} 别名：` : `${verb} 别名`,
+      label: __DARWIN__ ? `${verb}别名：` : `${verb}别名`,
       action: () => config.onChangeRepositoryAlias(repository),
     },
   ]

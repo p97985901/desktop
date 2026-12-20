@@ -28,12 +28,12 @@ export class ChangeRepositoryAlias extends React.Component<
 
   public render() {
     const repository = this.props.repository
-    const verb = repository.alias === null ? 'Create' : 'Change'
+    const verb = repository.alias === null ? '创建' : '更改'
 
     return (
       <Dialog
         id="change-repository-alias"
-        title={__DARWIN__ ? `${verb} 仓库别名` : `${verb} 仓库别名`}
+        title={__DARWIN__ ? `${verb}仓库别名` : `${verb}仓库别名`}
         ariaDescribedBy="change-repository-alias-description"
         onDismissed={this.props.onDismissed}
         onSubmit={this.changeAlias}
@@ -56,7 +56,7 @@ export class ChangeRepositoryAlias extends React.Component<
 
         <DialogFooter>
           <OkCancelButtonGroup
-            okButtonText={__DARWIN__ ? `${verb} 别名：` : `${verb} 别名`}
+            okButtonText={__DARWIN__ ? `${verb}别名：` : `${verb}别名`}
             okButtonDisabled={this.state.newAlias.length === 0}
           />
         </DialogFooter>

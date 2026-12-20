@@ -2,9 +2,10 @@ name: Build Windows 汉化安装包
 
 # 使用仓库自身的构建方式（npm run build:prod + npm run package，
 # 即 Electron Forge + Squirrel）在 Windows runner 上生成安装包。
-# RELEASE_CHANNEL=development 是为了跳过需要 Azure 代码签名的
-# 可发布渠道签名路径（与本地无证书构建一致）；NODE_ENV 仍为
-# production，产品名与安装包命名不变。
+# RELEASE_CHANNEL=zh-cn 是自定义渠道：不在 isPublishable() 的
+# production/beta/test 之列，因此跳过需要 Azure 代码签名的路径；
+# 同时 __DEV__ 为 false，构建中不会包含仅开发构建才启用的菜单校验
+# 与测试菜单。NODE_ENV 仍为 production，产品名与安装包命名不变。
 on:
   workflow_dispatch:
   push:
@@ -23,7 +24,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      RELEASE_CHANNEL: development
+      RELEASE_CHANNEL: zh-cn
       TARGET_ARCH: x64
       npm_config_arch: x64
     steps:
@@ -58,9 +59,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG=zh-cn-v4.0.2-beta1
+          TAG=zh-cn-v4.0.2-beta2
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES --clobber
           else
-            gh release create "$TAG" --title "GitHub Desktop 简体中文版 (4.0.2-beta1)" --prerelease --notes "全界面简体中文汉化的 GitHub Desktop Windows x64 安装包（Squirrel Setup.exe），由仓库构建方式（build:prod + Electron Forge/Squirrel）在 GitHub Actions 上构建。注意：本构建未嵌入 GitHub 官方 OAuth 客户端凭据，新用户浏览器登录可能不可用；已有登录令牌的用户可正常使用。安装时如遇 SmartScreen 提示，请选择“仍要运行”。" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES
+            gh release create "$TAG" --title "GitHub Desktop 简体中文版 (4.0.2-beta1，菜单访问键修复版)" --prerelease --notes "全界面简体中文汉化的 GitHub Desktop Windows x64 安装包（Squirrel Setup.exe），由仓库构建方式（build:prod + Electron Forge/Squirrel）在 GitHub Actions 上构建。此版本修复了上一版本因菜单访问键重复（例如编辑菜单中剪切与复制同为 &C）导致的启动崩溃，并全面排查了主菜单各子菜单与上下文菜单的访问键。注意：本构建未嵌入 GitHub 官方 OAuth 客户端凭据，新用户浏览器登录可能不可用；已有登录令牌的用户可正常使用。安装时如遇 SmartScreen 提示，请选择“仍要运行”。" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES
           fi
