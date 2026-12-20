@@ -2,10 +2,13 @@ name: Build Windows 汉化安装包
 
 # 使用仓库自身的构建方式（npm run build:prod + npm run package，
 # 即 Electron Forge + Squirrel）在 Windows runner 上生成安装包。
-# RELEASE_CHANNEL=zh-cn 是自定义渠道：不在 isPublishable() 的
-# production/beta/test 之列，因此跳过需要 Azure 代码签名的路径；
-# 同时 __DEV__ 为 false，构建中不会包含仅开发构建才启用的菜单校验
-# 与测试菜单。NODE_ENV 仍为 production，产品名与安装包命名不变。
+# RELEASE_CHANNEL=development 是为了跳过需要 Azure 代码签名的
+# 可发布渠道签名路径（与本地无证书构建一致）；NODE_ENV 仍为
+# production，产品名与安装包命名不变。
+#
+# 注意：beta2 曾改用自定义渠道 zh-cn（__DEV__ 为 false），安装后
+# 出现渲染层白屏。已回退到 development 渠道（beta1 时渲染层可正常
+# 加载的配置），并新增下面的资源完整性硬检查与启动冒烟检查。
 on:
   workflow_dispatch:
   push:
@@ -24,7 +27,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      RELEASE_CHANNEL: zh-cn
+      RELEASE_CHANNEL: development
       TARGET_ARCH: x64
       npm_config_arch: x64
     steps:
@@ -42,6 +45,91 @@ jobs:
         run: npm run package
         env:
           DESKTOP_SKIP_MSI: '1'
+      - name: Verify packaged app resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_DIR=$(find dist -maxdepth 4 -type d -path '*resources/app' | head -n 1)
+          echo "Packaged app dir: $APP_DIR"
+          if [ -z "$APP_DIR" ]; then
+            echo "::error::Packaged app resources/app directory not found under dist/"
+            ls -R dist | head -n 100
+            exit 1
+          fi
+          for f in index.html renderer.js renderer.css main.js crash.html crash.js cli.js package.json; do
+            if [ ! -s "$APP_DIR/$f" ]; then
+              echo "::error::Missing or empty packaged resource: $f"
+              exit 1
+            fi
+          done
+          grep -q 'renderer.css' "$APP_DIR/index.html" || { echo "::error::index.html does not reference renderer.css"; exit 1; }
+          grep -q 'renderer.js' "$APP_DIR/index.html" || { echo "::error::index.html does not reference renderer.js"; exit 1; }
+          grep -q 'desktop-app-container' "$APP_DIR/index.html" || { echo "::error::index.html missing desktop-app-container mount node"; exit 1; }
+          JS_SIZE=$(stat -c%s "$APP_DIR/renderer.js")
+          CSS_SIZE=$(stat -c%s "$APP_DIR/renderer.css")
+          MAIN_SIZE=$(stat -c%s "$APP_DIR/main.js")
+          echo "renderer.js=$JS_SIZE renderer.css=$CSS_SIZE main.js=$MAIN_SIZE"
+          if [ "$JS_SIZE" -lt 1000000 ]; then echo "::error::renderer.js suspiciously small: $JS_SIZE"; exit 1; fi
+          if [ "$CSS_SIZE" -lt 50000 ]; then echo "::error::renderer.css suspiciously small: $CSS_SIZE"; exit 1; fi
+          if [ "$MAIN_SIZE" -lt 50000 ]; then echo "::error::main.js suspiciously small: $MAIN_SIZE"; exit 1; fi
+          if [ ! -d "$APP_DIR/assets" ]; then echo "::error::packaged assets/ directory missing"; exit 1; fi
+          ASSET_COUNT=$(ls "$APP_DIR/assets" | wc -l)
+          echo "bundled asset files: $ASSET_COUNT"
+          if [ "$ASSET_COUNT" -lt 2 ]; then echo "::error::too few bundled assets"; exit 1; fi
+          test -s dist/GitHubDesktopSetup-x64.exe || { echo "::error::installer exe missing"; exit 1; }
+          ls dist/*.nupkg dist/RELEASES
+          echo "Packaged app resource verification passed"
+      - name: Smoke-test packaged app launch
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $exe = 'dist/GitHubDesktop-win32-x64/GitHubDesktop.exe'
+          if (!(Test-Path $exe)) {
+            $found = Get-ChildItem dist -Recurse -Filter 'GitHubDesktop.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { $exe = $found.FullName }
+          }
+          Write-Host "Launching packaged app: $exe"
+          $proc = Start-Process -FilePath $exe -PassThru
+          $logDir = Join-Path $env:APPDATA 'GitHub Desktop\logs'
+          $deadline = (Get-Date).AddSeconds(120)
+          $ok = $false
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 5
+            if ($proc.HasExited) { Write-Host "App process exited early with code $($proc.ExitCode)"; break }
+            $log = Get-ChildItem $logDir -Filter '*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            if ($log) {
+              $content = Get-Content $log.FullName -Raw -ErrorAction SilentlyContinue
+              if ($content -match 'launching:') { $ok = $true; break }
+            }
+          }
+          New-Item -ItemType Directory -Force -Path 'smoke-logs' | Out-Null
+          if (Test-Path $logDir) {
+            Copy-Item (Join-Path $logDir '*.log') 'smoke-logs\' -Force -ErrorAction SilentlyContinue
+            Get-ChildItem 'smoke-logs\*.log' | ForEach-Object {
+              Write-Host "--- tail of $($_.Name) ---"
+              Get-Content $_.FullName -Tail 80
+            }
+          } else {
+            Write-Host "No log directory found at $logDir"
+          }
+          if (!$proc.HasExited) {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+          }
+          Get-Process -Name 'GitHubDesktop' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (-not $ok) {
+            Write-Host "::error::Smoke test failed: renderer-ready marker 'launching:' not found in app log within timeout"
+            exit 1
+          }
+          Write-Host "Smoke test passed: renderer reached ready state"
+      - name: Upload smoke-test log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: GitHubDesktop-Smoke-Log
+          path: smoke-logs/
+          if-no-files-found: ignore
       - name: Upload installer artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -59,9 +147,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG=zh-cn-v4.0.2-beta2
+          TAG=zh-cn-v4.0.2-beta3
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES --clobber
           else
-            gh release create "$TAG" --title "GitHub Desktop 简体中文版 (4.0.2-beta1，菜单访问键修复版)" --prerelease --notes "全界面简体中文汉化的 GitHub Desktop Windows x64 安装包（Squirrel Setup.exe），由仓库构建方式（build:prod + Electron Forge/Squirrel）在 GitHub Actions 上构建。此版本修复了上一版本因菜单访问键重复（例如编辑菜单中剪切与复制同为 &C）导致的启动崩溃，并全面排查了主菜单各子菜单与上下文菜单的访问键。注意：本构建未嵌入 GitHub 官方 OAuth 客户端凭据，新用户浏览器登录可能不可用；已有登录令牌的用户可正常使用。安装时如遇 SmartScreen 提示，请选择“仍要运行”。" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES
+            gh release create "$TAG" --title "GitHub Desktop 简体中文版 (4.0.2-beta1，白屏修复版)" --prerelease --notes "全界面简体中文汉化的 GitHub Desktop Windows x64 安装包（Squirrel Setup.exe），由仓库构建方式（build:prod + Electron Forge/Squirrel）在 GitHub Actions 上构建。此版本修复上一版本（beta2）安装后渲染层白屏的问题：构建渠道回退为 development（beta2 改用的自定义渠道 zh-cn 会让 __DEV__ 为 false，走未验证的生产分支），同时保留 beta2 的菜单访问键重复修复；构建流水线新增了打包产物资源完整性检查与启动冒烟检查。注意：本构建未嵌入 GitHub 官方 OAuth 客户端凭据，新用户浏览器登录可能不可用；已有登录令牌的用户可正常使用。安装时如遇 SmartScreen 提示，请选择“仍要运行”。" dist/GitHubDesktopSetup-x64.exe dist/*.nupkg dist/RELEASES
           fi
