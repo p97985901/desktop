@@ -254,8 +254,8 @@ export class CICheckRunPopover extends React.PureComponent<
     return (
       <div className="loading-check-runs">
         <img src={BlankSlateImage} className="blankslate-image" alt="" />
-        <div className="title">Stand By</div>
-        <div className="call-to-action">Check runs incoming!</div>
+        <div className="title">待命</div>
+        <div className="call-to-action">检查运行即将到来！</div>
       </div>
     )
   }
@@ -290,11 +290,11 @@ export class CICheckRunPopover extends React.PureComponent<
 
     const valueMap = getCheckStatusCountMap(checkRuns)
 
-    const ariaLabel = `Completeness indicator. ${
+    const ariaLabel = `完整性指示器。 ${
       valueMap.get(APICheckStatus.Completed) ?? 0
-    } completed, ${valueMap.get(APICheckStatus.InProgress) ?? 0} in progress, ${
+    } 已完成， ${valueMap.get(APICheckStatus.InProgress) ?? 0} 正在进行中， ${
       valueMap.get(APICheckStatus.Queued) ?? 0
-    } queued.`
+    } 已排队。`
 
     return <Donut ariaLabel={ariaLabel} valueMap={valueMap} />
   }
@@ -307,18 +307,16 @@ export class CICheckRunPopover extends React.PureComponent<
   ): JSX.Element {
     switch (true) {
       case loading:
-        return <>Checks Summary</>
+        return <>检查摘要</>
       case somePendingNoFailures:
-        return (
-          <span className="pending">Some checks haven't completed yet</span>
-        )
+        return <span className="pending">部分检查尚未完成</span>
       case allFailure:
-        return <span className="failure">All checks have failed</span>
+        return <span className="failure">全部检查均已失败</span>
       case allSuccess:
-        return <>All checks have passed</>
+        return <>全部检查均已通过</>
     }
 
-    return <span className="failure">Some checks were not successful</span>
+    return <span className="failure">部分检查未成功</span>
   }
 
   private renderHeader = (): JSX.Element => {

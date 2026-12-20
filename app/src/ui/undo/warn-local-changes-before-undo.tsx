@@ -38,7 +38,7 @@ export class WarnLocalChangesBeforeUndo extends React.Component<
   }
 
   public render() {
-    const title = __DARWIN__ ? 'Undo Commit' : 'Undo commit'
+    const title = __DARWIN__ ? '撤销提交' : '撤销提交'
 
     return (
       <Dialog
@@ -54,7 +54,7 @@ export class WarnLocalChangesBeforeUndo extends React.Component<
       >
         {this.getWarningDialog()}
         <DialogFooter>
-          <OkCancelButtonGroup destructive={true} okButtonText="Continue" />
+          <OkCancelButtonGroup destructive={true} okButtonText="继续" />
         </DialogFooter>
       </Dialog>
     )
@@ -67,12 +67,11 @@ export class WarnLocalChangesBeforeUndo extends React.Component<
     return (
       <DialogContent>
         <Row id="undo-warning-message">
-          You have changes in progress. Undoing the commit might result in some
-          of these changes being lost. Do you want to continue anyway?
+          您有进行中的更改。撤销此提交可能导致部分更改丢失。仍要继续吗？
         </Row>
         <Row>
           <Checkbox
-            label="Do not show this message again"
+            label="不再显示此消息"
             value={
               this.state.confirmUndoCommit
                 ? CheckboxValue.Off
@@ -90,27 +89,21 @@ export class WarnLocalChangesBeforeUndo extends React.Component<
       return (
         <DialogContent>
           <p>{this.getMergeCommitUndoWarningText()}</p>
-          <p>Do you want to continue anyway?</p>
+          <p>仍要继续吗？</p>
         </DialogContent>
       )
     }
     return (
       <DialogContent>
-        <p>
-          You have changes in progress. Undoing the merge commit might result in
-          some of these changes being lost.
-        </p>
+        <p>您有进行中的更改。撤销合并提交可能导致部分更改丢失。</p>
         <p>{this.getMergeCommitUndoWarningText()}</p>
-        <p>Do you want to continue anyway?</p>
+        <p>仍要继续吗？</p>
       </DialogContent>
     )
   }
 
   private getMergeCommitUndoWarningText() {
-    return `Undoing a merge commit will apply the changes from the merge into
-    your working directory, and committing again will create an entirely new
-    commit. This means you will lose the merge commit and, as a result, commits
-    from the merged branch could disappear from this branch.`
+    return `撤销合并提交将把合并的更改应用到您的工作目录，再次提交将创建一个全新的提交。这意味着您将丢失合并提交，因此已合并分支的提交可能会从此分支上消失。`
   }
 
   private onSubmit = async () => {

@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'fs/promises'
 const GitDescriptionPath = '.git/description'
 
 export const DefaultGitDescription =
-  "Unnamed repository; edit this file 'description' to name the repository.\n"
+  '未命名仓库；编辑此文件 ‘description’ 为仓库命名。 '
 
 /** Get the repository's description from the .git/description file. */
 export async function getGitDescription(

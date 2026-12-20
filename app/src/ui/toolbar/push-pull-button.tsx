@@ -110,7 +110,7 @@ interface IPushPullButtonProps {
   readonly onDropdownStateChanged: (state: DropdownState) => void
 }
 
-type ActionInProgress = 'push' | 'pull' | 'fetch' | 'force push'
+type ActionInProgress = 'push' | 'pull' | 'fetch' | '强制推送'
 
 interface IPushPullButtonState {
   readonly screenReaderStateMessage: string | null
@@ -161,11 +161,11 @@ function renderLastFetched(lastFetched: Date | null): JSX.Element | string {
   if (lastFetched) {
     return (
       <span>
-        Last fetched <RelativeTime date={lastFetched} />
+        上次获取时间 <RelativeTime date={lastFetched} />
       </span>
     )
   } else {
-    return 'Never fetched'
+    return '从未获取'
   }
 }
 
@@ -215,7 +215,7 @@ export class PushPullButton extends React.Component<
     if (progressComplete) {
       this.setState({
         screenReaderStateMessage: `${
-          this.state.actionInProgress ?? 'Pull, push, or fetch'
+          this.state.actionInProgress ?? '拉取、推送或获取'
         } complete`,
         actionInProgress: null,
       })
@@ -260,7 +260,7 @@ export class PushPullButton extends React.Component<
       buttonClassName: 'push-pull-button',
       style: ToolbarButtonStyle.Subtitle,
       dropdownStyle: ToolbarDropdownStyle.MultiOption,
-      ariaLabel: 'Push, pull, fetch options',
+      ariaLabel: '推送、拉取、获取选项',
       dropdownState: this.props.isDropdownOpen ? 'open' : 'closed',
       enableFocusTrap: this.props.enableFocusTrap,
       onDropdownStateChanged: this.props.onDropdownStateChanged,
@@ -348,7 +348,7 @@ export class PushPullButton extends React.Component<
     this.setScreenReaderStateMessageFocus()
     this.props.dispatcher.confirmOrForcePush(this.props.repository)
 
-    this.setState({ actionInProgress: 'force push' })
+    this.setState({ actionInProgress: '强制推送' })
   }
 
   private pull = () => {
@@ -410,7 +410,7 @@ export class PushPullButton extends React.Component<
           onResize={this.onResize}
           maximumWidth={this.props.pushPullButtonWidth.max}
           minimumWidth={this.props.pushPullButtonWidth.min}
-          description="Push pull button"
+          description="推送拉取按钮"
         >
           {this.renderButton()}
           <span id="push-pull-button-state">
@@ -427,8 +427,8 @@ export class PushPullButton extends React.Component<
         <ToolbarButton
           {...this.defaultButtonProps()}
           icon={octicons.gitCommit}
-          title="Local commit run"
-          description="Finish or cancel before syncing"
+          title="本地提交运行"
+          description="完成或取消前才能同步"
           disabled={true}
         />
       )
@@ -528,8 +528,8 @@ export class PushPullButton extends React.Component<
     return (
       <ToolbarButton
         {...this.defaultButtonProps()}
-        title="Publish repository"
-        description="Publish this repository to GitHub"
+        title="发布仓库"
+        description="将此仓库发布到 GitHub"
         className="push-pull-button"
         icon={octicons.upload}
         style={ToolbarButtonStyle.Subtitle}
@@ -539,14 +539,12 @@ export class PushPullButton extends React.Component<
   }
 
   private detachedHeadButton(rebaseInProgress: boolean) {
-    const description = rebaseInProgress
-      ? 'Rebase in progress'
-      : 'Cannot publish detached HEAD'
+    const description = rebaseInProgress ? '变基进行中' : '无法发布游离 HEAD'
 
     return (
       <ToolbarButton
         {...this.defaultButtonProps()}
-        title="Publish branch"
+        title="发布分支"
         description={description}
         icon={octicons.upload}
         disabled={true}
@@ -560,8 +558,8 @@ export class PushPullButton extends React.Component<
     shouldNudge: boolean
   ) {
     const description = isGitHub
-      ? 'Publish this branch to GitHub'
-      : 'Publish this branch to the remote'
+      ? '将此分支发布到 GitHub'
+      : '将此分支发布到远程'
 
     const className = classNames(
       this.defaultDropdownProps().className,
@@ -574,7 +572,7 @@ export class PushPullButton extends React.Component<
     return (
       <ToolbarDropdown
         {...this.defaultDropdownProps()}
-        title="Publish branch"
+        title="发布分支"
         description={description}
         icon={octicons.upload}
         onClick={onClick}
@@ -591,7 +589,7 @@ export class PushPullButton extends React.Component<
     lastFetched: Date | null,
     onClick: () => void
   ) {
-    const title = `Fetch ${remoteName}`
+    const title = `获取 ${remoteName}`
     return (
       <ToolbarButton
         {...this.defaultButtonProps()}
@@ -613,8 +611,8 @@ export class PushPullButton extends React.Component<
     onClick: () => void
   ) {
     const title = pullWithRebase
-      ? `Pull ${remoteName} with rebase`
-      : `Pull ${remoteName}`
+      ? `拉取 ${remoteName} （使用变基）`
+      : `拉取 ${remoteName}`
 
     const dropdownItemTypes = [DropdownItemType.Fetch]
 
@@ -650,7 +648,7 @@ export class PushPullButton extends React.Component<
     return (
       <ToolbarDropdown
         {...this.defaultDropdownProps()}
-        title={`Push ${remoteName}`}
+        title={`推送 ${remoteName}`}
         description={renderLastFetched(lastFetched)}
         icon={octicons.arrowUp}
         onClick={onClick}
@@ -673,7 +671,7 @@ export class PushPullButton extends React.Component<
     return (
       <ToolbarDropdown
         {...this.defaultDropdownProps()}
-        title={`Force push ${remoteName}`}
+        title={`强制推送到 ${remoteName}`}
         description={renderLastFetched(lastFetched)}
         icon={forcePushIcon}
         onClick={onClick}

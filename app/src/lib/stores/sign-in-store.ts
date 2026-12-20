@@ -258,9 +258,7 @@ export class SignInStore extends TypedBaseStore<SignInState | null> {
 
     if (currentState?.kind !== SignInStep.Authentication) {
       const stepText = currentState ? currentState.kind : 'null'
-      return fatalError(
-        `Sign in step '${stepText}' not compatible with browser authentication`
-      )
+      return fatalError(`登录步骤 ‘’${stepText}’与浏览器身份验证不兼容`)
     }
 
     const authenticatingState = { ...currentState, loading: true }
@@ -397,9 +395,9 @@ export class SignInStore extends TypedBaseStore<SignInState | null> {
         account.login.toLowerCase() !== expectedLogin.toLowerCase()
       ) {
         throw new Error(
-          `Please sign in as ${expectedLogin} on ${
+          `请登录为 ${expectedLogin} （位于 ${
             new URL(getHTMLURL(endpoint)).host
-          }. The browser signed in to a different account.`
+          }。浏览器登录的是其他帐户。`
         )
       }
       const stored = await this.accountStore.addAccount(account, credential)
@@ -410,9 +408,7 @@ export class SignInStore extends TypedBaseStore<SignInState | null> {
         return
       }
       if (stored === null) {
-        throw new Error(
-          'Unable to save your GitHub credentials. Please try signing in again.'
-        )
+        throw new Error('无法保存您的 GitHub 凭据。请重新登录。')
       }
       oauthState.onAuthCompleted(stored)
     } catch (e) {
@@ -465,9 +461,7 @@ export class SignInStore extends TypedBaseStore<SignInState | null> {
 
     if (currentState?.kind !== SignInStep.EndpointEntry) {
       const stepText = currentState ? currentState.kind : 'null'
-      return fatalError(
-        `Sign in step '${stepText}' not compatible with endpoint entry`
-      )
+      return fatalError(`登录步骤 ‘’${stepText}’与端点条目不兼容`)
     }
 
     /**
@@ -488,11 +482,11 @@ export class SignInStore extends TypedBaseStore<SignInState | null> {
       let error = e
       if (e.name === InvalidURLErrorName) {
         error = new Error(
-          `The GitHub Enterprise instance address doesn't appear to be a valid URL. We're expecting something like https://example.ghe.com.`
+          `GitHub Enterprise 实例地址似乎不是有效的 URL。我们期望类似 https://example.ghe.com 的地址。`
         )
       } else if (e.name === InvalidProtocolErrorName) {
         error = new Error(
-          'Unsupported protocol. Only https is supported when authenticating with GitHub Enterprise instances.'
+          '不支持的协议。使用 GitHub Enterprise 实例进行身份验证时仅支持 https。'
         )
       }
 

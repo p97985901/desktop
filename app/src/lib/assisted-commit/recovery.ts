@@ -69,7 +69,7 @@ export function createAssistedCommitRecovery(
       const failure = ownedError
         ? new AggregateError(
             [state.error, error],
-            'Desktop could not present the settled assisted commit error'
+            'Desktop 无法呈现已结算的辅助提交错误'
           )
         : new Error(
             'Desktop could not present the settled assisted commit changes',
@@ -254,17 +254,13 @@ export function createAssistedCommitRecovery(
       const previousError = state.error.underlyingError
       const baseError =
         previousError instanceof AggregateError &&
-        previousError.message ===
-          'Assisted commit recovery still needs attention' &&
+        previousError.message === '辅助提交恢复仍需处理' &&
         previousError.errors.length > 0
           ? previousError.errors[0]
           : state.error
       owner.fail(
         run,
-        new AggregateError(
-          [baseError, error],
-          'Assisted commit recovery still needs attention'
-        ),
+        new AggregateError([baseError, error], '辅助提交恢复仍需处理'),
         run.recoveryCapability !== undefined || run.cleanupPending
           ? 'recovery'
           : 'refresh',
@@ -370,7 +366,7 @@ export function createAssistedCommitRecovery(
         } catch (selectionError) {
           error = new AggregateError(
             [originalError, selectionError],
-            'Selected files changed before the assisted run could start'
+            '辅助运行开始前所选文件已更改'
           )
           uncapturedSelectionFailed = true
         }
@@ -397,7 +393,7 @@ export function createAssistedCommitRecovery(
           run.recovery = getAssistedCommitRecovery(recoveryError)
           error = new AggregateError(
             [originalError, recoveryError],
-            'Assisted commit failed and recovery needs attention'
+            '辅助提交失败，需要处理恢复问题'
           )
         }
       } else {
@@ -434,7 +430,7 @@ export function createAssistedCommitRecovery(
           reconciliationFailed = true
           error = new AggregateError(
             [error, refreshError],
-            'Assisted commit stopped, but Desktop could not refresh the changes'
+            '辅助提交已停止，但 Desktop 无法刷新更改'
           )
         }
       }

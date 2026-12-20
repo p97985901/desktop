@@ -88,11 +88,11 @@ export function getNoResultsMessage(
   }
 
   if (filters.isIncludedInCommit) {
-    activeFilters.push('Included in commit')
+    activeFilters.push('已包含在提交中')
   }
 
   if (filters.isExcludedFromCommit) {
-    activeFilters.push('Excluded from commit')
+    activeFilters.push('已从提交中排除')
   }
 
   if (filters.isNewFile) {
@@ -100,11 +100,11 @@ export function getNoResultsMessage(
   }
 
   if (filters.isModifiedFile) {
-    activeFilters.push('Modified files')
+    activeFilters.push('已修改文件')
   }
 
   if (filters.isDeletedFile) {
-    activeFilters.push('Deleted files')
+    activeFilters.push('已删除文件')
   }
 
   if (activeFilters.length === 0) {
@@ -122,7 +122,7 @@ export function getNoResultsMessage(
     const otherFilters = activeFilters.slice(0, -1)
     filterList = `${otherFilters.join(', ')}, and ${lastFilter}`
   }
-  return `Sorry, I can't find any changed files matching the following filters: ${filterList}`
+  return `抱歉，找不到符合以下筛选条件的已更改文件： ${filterList}`
 }
 
 /**

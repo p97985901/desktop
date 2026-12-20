@@ -25,19 +25,16 @@ export class CopilotAppNotFoundDialog extends React.Component<ICopilotAppNotFoun
       >
         <DialogContent>
           <p>
-            Couldn't find the GitHub Copilot App on your machine. Experience
-            agent-driven development built natively on GitHub by{' '}
+            在您的机器上找不到 GitHub Copilot 应用。通过以下方式，体验原生构建在
+            GitHub 上的智能体驱动开发：{' '}
             <LinkButton uri={copilotAppMarketingUrl}>
-              downloading GitHub Copilot
+              下载 GitHub Copilot
             </LinkButton>
             .
           </p>
           <p>
-            Already installed it? Let us know where in{' '}
-            <LinkButton onClick={this.onShowPreferences}>
-              Preferences
-            </LinkButton>
-            .
+            已经安装了？告诉我们登录界面的位置——{' '}
+            <LinkButton onClick={this.onShowPreferences}>偏好设置</LinkButton>.
           </p>
         </DialogContent>
         <DefaultDialogFooter />

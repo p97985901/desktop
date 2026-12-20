@@ -71,10 +71,10 @@ export class ChangedFile extends React.Component<IChangedFileProps, {}> {
 
     const includedText =
       this.props.include === true
-        ? 'included'
+        ? '已包含'
         : this.props.include === undefined
-        ? 'partially included'
-        : 'not included'
+        ? '部分包含'
+        : '未包含'
 
     const pathScreenReaderMessage = `${path} ${mapStatus(
       status

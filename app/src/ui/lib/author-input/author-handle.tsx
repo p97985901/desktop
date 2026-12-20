@@ -62,9 +62,7 @@ export class AuthorHandle extends React.Component<IAuthorHandleProps> {
 
   private getAriaLabel() {
     const { author } = this.props
-    const instruction = this.props.readOnly
-      ? ''
-      : 'press backspace or delete to remove'
+    const instruction = this.props.readOnly ? '' : '按退格或删除键移除'
     if (isKnownAuthor(author)) {
       return `${getFullTextForAuthor(author)}${
         instruction ? ` ${instruction}` : ''
@@ -96,8 +94,8 @@ export class AuthorHandle extends React.Component<IAuthorHandleProps> {
     }
 
     return author.state === 'error'
-      ? `Could not find user with username ${author.username}`
-      : `Searching for @${author.username}`
+      ? `找不到用户名为以下的用户 ${author.username}`
+      : `正在搜索 @${author.username}`
   }
 
   private getTabIndex() {
@@ -155,7 +153,7 @@ export class AuthorHandle extends React.Component<IAuthorHandleProps> {
           onClick={this.onRemoveClick}
           tabIndex={-1}
           disabled={this.props.readOnly}
-          aria-label={`Remove ${getDisplayTextForAuthor(author)}`}
+          aria-label={`移除 ${getDisplayTextForAuthor(author)}`}
         >
           <Octicon className="delete" symbol={octicons.x} />
         </button>

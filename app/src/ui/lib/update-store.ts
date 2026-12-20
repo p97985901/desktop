@@ -229,7 +229,7 @@ class UpdateStore {
     try {
       url = new URL(__UPDATES_URL__)
     } catch (e) {
-      log.error('Error parsing updates url', e)
+      log.error('解析更新 URL 时出错', e)
       return __UPDATES_URL__
     }
 
@@ -292,7 +292,7 @@ class UpdateStore {
         this.emitDidChange()
       }
     } catch (e) {
-      log.error('Error updating priority update status', e)
+      log.error('更新优先级更新状态时出错', e)
     }
   }
 

@@ -46,13 +46,13 @@ export class Acknowledgements extends React.Component<
     const path = Path.join(await getAppPath(), 'static', 'licenses.json')
     Fs.readFile(path, 'utf8', (err, data) => {
       if (err) {
-        log.error('Error loading licenses', err)
+        log.error('加载许可证出错', err)
         return
       }
 
       const parsed = JSON.parse(data)
       if (!parsed) {
-        log.warn(`Couldn't parse licenses!`)
+        log.warn(`无法解析许可证！`)
         return
       }
 
@@ -86,7 +86,7 @@ export class Acknowledgements extends React.Component<
       } else if (license.license) {
         licenseText = `License: ${license.license}`
       } else {
-        licenseText = 'Unknown license'
+        licenseText = '未知许可证'
       }
 
       const nameHeader = <h2 key={`${key}-header`}>{nameElement}</h2>
@@ -115,21 +115,21 @@ export class Acknowledgements extends React.Component<
     return (
       <Dialog
         id="acknowledgements"
-        title="License and Open Source Notices"
+        title="许可证与开源声明"
         onSubmit={this.props.onDismissed}
         onDismissed={this.props.onDismissed}
       >
         <DialogContent>
           <p>
-            <LinkButton uri={WebsiteURL}>GitHub Desktop</LinkButton> is an open
-            source project published under the MIT License. You can view the
-            source code and contribute to this project on{' '}
+            <LinkButton uri={WebsiteURL}>GitHub Desktop</LinkButton>{' '}
+            是一个开源项目，采用 MIT
+            许可证发布。您可以在以下位置查看源代码并为该项目贡献：{' '}
             <LinkButton uri={RepositoryURL}>GitHub</LinkButton>.
           </p>
 
           {desktopLicense}
 
-          <p>GitHub Desktop also distributes these libraries:</p>
+          <p>GitHub Desktop 还分发以下库：</p>
 
           {licenses ? this.renderLicenses(licenses) : <Loading />}
         </DialogContent>

@@ -14,7 +14,7 @@ export function parseFilesToBeOverwritten(errorMessage: string) {
     } else {
       if (
         line.startsWith('error:') &&
-        line.includes('files would be overwritten') &&
+        line.includes('个文件将被覆盖') &&
         line.endsWith(':')
       ) {
         inFilesList = true

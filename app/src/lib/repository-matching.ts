@@ -130,9 +130,7 @@ export async function chooseAccountForRemoteRepository(
   }
   const match = accessible.find(match => isSameAccount(match.account, selected))
   if (match === undefined) {
-    throw new Error(
-      `The account @${selected.login} can't access ${owner}/${name}.`
-    )
+    throw new Error(`帐户 @${selected.login} 无法访问 ${owner}/${name}.`)
   }
   return match
 }

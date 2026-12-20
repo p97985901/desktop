@@ -2,7 +2,7 @@ import { MultiCommitOperationKind } from '../../models/multi-commit-operation'
 import { BaseRebase } from './base-rebase'
 
 export abstract class Squash extends BaseRebase {
-  protected conflictDialogOperationPrefix = 'squashing commits on'
+  protected conflictDialogOperationPrefix = '正在压缩以下分支的提交：'
   protected rebaseKind = MultiCommitOperationKind.Squash
 
   protected onBeginOperation = () => {

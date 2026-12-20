@@ -65,7 +65,7 @@ export class InstallingUpdate extends React.Component<IInstallingUpdateProps> {
     return (
       <Dialog
         id="installing-update"
-        title={__DARWIN__ ? 'Installing Update…' : 'Installing update…'}
+        title={__DARWIN__ ? '正在安装更新…' : '正在安装更新…'}
         loading={true}
         onSubmit={this.props.onDismissed}
         backdropDismissable={false}
@@ -74,13 +74,12 @@ export class InstallingUpdate extends React.Component<IInstallingUpdateProps> {
       >
         <DialogContent>
           <Row className="updating-message">
-            Do not close GitHub Desktop while the update is in progress. Closing
-            now may break your installation.
+            更新进行期间请不要关闭 GitHub Desktop。现在关闭可能会损坏您的安装。
           </Row>
         </DialogContent>
         <DialogFooter>
           <OkCancelButtonGroup
-            okButtonText={__DARWIN__ ? 'Quit Anyway' : 'Quit anyway'}
+            okButtonText={__DARWIN__ ? '仍然退出' : '仍然退出'}
             onOkButtonClick={this.onQuitAnywayButtonClicked}
             onCancelButtonClick={this.props.onDismissed}
             destructive={true}

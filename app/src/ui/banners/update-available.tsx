@@ -37,7 +37,7 @@ export class UpdateAvailable extends React.Component<IUpdateAvailableProps> {
     return (
       <Banner
         id="update-available"
-        className={this.props.prioritizeUpdate ? 'priority' : undefined}
+        className={this.props.prioritizeUpdate ? '优先' : undefined}
         dismissable={!this.props.prioritizeUpdate}
         onDismissed={this.onDismissed}
       >
@@ -73,13 +73,10 @@ export class UpdateAvailable extends React.Component<IUpdateAvailableProps> {
     if (this.props.isX64ToARM64ImmediateAutoUpdate) {
       return (
         <span onSubmit={this.updateNow}>
-          An optimized version of GitHub Desktop is available for your{' '}
-          {__DARWIN__ ? 'Apple silicon' : 'Arm64'} machine and will be installed
-          at the next launch or{' '}
-          <LinkButton onClick={this.updateNow}>
-            restart GitHub Desktop
-          </LinkButton>{' '}
-          now.
+          适用于您设备的 GitHub Desktop 优化版本已推出，适用于{' '}
+          {__DARWIN__ ? 'Apple 芯片' : 'Arm64'} 设备，将在下次启动时安装，或立即{' '}
+          <LinkButton onClick={this.updateNow}>重启 GitHub Desktop</LinkButton>{' '}
+          立即安装。
         </span>
       )
     }
@@ -87,7 +84,7 @@ export class UpdateAvailable extends React.Component<IUpdateAvailableProps> {
     if (this.props.isUpdateShowcaseVisible) {
       const version =
         this.props.newReleases !== null && this.props.newReleases.length > 0
-          ? ` with GitHub Desktop ${this.props.newReleases[0].latestVersion}`
+          ? ` （使用 GitHub Desktop） ${this.props.newReleases[0].latestVersion}`
           : ''
 
       return (
@@ -99,10 +96,10 @@ export class UpdateAvailable extends React.Component<IUpdateAvailableProps> {
               emoji={this.props.emoji}
             />
           </span>
-          Exciting new features have been added{version}. See{' '}
-          <LinkButton onClick={this.showReleaseNotes}>what's new</LinkButton> or{' '}
+          新增了令人兴奋的新功能{version}。请参阅{' '}
+          <LinkButton onClick={this.showReleaseNotes}>新功能</LinkButton> 或{' '}
           <LinkButton onClick={this.dismissUpdateShowCaseVisibility}>
-            dismiss
+            忽略
           </LinkButton>
           .
         </span>
@@ -112,30 +109,26 @@ export class UpdateAvailable extends React.Component<IUpdateAvailableProps> {
     if (this.props.prioritizeUpdate) {
       return (
         <span onSubmit={this.updateNow}>
-          This version of GitHub Desktop is missing{' '}
+          此版本的 GitHub Desktop 缺少{' '}
           {this.props.prioritizeUpdateInfoUrl ? (
             <LinkButton uri={this.props.prioritizeUpdateInfoUrl}>
-              important updates
+              重要更新
             </LinkButton>
           ) : (
-            'important updates'
+            '重要更新'
           )}
-          . Please{' '}
-          <LinkButton onClick={this.updateNow}>
-            restart GitHub Desktop
-          </LinkButton>{' '}
-          now to install pending updates.
+          。请{' '}
+          <LinkButton onClick={this.updateNow}>重启 GitHub Desktop</LinkButton>{' '}
+          立即安装待处理更新。
         </span>
       )
     }
 
     return (
       <span onSubmit={this.updateNow}>
-        An updated version of GitHub Desktop is available and will be installed
-        at the next launch. See{' '}
-        <LinkButton onClick={this.showReleaseNotes}>what's new</LinkButton> or{' '}
-        <LinkButton onClick={this.updateNow}>restart GitHub Desktop</LinkButton>
-        .
+        GitHub Desktop 新版本已推出，将在下次启动时安装。参阅{' '}
+        <LinkButton onClick={this.showReleaseNotes}>新功能</LinkButton> 或{' '}
+        <LinkButton onClick={this.updateNow}>重启 GitHub Desktop</LinkButton>.
       </span>
     )
   }

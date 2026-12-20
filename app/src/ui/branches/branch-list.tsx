@@ -241,7 +241,7 @@ export class BranchList extends React.Component<
           x.forEach(({ date }, i) => commitDateCache.set(missing[i], date))
           this.populateCommitDates()
         })
-        .catch(e => log.error(`Failed to populate commit dates`, e))
+        .catch(e => log.error(`填充提交日期失败`, e))
     }
   }
 
@@ -334,12 +334,12 @@ export class BranchList extends React.Component<
     return (
       <div className="branches-list-item-tooltip list-item-tooltip">
         <div>
-          <div className="label">Full Name: </div>
+          <div className="label">全名： </div>
           {name}
         </div>
         {absoluteDate && (
           <div>
-            <div className="label">Last Modified: </div>
+            <div className="label">上次修改时间： </div>
             {absoluteDate}
           </div>
         )}
@@ -382,11 +382,11 @@ export class BranchList extends React.Component<
 
   private getGroupLabel(identifier: BranchGroupIdentifier) {
     if (identifier === 'default') {
-      return __DARWIN__ ? 'Default Branch' : 'Default branch'
+      return __DARWIN__ ? '默认分支' : '默认分支'
     } else if (identifier === 'recent') {
-      return __DARWIN__ ? 'Recent Branches' : 'Recent branches'
+      return __DARWIN__ ? '最近分支' : '最近分支'
     } else if (identifier === 'other') {
-      return __DARWIN__ ? 'Other Branches' : 'Other branches'
+      return __DARWIN__ ? '其他分支' : '其他分支'
     } else {
       return assertNever(identifier, `Unknown identifier: ${identifier}`)
     }
@@ -405,7 +405,7 @@ export class BranchList extends React.Component<
   private onRenderNewButton = () => {
     return this.props.canCreateNewBranch ? (
       <Button className="new-branch-button" onClick={this.onCreateNewBranch}>
-        {__DARWIN__ ? 'New Branch' : 'New branch'}
+        {__DARWIN__ ? '新建分支' : '新建分支'}
       </Button>
     ) : null
   }

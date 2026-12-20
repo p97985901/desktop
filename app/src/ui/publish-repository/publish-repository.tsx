@@ -126,7 +126,7 @@ export class PublishRepository extends React.Component<
     const options = new Array<JSX.Element>()
     options.push(
       <option value={-1} key={-1}>
-        None
+        无
       </option>
     )
 
@@ -147,7 +147,7 @@ export class PublishRepository extends React.Component<
 
     return (
       <Select
-        label="Organization"
+        label="组织"
         value={selectedIndex.toString()}
         onChange={this.onOrgChange}
       >
@@ -171,7 +171,7 @@ export class PublishRepository extends React.Component<
 
         <Row>
           <TextBox
-            label="Name"
+            label="名称"
             value={this.name}
             onValueChanged={this.onNameChange}
           />
@@ -181,7 +181,7 @@ export class PublishRepository extends React.Component<
 
         <Row>
           <TextBox
-            label="Description"
+            label="描述"
             value={this.props.settings.description}
             onValueChanged={this.onDescriptionChange}
           />
@@ -194,7 +194,7 @@ export class PublishRepository extends React.Component<
               checked={this.props.settings.private}
               onChange={this.onPrivateChange}
             />
-            Keep this code private
+            使此代码保持私有
           </label>
         </Row>
 
@@ -212,7 +212,7 @@ export class PublishRepository extends React.Component<
     return (
       <Row className="warning-helper-text">
         <Octicon symbol={octicons.alert} />
-        Will be created as {sanitizedName}
+        将创建为 {sanitizedName}
       </Row>
     )
   }

@@ -199,15 +199,15 @@ export class CommitMessageAvatar extends React.Component<
     let ariaLabel = ''
     switch (warningType) {
       case 'none':
-        ariaLabel = 'View commit author information'
+        ariaLabel = '查看提交作者信息'
         break
 
       case 'misattribution':
-        ariaLabel = 'Commit may be misattributed. View warning.'
+        ariaLabel = '此提交可能被错误归属。查看警告。'
         break
 
       case 'disallowedEmail':
-        ariaLabel = 'Email address is disallowed. View warning.'
+        ariaLabel = '邮箱地址不被允许。查看警告。'
         break
     }
 
@@ -287,14 +287,12 @@ export class CommitMessageAvatar extends React.Component<
     if (this.props.managedAccount !== undefined) {
       return (
         <>
-          <p>Email: {this.props.email}</p>
+          <p>邮箱： {this.props.email}</p>
           {this.renderManagedIdentityInfo()}
           <Row className="button-row">
             <OkCancelButtonGroup
               className="managed-identity-actions"
-              okButtonText={
-                __DARWIN__ ? 'Edit Account Identity' : 'Edit account identity'
-              }
+              okButtonText={__DARWIN__ ? '编辑帐户身份' : '编辑帐户身份'}
               onOkButtonClick={this.onOpenGitSettings}
               onCancelButtonClick={this.onIgnoreClick}
             />
@@ -306,27 +304,24 @@ export class CommitMessageAvatar extends React.Component<
     const { isGitConfigLocal } = this.state
 
     const location = isGitConfigLocal ? 'local' : 'global'
-    const locationDesc = isGitConfigLocal ? 'for your repository' : ''
+    const locationDesc = isGitConfigLocal ? '（适用于您的仓库）' : ''
     const settingsName = __DARWIN__ ? 'settings' : 'options'
-    const settings = isGitConfigLocal
-      ? 'repository settings'
-      : `git ${settingsName}`
-    const buttonText = __DARWIN__ ? 'Open Git Settings' : 'Open git settings'
+    const settings = isGitConfigLocal ? '仓库设置' : `git ${settingsName}`
+    const buttonText = __DARWIN__ ? '打开 Git 设置' : '打开 Git 设置'
 
     return (
       <>
-        <p>{user && user.name && `Email: ${user.email}`}</p>
+        <p>{user && user.name && `邮箱： ${user.email}`}</p>
 
         <p>
-          You can update your {location} git configuration {locationDesc} in
-          your {settings}.
+          您可以更新您的 {location} Git 配置 {locationDesc} 在你的 {settings}.
         </p>
 
         {!isGitConfigLocal && (
           <p className="secondary-text">
-            You can also set an email local to this repository from the{' '}
+            您也可以从以下位置为此仓库设置本地邮箱：{' '}
             <LinkButton onClick={this.onRepositorySettingsClick}>
-              repository settings
+              仓库设置中
             </LinkButton>
             .
           </p>
@@ -345,13 +340,13 @@ export class CommitMessageAvatar extends React.Component<
   private renderWarningPopover() {
     const { warningType, emailRuleFailures } = this.props
 
-    const updateEmailTitle = __DARWIN__ ? 'Update Email' : 'Update email'
+    const updateEmailTitle = __DARWIN__ ? '更新邮箱' : '更新邮箱'
 
     const sharedHeader = (
       <>
         {this.props.managedAccount === undefined
-          ? 'The email in your global Git config ('
-          : "The email in your account's managed commit identity ("}
+          ? '您的全局 Git 配置中的邮箱（'
+          : '您的帐户托管提交身份中的邮箱（'}
         <span className="git-email">{this.props.email}</span>)
       </>
     )
@@ -363,7 +358,7 @@ export class CommitMessageAvatar extends React.Component<
         {hasEmails && (
           <Row>
             <Select
-              label="Your Account Emails"
+              label="您的帐户邮箱"
               value={this.state.accountEmail}
               onChange={this.onSelectedGitHubEmailChange}
             >
@@ -380,10 +375,9 @@ export class CommitMessageAvatar extends React.Component<
         ) : (
           <Row>
             <div className="secondary-text">
-              You can{hasEmails ? ' also' : ''} choose an email local to this
-              repository from the{' '}
+              您可以{hasEmails ? ' 也' : ''} 从以下位置选择此仓库的本地邮箱：{' '}
               <LinkButton onClick={this.onRepositorySettingsClick}>
-                repository settings
+                仓库设置中
               </LinkButton>
               .
             </div>
@@ -391,7 +385,7 @@ export class CommitMessageAvatar extends React.Component<
         )}
         <Row className="button-row">
           <Button onClick={this.onIgnoreClick} type="button">
-            Ignore
+            忽略
           </Button>
           {hasEmails && (
             <Button onClick={this.onUpdateEmailClick} type="submit">
@@ -416,13 +410,13 @@ export class CommitMessageAvatar extends React.Component<
         <>
           <Row>
             <div>
-              {sharedHeader} doesn't match your GitHub{accountTypeSuffix}{' '}
-              account{userName}.{' '}
+              {sharedHeader} 与您的 GitHub 不匹配{accountTypeSuffix} 帐户
+              {userName}.{' '}
               <LinkButton
-                ariaLabel="Learn more about commit attribution"
+                ariaLabel="了解提交归属"
                 uri="https://docs.github.com/en/github/committing-changes-to-your-project/why-are-my-commits-linked-to-the-wrong-user"
               >
-                Learn more
+                了解更多
               </LinkButton>
             </div>
           </Row>
@@ -459,22 +453,21 @@ export class CommitMessageAvatar extends React.Component<
     return (
       <>
         <p>
-          GitHub Desktop uses the saved identity for this repository's assigned
-          account @{account.login} on {getFriendlyEndpoint(account.endpoint)}.
+          GitHub Desktop 使用为此仓库分配的帐户 @ 保存的身份，{account.login} 在{' '}
+          {getFriendlyEndpoint(account.endpoint)}.
         </p>
         {this.props.managedAccountSignedOut && (
           <p>
-            This account is signed out. GitHub Desktop continues using the saved
-            identity. Sign in to check whether this email is attributed to this
-            account on GitHub.
+            此帐户已退出登录。GitHub Desktop
+            继续使用已保存的身份。登录以检查该邮箱在 GitHub 上是否归属于此帐户。
           </p>
         )}
         <p className="secondary-text">
-          Edit this identity in{' '}
+          在此处编辑该身份：{' '}
           <LinkButton onClick={this.onOpenGitSettings}>
-            {__DARWIN__ ? 'Preferences' : 'Options'} &gt; Git
+            {__DARWIN__ ? '偏好设置' : '选项'} &gt; Git
           </LinkButton>
-          . Changes also apply to other repositories assigned to this account.
+          。此更改也适用于分配给此帐户的其他仓库。
         </p>
       </>
     )
@@ -484,7 +477,7 @@ export class CommitMessageAvatar extends React.Component<
     const { user } = this.props
 
     if (user === undefined) {
-      return 'Unknown user'
+      return '未知用户'
     }
 
     const { name, email } = user
@@ -492,12 +485,12 @@ export class CommitMessageAvatar extends React.Component<
     if (name) {
       return (
         <>
-          Committing as <strong>{name}</strong>
+          提交者身份为 <strong>{name}</strong>
         </>
       )
     }
 
-    return <>Committing with {email}</>
+    return <>共同提交者为 {email}</>
   }
 
   private renderPopover() {
@@ -506,11 +499,11 @@ export class CommitMessageAvatar extends React.Component<
     let header: string | JSX.Element | undefined = ''
     switch (this.props.warningType) {
       case 'misattribution':
-        header = 'This commit will be misattributed'
+        header = '此提交将被错误归属'
         break
 
       case 'disallowedEmail':
-        header = 'This email address is disallowed'
+        header = '此邮箱地址不被允许'
         break
 
       default:

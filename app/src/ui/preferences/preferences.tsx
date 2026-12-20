@@ -393,7 +393,7 @@ export class Preferences extends React.Component<
     return (
       <Dialog
         id="preferences"
-        title={__DARWIN__ ? 'Settings' : 'Options'}
+        title={__DARWIN__ ? '设置' : '选项'}
         onDismissed={this.onCancel}
         onSubmit={this.onSave}
       >
@@ -406,11 +406,11 @@ export class Preferences extends React.Component<
           >
             <span id={this.getTabId(PreferencesTab.Accounts)}>
               <Octicon className="icon" symbol={octicons.home} />
-              Accounts
+              帐户
             </span>
             <span id={this.getTabId(PreferencesTab.Integrations)}>
               <Octicon className="icon" symbol={octicons.person} />
-              Integrations
+              集成
             </span>
             <span id={this.getTabId(PreferencesTab.Copilot)}>
               <Octicon className="icon" symbol={octicons.copilot} />
@@ -422,23 +422,23 @@ export class Preferences extends React.Component<
             </span>
             <span id={this.getTabId(PreferencesTab.Appearance)}>
               <Octicon className="icon" symbol={octicons.paintbrush} />
-              Appearance
+              外观
             </span>
             <span id={this.getTabId(PreferencesTab.Notifications)}>
               <Octicon className="icon" symbol={octicons.bell} />
-              Notifications
+              通知
             </span>
             <span id={this.getTabId(PreferencesTab.Prompts)}>
               <Octicon className="icon" symbol={octicons.question} />
-              Prompts
+              提示
             </span>
             <span id={this.getTabId(PreferencesTab.Advanced)}>
               <Octicon className="icon" symbol={octicons.gear} />
-              Advanced
+              高级
             </span>
             <span id={this.getTabId(PreferencesTab.Accessibility)}>
               <Octicon className="icon" symbol={octicons.accessibility} />
-              Accessibility
+              无障碍
             </span>
           </TabBar>
 
@@ -1025,7 +1025,7 @@ export class Preferences extends React.Component<
     return (
       <DialogFooter>
         <OkCancelButtonGroup
-          okButtonText="Save"
+          okButtonText="保存"
           okButtonDisabled={hasDisabledError}
         />
       </DialogFooter>
@@ -1085,8 +1085,8 @@ export class Preferences extends React.Component<
       this.setState({
         selectedIndex: PreferencesTab.Integrations,
         copilotAppPathError: __DARWIN__
-          ? 'Choose the GitHub Copilot application (.app).'
-          : 'Choose the GitHub Copilot executable (github.exe).',
+          ? '选择 GitHub Copilot 应用（.app）。'
+          : '选择 GitHub Copilot 可执行文件 (github.exe)。',
       })
       return
     }

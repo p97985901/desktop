@@ -90,11 +90,11 @@ export class MergeChooseBranchDialog extends React.Component<
     )
     const squashPrefix =
       this.props.operation === MultiCommitOperationKind.Squash
-        ? 'Squash and '
+        ? '压缩并 '
         : null
     return (
       <>
-        {squashPrefix}Merge into <strong>{truncatedName}</strong>
+        {squashPrefix}合并到 <strong>{truncatedName}</strong>
       </>
     )
   }
@@ -107,7 +107,7 @@ export class MergeChooseBranchDialog extends React.Component<
       currentBranch,
       branch
     ).catch<MergeTreeResult>(e => {
-      log.error('Failed determining mergeability', e)
+      log.error('确定可合并性失败', e)
       return { kind: ComputedAction.Clean }
     })
 
@@ -172,7 +172,7 @@ export class MergeChooseBranchDialog extends React.Component<
   }
 
   private renderLoadingMergeMessage() {
-    return <>Checking for ability to merge automatically...</>
+    return <>正在检查是否可自动合并…</>
   }
 
   private renderCleanMergeMessage(
@@ -185,7 +185,7 @@ export class MergeChooseBranchDialog extends React.Component<
         <React.Fragment>
           <strong>{currentBranch.name}</strong>
           {` `}
-          is already up to date with <strong>{branch.name}</strong>
+          与以下分支已是最新： <strong>{branch.name}</strong>
         </React.Fragment>
       )
     }
@@ -193,22 +193,18 @@ export class MergeChooseBranchDialog extends React.Component<
     const pluralized = commitCount === 1 ? 'commit' : 'commits'
     return (
       <React.Fragment>
-        This will merge
+        这将合并
         <strong>{` ${formatNumber(commitCount)} ${pluralized}`}</strong>
-        {` from `}
+        {` 来自 `}
         <strong>{branch.name}</strong>
-        {` into `}
+        {` 合并到 `}
         <strong>{currentBranch.name}</strong>
       </React.Fragment>
     )
   }
 
   private renderInvalidMergeMessage() {
-    return (
-      <React.Fragment>
-        Unable to merge unrelated histories in this repository
-      </React.Fragment>
-    )
+    return <React.Fragment>无法在此仓库合并无关的历史</React.Fragment>
   }
 
   private renderConflictedMergeMessage(
@@ -219,11 +215,11 @@ export class MergeChooseBranchDialog extends React.Component<
     const pluralized = count === 1 ? 'file' : 'files'
     return (
       <React.Fragment>
-        There will be
-        <strong>{` ${formatNumber(count)} conflicted ${pluralized}`}</strong>
-        {` when merging `}
+        将会有
+        <strong>{` ${formatNumber(count)} 冲突的 ${pluralized}`}</strong>
+        {` （合并时来自） `}
         <strong>{branch.name}</strong>
-        {` into `}
+        {` 合并到 `}
         <strong>{currentBranch.name}</strong>
       </React.Fragment>
     )

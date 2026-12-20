@@ -50,13 +50,11 @@ export class LocalChangesOverwrittenDialog extends React.Component<
 
   public render() {
     const overwrittenText =
-      this.props.files.length > 0
-        ? ' The following files would be overwritten:'
-        : null
+      this.props.files.length > 0 ? ' 以下文件将被覆盖：' : null
 
     return (
       <Dialog
-        title="Error"
+        title="错误"
         id="local-changes-overwritten"
         loading={this.state.stashing}
         disabled={this.state.stashing}
@@ -69,8 +67,8 @@ export class LocalChangesOverwrittenDialog extends React.Component<
         <DialogContent>
           <div id="local-changes-error-description">
             <p>
-              Unable to {this.getRetryActionName()} when changes are present on
-              your branch.{overwrittenText}
+              无法 {this.getRetryActionName()} 当您的分支上有更改时。
+              {overwrittenText}
             </p>
             {this.renderFiles()}
             {this.renderStashText()}
@@ -113,7 +111,7 @@ export class LocalChangesOverwrittenDialog extends React.Component<
       return null
     }
 
-    return <p>You can stash your changes now and recover them afterwards.</p>
+    return <p>您现在可以贮藏更改，之后再恢复它们。</p>
   }
 
   private renderFooter() {
@@ -124,13 +122,9 @@ export class LocalChangesOverwrittenDialog extends React.Component<
     return (
       <DialogFooter>
         <OkCancelButtonGroup
-          okButtonText={
-            __DARWIN__
-              ? 'Stash Changes and Continue'
-              : 'Stash changes and continue'
-          }
-          okButtonTitle="This will create a stash with your current changes. You can recover them by restoring the stash afterwards."
-          cancelButtonText="Close"
+          okButtonText={__DARWIN__ ? '贮藏更改并继续' : '贮藏更改并继续'}
+          okButtonTitle="这将创建包含您当前更改的贮藏。之后您可以通过恢复该贮藏来找回它们。"
+          cancelButtonText="关闭"
         />
       </DialogFooter>
     )
@@ -184,30 +178,30 @@ export class LocalChangesOverwrittenDialog extends React.Component<
   private getRetryActionName() {
     switch (this.props.retryAction.type) {
       case RetryActionType.Checkout:
-        return 'checkout'
+        return '检出'
       case RetryActionType.Pull:
-        return 'pull'
+        return '拉取'
       case RetryActionType.Merge:
-        return 'merge'
+        return '合并'
       case RetryActionType.Rebase:
-        return 'rebase'
+        return '变基'
       case RetryActionType.Clone:
-        return 'clone'
+        return '克隆'
       case RetryActionType.Fetch:
-        return 'fetch'
+        return '获取'
       case RetryActionType.Push:
-        return 'push'
+        return '推送'
       case RetryActionType.CherryPick:
       case RetryActionType.CreateBranchForCherryPick:
-        return 'cherry-pick'
+        return '摘取'
       case RetryActionType.Squash:
-        return 'squash'
+        return '压缩'
       case RetryActionType.Reorder:
-        return 'reorder'
+        return '重新排序'
       case RetryActionType.DiscardChanges:
-        return 'discard changes'
+        return '丢弃更改'
       case RetryActionType.PopStash:
-        return 'restore stashed changes'
+        return '恢复贮藏的更改'
       default:
         assertNever(
           this.props.retryAction,

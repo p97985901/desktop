@@ -1457,7 +1457,7 @@ export class SectionList extends React.Component<
       sendNonFatalException(
         'invalidListSelection',
         new Error(
-          `Invalid selected rows that contained a negative number passed to SectionList component. This will cause keyboard navigation and focus problems.`
+          `传递给 SectionList 组件的选中行包含负数，将导致键盘导航和焦点问题。`
         )
       )
     }

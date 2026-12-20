@@ -16,9 +16,9 @@ export class CherryPickUndone extends React.Component<
     const pluralized = countCherryPicked === 1 ? 'commit' : 'commits'
     return (
       <SuccessBanner timeout={5000} onDismissed={onDismissed}>
-        Cherry-pick undone. Successfully removed the {countCherryPicked}
-        {' copied '}
-        {pluralized} from <strong>{targetBranchName}</strong>.
+        摘取已撤销。已成功移除 {countCherryPicked}
+        {' 已复制 '}
+        {pluralized} 来自 <strong>{targetBranchName}</strong>.
       </SuccessBanner>
     )
   }

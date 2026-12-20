@@ -200,10 +200,7 @@ export class AssistedCommitReaders {
         state.kind === 'error'
           ? assistedCommitErrorCauses(state.error).includes(error)
             ? state.error
-            : new AggregateError(
-                [state.error, error],
-                'Assisted commit selection refresh failed'
-              )
+            : new AggregateError([state.error, error], '辅助提交选择刷新失败')
           : error
       run.selectionReadError = cause
       this.state.fail(run, cause, 'refresh', true, false)
@@ -312,7 +309,7 @@ export class AssistedCommitReaders {
       } catch (notificationError) {
         throw new AggregateError(
           [metadata, notificationError],
-          'Desktop could not present the deferred History error'
+          'Desktop 无法呈现延迟的历史错误'
         )
       }
       return metadata

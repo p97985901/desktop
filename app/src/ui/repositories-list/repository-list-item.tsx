@@ -136,11 +136,11 @@ const renderAheadBehindIndicator = (aheadBehind: IAheadBehind) => {
   }
 
   const aheadBehindTooltip =
-    'The currently checked out branch is' +
-    (behind ? ` ${commitGrammar(behind)} behind ` : '') +
-    (behind && ahead ? 'and' : '') +
-    (ahead ? ` ${commitGrammar(ahead)} ahead of ` : '') +
-    'its tracked branch.'
+    '当前检出的分支' +
+    (behind ? ` ${commitGrammar(behind)} 落后于 ` : '') +
+    (behind && ahead ? '和' : '') +
+    (ahead ? ` ${commitGrammar(ahead)} 领先于 ` : '') +
+    '其跟踪分支。'
 
   return (
     <TooltippedContent
@@ -159,7 +159,7 @@ const renderChangesIndicator = () => {
   return (
     <TooltippedContent
       className="change-indicator-wrapper"
-      tooltip="There are uncommitted changes in this repository"
+      tooltip="此仓库有未提交的更改"
       disabled={enableAccessibleListToolTips()}
     >
       <Octicon symbol={octicons.dotFill} />

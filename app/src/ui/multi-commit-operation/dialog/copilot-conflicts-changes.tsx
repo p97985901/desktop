@@ -179,7 +179,7 @@ export class CopilotConflictsChanges extends React.Component<
           })
         }
       } catch (e) {
-        log.error('Failed to compute resolution diff', e)
+        log.error('计算解决方案差异失败', e)
         if (this.mounted && requestId === this.diffRequestId) {
           this.setState({ diff: null, fileContents: null, diffError: true })
         }
@@ -223,7 +223,7 @@ export class CopilotConflictsChanges extends React.Component<
         })
       }
     } catch (e) {
-      log.error('Failed to compute resolution diff', e)
+      log.error('计算解决方案差异失败', e)
       if (this.mounted && requestId === this.diffRequestId) {
         this.setState({ diff: null, fileContents: null, diffError: true })
       }
@@ -328,16 +328,16 @@ export class CopilotConflictsChanges extends React.Component<
     path: string
   ): string | undefined {
     if (choice === 'ours') {
-      return `Using changes from ${this.props.ourBranch ?? 'current branch'}`
+      return `使用以下版本的更改： ${this.props.ourBranch ?? '当前分支'}`
     }
     if (choice === 'theirs') {
-      return `Using changes from ${this.props.theirBranch ?? 'incoming branch'}`
+      return `使用以下版本的更改： ${this.props.theirBranch ?? '传入分支'}`
     }
     const resolution = this.props.copilotResolutions?.find(r => r.path === path)
     if (resolution === undefined) {
-      return 'No Copilot resolution available'
+      return '无可用的 Copilot 解决方案'
     }
-    return resolution.reasoning ?? "Using Copilot's merged resolution"
+    return resolution.reasoning ?? '使用 Copilot 合并后的解决方案'
   }
 
   public render() {
@@ -369,7 +369,7 @@ export class CopilotConflictsChanges extends React.Component<
       <div className="copilot-changes-tab">
         <div className="copilot-changes-header">
           <span className="copilot-changes-file-count">
-            {files.length} files changed
+            {files.length} 个文件已更改
           </span>
           <DiffOptions
             isInteractiveDiff={false}
@@ -410,14 +410,10 @@ export class CopilotConflictsChanges extends React.Component<
                     <Button
                       className="copilot-changes-diff-subheader-toggle"
                       onClick={this.onToggleSubheaderExpanded}
-                      tooltip={
-                        this.state.isSubheaderExpanded ? 'Collapse' : 'Expand'
-                      }
+                      tooltip={this.state.isSubheaderExpanded ? '收起' : '展开'}
                       ariaExpanded={this.state.isSubheaderExpanded}
                       ariaLabel={
-                        this.state.isSubheaderExpanded
-                          ? 'Collapse description'
-                          : 'Expand description'
+                        this.state.isSubheaderExpanded ? '收起描述' : '展开描述'
                       }
                       ariaControls="copilot-changes-diff-description"
                     >
@@ -433,7 +429,7 @@ export class CopilotConflictsChanges extends React.Component<
                   <Button
                     className="copilot-resolution-dropdown"
                     onClick={this.onDropdownClick}
-                    ariaLabel="Change resolution choice"
+                    ariaLabel="更改解决方案选择"
                   >
                     <Octicon symbol={choiceIcon} />
                     {choiceLabel}
@@ -461,12 +457,12 @@ export class CopilotConflictsChanges extends React.Component<
             )}
             {selectedFile !== null && noResolution && (
               <div className="copilot-changes-no-diff">
-                No Copilot resolution available for this file.
+                此文件没有可用的 Copilot 解决方案。
               </div>
             )}
             {selectedFile !== null && !noResolution && diffError && (
               <div className="copilot-changes-no-diff">
-                Unable to load the diff for this file.
+                无法加载此文件的差异。
               </div>
             )}
           </div>

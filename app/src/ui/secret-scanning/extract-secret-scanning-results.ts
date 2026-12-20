@@ -22,16 +22,16 @@ export function extractSecretScanningResults(
     const { description, details } = match.groups
     const locationsIndex = details.indexOf('locations:')
     if (locationsIndex === -1) {
-      log.warn('Unable to parse Push Protection secret locations')
+      log.warn('无法解析推送保护机密位置')
       return []
     }
-    const locationDetails = details.slice(locationsIndex + 'locations:'.length)
+    const locationDetails = details.slice(locationsIndex + '位置：'.length)
     const bypassURL = locationDetails.match(
       /^[ \t]*(?<url>[a-z][a-z0-9+.-]*:\/\/[^\r\n]*?) *$/im
     )?.groups?.url
     const parsedURL = bypassURL === undefined ? null : parseHTTPURL(bypassURL)
     if (parsedURL === null || parsedURL.protocol !== 'https:') {
-      log.warn('Unable to parse an HTTPS Push Protection bypass URL')
+      log.warn('无法解析 HTTPS 推送保护绕过 URL')
       return []
     }
 
@@ -39,7 +39,7 @@ export function extractSecretScanningResults(
       /- commit: (?<commitSha>[a-f0-9]{40})\s+path: (?<path>.*?):(?<lineNumber>\d+)/g
     const locationMatches = [...locationDetails.matchAll(locationsRegex)]
     if (locationMatches.length === 0) {
-      log.warn('Unable to parse Push Protection secret locations')
+      log.warn('无法解析推送保护机密位置')
       return []
     }
 
@@ -62,7 +62,7 @@ export function extractSecretScanningResults(
       description,
       bypassURL: parsedURL.href,
       locations,
-      requiresApproval: !!match.at(0)?.includes('request an exemption'),
+      requiresApproval: !!match.at(0)?.includes('申请豁免'),
     })
   }
 

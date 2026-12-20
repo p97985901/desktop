@@ -129,7 +129,7 @@ const sendErrorWithContext = (
 ) => {
   const error = withSourceMappedStack(e)
 
-  console.error('Uncaught exception', error)
+  console.error('未捕获的异常', error)
 
   if (__DEV__ || process.env.TEST_ENV) {
     console.error(
@@ -389,13 +389,13 @@ ipcRenderer.on('blur', () => {
 ipcRenderer.on('url-action', (_, action) =>
   dispatcher
     .dispatchURLAction(action)
-    .catch(e => log.error(`URL action ${action.name} failed`, e))
+    .catch(e => log.error(`URL 操作 ${action.name} failed`, e))
 )
 
 ipcRenderer.on('cli-action', (_, action) =>
   dispatcher
     .dispatchCLIAction(action)
-    .catch(e => log.error(`CLI action ${action.kind} failed`, e))
+    .catch(e => log.error(`CLI 操作 ${action.kind} failed`, e))
 )
 
 // react-virtualized will use the literal string "grid" as the 'aria-label'

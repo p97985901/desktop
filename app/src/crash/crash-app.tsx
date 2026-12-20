@@ -134,8 +134,8 @@ export class CrashApp extends React.Component<CrashAppProps, ICrashAppState> {
   private renderTitle() {
     const message =
       this.state.type === 'launch'
-        ? 'GitHub Desktop failed to launch'
-        : 'GitHub Desktop encountered an error'
+        ? 'GitHub Desktop 启动失败'
+        : 'GitHub Desktop 遇到错误'
 
     return (
       <header>
@@ -149,19 +149,17 @@ export class CrashApp extends React.Component<CrashAppProps, ICrashAppState> {
     if (this.state.type === 'launch') {
       return (
         <p>
-          GitHub Desktop encountered a catastrophic error that prevents it from
-          launching. This has been reported to the team, but if you encounter
-          this repeatedly please report this issue to the GitHub Desktop{' '}
-          <LinkButton uri={issuesUri}>issue tracker</LinkButton>.
+          GitHub Desktop
+          遇到致命错误，无法启动。此问题已报告给开发团队，但如果反复出现，请向
+          GitHub Desktop <LinkButton uri={issuesUri}>问题跟踪器</LinkButton>.
         </p>
       )
     } else {
       return (
         <p>
-          GitHub Desktop has encountered an unrecoverable error and will need to
-          restart. This has been reported to the team, but if you encounter this
-          repeatedly please report this issue to the GitHub Desktop{' '}
-          <LinkButton uri={issuesUri}>issue tracker</LinkButton>.
+          GitHub Desktop
+          遇到无法恢复的错误，需要重启。此问题已报告给开发团队，但如果反复出现，请向
+          GitHub Desktop <LinkButton uri={issuesUri}>问题跟踪器</LinkButton>.
         </p>
       )
     }

@@ -1419,13 +1419,13 @@ export class SideBySideDiff extends React.Component<
 
     const items: IMenuItem[] = [
       {
-        label: 'Copy',
+        label: '复制',
         // When using role="copy", the enabled attribute is not taken into account.
         role: selectionLength > 0 ? 'copy' : undefined,
         enabled: selectionLength > 0,
       },
       {
-        label: __DARWIN__ ? 'Select All' : 'Select all',
+        label: __DARWIN__ ? '全选' : '全选',
         action: () => this.onSelectAll(),
       },
     ]
@@ -1480,7 +1480,7 @@ export class SideBySideDiff extends React.Component<
 
     return this.diffToRestore === null
       ? {
-          label: __DARWIN__ ? 'Expand Whole File' : 'Expand whole file',
+          label: __DARWIN__ ? '展开整个文件' : '展开整个文件',
           action: this.onExpandWholeFile,
           // If there is only one hunk that can't be expanded, disable this item
           enabled:
@@ -1488,9 +1488,7 @@ export class SideBySideDiff extends React.Component<
             diff.hunks[0].expansionType !== DiffHunkExpansionType.None,
         }
       : {
-          label: __DARWIN__
-            ? 'Collapse Expanded Lines'
-            : 'Collapse expanded lines',
+          label: __DARWIN__ ? '收起已展开的行' : '收起已展开的行',
           action: this.onCollapseExpandedLines,
         }
   }
@@ -1583,8 +1581,8 @@ export class SideBySideDiff extends React.Component<
 
     const plural = numLines > 1 ? 's' : ''
     return __DARWIN__
-      ? `Discard ${type} Line${plural}${suffix}`
-      : `Discard ${type} line${plural}${suffix}`
+      ? `丢弃 ${type} 行${plural}${suffix}`
+      : `丢弃 ${type} 行${plural}${suffix}`
   }
 
   private onDiscardChanges(startLine: number, endLine: number = startLine) {
@@ -1631,7 +1629,7 @@ export class SideBySideDiff extends React.Component<
     const { searchResults } = this.state
 
     if (searchQuery?.trim() === '') {
-      this.resetSearch(true, 'No results')
+      this.resetSearch(true, '无结果')
     } else if (searchQuery === this.state.searchQuery && searchResults) {
       this.continueSearch(searchResults, direction)
     } else {
@@ -1648,9 +1646,9 @@ export class SideBySideDiff extends React.Component<
     )
 
     if (searchResults === undefined || searchResults.length === 0) {
-      this.resetSearch(true, `No results for "${searchQuery}"`)
+      this.resetSearch(true, `未找到以下内容的结果：“${searchQuery}"`)
     } else {
-      const ariaLiveMessage = `Result 1 of ${searchResults.length} for "${searchQuery}"`
+      const ariaLiveMessage = `结果 1（共 ${searchResults.length} 的“”${searchQuery}"`
 
       this.scrollToSearchResult(0)
 
@@ -1679,9 +1677,9 @@ export class SideBySideDiff extends React.Component<
       (selectedSearchResult + delta + searchResults.length) %
       searchResults.length
 
-    const ariaLiveMessage = `Result ${selectedSearchResult + 1} of ${
+    const ariaLiveMessage = `结果 ${selectedSearchResult + 1} 共 ${
       searchResults.length
-    } for "${searchQuery}"`
+    } 的“”${searchQuery}"`
 
     this.scrollToSearchResult(selectedSearchResult)
 

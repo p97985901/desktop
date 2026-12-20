@@ -100,27 +100,25 @@ export class PushBranchCommits extends React.Component<
     if (renderPublishView(this.props.unPushedCommits)) {
       return (
         <DialogContent>
-          <p id="push-branch-commits-title">
-            Your branch must be published before opening a pull request.
-          </p>
+          <p id="push-branch-commits-title">打开拉取请求前必须先发布分支。</p>
           <p id="push-branch-commits-message">
-            Would you like to publish <Ref>{this.props.branch.name}</Ref> now
-            and open a pull request?
+            要发布吗？ <Ref>{this.props.branch.name}</Ref>{' '}
+            现在发布并打开拉取请求？
           </p>
         </DialogContent>
       )
     }
 
-    const localCommits = pluralize(this.props.unPushedCommits, 'local commit')
+    const localCommits = pluralize(this.props.unPushedCommits, '本地提交')
 
     return (
       <DialogContent>
         <p id="push-branch-commits-title">
-          You have {localCommits} that haven't been pushed to the remote yet.
+          您有 {localCommits} 尚未推送到远程。
         </p>
         <p id="push-branch-commits-message">
-          Would you like to push your changes to{' '}
-          <Ref>{this.props.branch.name}</Ref> before creating your pull request?
+          要将更改推送到以下位置吗？ <Ref>{this.props.branch.name}</Ref>{' '}
+          ，然后再创建拉取请求？
         </p>
       </DialogContent>
     )
@@ -128,27 +126,25 @@ export class PushBranchCommits extends React.Component<
 
   private renderDialogTitle() {
     if (renderPublishView(this.props.unPushedCommits)) {
-      return __DARWIN__ ? 'Publish Branch?' : 'Publish branch?'
+      return __DARWIN__ ? '发布分支？' : '发布分支？'
     }
 
-    return __DARWIN__ ? `Push Local Changes?` : `Push local changes?`
+    return __DARWIN__ ? `推送本地更改？` : `推送本地更改？`
   }
 
   private renderButtonGroup() {
     if (renderPublishView(this.props.unPushedCommits)) {
       return (
         <OkCancelButtonGroup
-          okButtonText={__DARWIN__ ? 'Publish Branch' : 'Publish branch'}
+          okButtonText={__DARWIN__ ? '发布分支' : '发布分支'}
         />
       )
     }
 
     return (
       <OkCancelButtonGroup
-        okButtonText={__DARWIN__ ? 'Push Commits' : 'Push commits'}
-        cancelButtonText={
-          __DARWIN__ ? 'Create Without Pushing' : 'Create without pushing'
-        }
+        okButtonText={__DARWIN__ ? '推送提交' : '推送提交'}
+        cancelButtonText={__DARWIN__ ? '不推送直接创建' : '不推送直接创建'}
         onCancelButtonClick={this.onCreateWithoutPushButtonClick}
       />
     )

@@ -154,7 +154,7 @@ function toMetadataRule(
 }
 
 function toHumanDescription(apiParams: IAPIRepoRuleMetadataParameters): string {
-  let description = 'must '
+  let description = '必须 '
   if (apiParams.negate) {
     description += 'not '
   }

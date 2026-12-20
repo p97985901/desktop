@@ -85,7 +85,7 @@ export class DropdownSuggestedAction extends React.Component<
       sendNonFatalException(
         'NoSuggestedActionsProvided',
         new Error(
-          'The DropdownSuggestedActions component was provided an empty array. It requires an array of at least one item.'
+          'DropdownSuggestedActions 组件收到空数组。它至少需要一个元素的数组。'
         )
       )
     }
@@ -154,7 +154,7 @@ export class DropdownSuggestedAction extends React.Component<
             id,
           }))}
           disabled={disabled}
-          dropdownAriaLabel="Suggested actions for this branch"
+          dropdownAriaLabel="此分支的建议操作"
           onCheckedOptionChange={this.onActionSelectionChange}
           onSubmit={this.onActionSubmitted}
         />

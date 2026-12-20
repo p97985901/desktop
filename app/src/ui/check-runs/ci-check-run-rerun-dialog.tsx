@@ -169,14 +169,13 @@ export class CICheckRunRerunDialog extends React.Component<
       this.props.checkRuns.length === 1 ? (
         <strong>{this.props.checkRuns[0].name}</strong>
       ) : (
-        'these workflows'
+        '这些工作流'
       )
     const dependentAdj = this.props.checkRuns.length === 1 ? 'its' : 'their'
 
     return (
       <div className="re-run-dependents-message">
-        A new attempt of {name} will be started, including all of {dependentAdj}{' '}
-        dependents:
+        的新尝试 {name} 将被启动，包括其全部 {dependentAdj} 依赖项：
       </div>
     )
   }
@@ -193,19 +192,15 @@ export class CICheckRunRerunDialog extends React.Component<
     const verb = this.state.nonRerunnable.length !== 1 ? 'are' : 'is'
     const warningPrefix =
       this.state.rerunnable.length === 0
-        ? `There are no ${
-            this.props.failedOnly ? 'failed ' : ''
-          }checks that can be re-run`
+        ? `没有 ${this.props.failedOnly ? 'failed ' : ''}可重新运行的检查`
         : `There ${verb} ${this.state.nonRerunnable.length} ${
             this.props.failedOnly ? 'failed ' : ''
-          }${pluralize} that cannot be re-run`
+          }${pluralize} ，无法重新运行`
     return (
       <div className="non-re-run-info warning-helper-text">
         <Octicon symbol={octicons.alert} />
 
-        {`${warningPrefix}. A check run cannot be re-run if the check is more than one month old,
-          the check or its dependent has not completed, or the check is not configured to be
-          re-run.`}
+        {`${warningPrefix}。如果检查已超过一个月、检查或其依赖项尚未完成，或该检查未配置为可重新运行，则无法重新运行。`}
       </div>
     )
   }
@@ -217,14 +212,14 @@ export class CICheckRunRerunDialog extends React.Component<
 
     let descriptor = ''
     if (showDescriptor && checkRuns.length === 1) {
-      descriptor = __DARWIN__ ? 'Single ' : 'single '
+      descriptor = __DARWIN__ ? '单个 ' : '单个 '
     }
 
     if (showDescriptor && failedOnly) {
-      descriptor = __DARWIN__ ? 'Failed ' : 'failed '
+      descriptor = __DARWIN__ ? '失败的 ' : '失败的 '
     }
 
-    return `Re-run ${descriptor}${c}heck${s}`
+    return `重新运行 ${descriptor}${c}heck${s}`
   }
 
   private renderDialogContent = () => {
@@ -232,10 +227,8 @@ export class CICheckRunRerunDialog extends React.Component<
       return (
         <div className="loading-rerun-checks">
           <img src={BlankSlateImage} className="blankslate-image" alt="" />
-          <div className="title">Please wait</div>
-          <div className="call-to-action">
-            Determining which checks can be re-run.
-          </div>
+          <div className="title">请稍候</div>
+          <div className="call-to-action">正在确定哪些检查可重新运行。</div>
         </div>
       )
     }

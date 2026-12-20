@@ -15,7 +15,7 @@ export async function openInBrowser(url: string): Promise<boolean> {
     await shell.openExternal(parsedURL.href)
     return true
   } catch (error) {
-    log.error('Failed to open URL in browser', error)
+    log.error('在浏览器中打开 URL 失败', error)
     return false
   }
 }
@@ -46,7 +46,7 @@ export function UNSAFE_openDirectory(path: string) {
 
   shell.openPath(pathname).then(err => {
     if (err !== '') {
-      log.error(`Failed to open directory (${path}): ${err}`)
+      log.error(`打开目录失败（${path}): ${err}`)
     }
   })
 }

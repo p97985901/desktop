@@ -16,13 +16,13 @@ export function BranchAlreadyUpToDate({
     theirBranch !== undefined ? (
       <span>
         <strong>{ourBranch}</strong>
-        {' is already up to date with '}
+        {' 与以下分支已是最新状态 '}
         <strong>{theirBranch}</strong>
       </span>
     ) : (
       <span>
         <strong>{ourBranch}</strong>
-        {' is already up to date'}
+        {' 已是最新'}
       </span>
     )
 

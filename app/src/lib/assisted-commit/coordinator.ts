@@ -113,13 +113,13 @@ export class AssistedCommitCoordinator {
     if (isRepositoryGitMutationInProgress(repository.path)) {
       throw new AssistedCommitError(
         'busy',
-        'Finish the current Git operation before starting assisted commits'
+        '开始辅助提交前，请先完成当前 Git 操作'
       )
     }
     if (isRepositoryAffectedByAssistedCommit(repository.path)) {
       throw new AssistedCommitError(
         'busy',
-        'Another assisted run uses these working files or shared Git metadata'
+        '另一个辅助运行正在使用这些工作文件或共享的 Git 元数据'
       )
     }
     const initialState = this.state.cache.get(repository)
@@ -130,13 +130,13 @@ export class AssistedCommitCoordinator {
     if (await hasOverlappingRepositoryGitMutation(repository.path)) {
       throw new AssistedCommitError(
         'busy',
-        'Finish the current Git operation before starting assisted commits'
+        '开始辅助提交前，请先完成当前 Git 操作'
       )
     }
     if (await isRepositoryOverlappingAssistedCommit(repository.path)) {
       throw new AssistedCommitError(
         'busy',
-        'Another assisted run uses these working files or shared Git metadata'
+        '另一个辅助运行正在使用这些工作文件或共享的 Git 元数据'
       )
     }
     this.state.assertAvailable(repository)
@@ -270,10 +270,7 @@ export class AssistedCommitCoordinator {
         selections: this.selections,
       })
       if (run.lease === undefined) {
-        throw new AssistedCommitError(
-          'disposed',
-          'Assisted commit Git ownership was released'
-        )
+        throw new AssistedCommitError('disposed', '辅助提交的 Git 所有权已释放')
       }
       const options = {
         signal: run.controller.signal,
@@ -332,7 +329,7 @@ export class AssistedCommitCoordinator {
       } catch (error) {
         failureError = new AggregateError(
           [outcome?.kind === 'error' ? outcome.error : failureError, error],
-          'Assisted commit settlement failed'
+          '辅助提交结算失败'
         )
         outcome = undefined
         throw error

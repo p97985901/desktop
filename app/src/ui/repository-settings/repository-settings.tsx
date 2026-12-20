@@ -113,10 +113,10 @@ export class RepositorySettings extends React.Component<
       this.setState({ ignoreText })
     } catch (e) {
       log.error(
-        `RepositorySettings: unable to read root .gitignore file for ${this.props.repository.path}`,
+        `RepositorySettings：无法读取以下仓库的根 .gitignore 文件 ${this.props.repository.path}`,
         e
       )
-      this.setState({ errors: [`Could not read root .gitignore: ${e}`] })
+      this.setState({ errors: [`无法读取根 .gitignore： ${e}`] })
     }
 
     const localCommitterName = await getConfigValue(
@@ -181,7 +181,7 @@ export class RepositorySettings extends React.Component<
     return (
       <Dialog
         id="repository-settings"
-        title={__DARWIN__ ? 'Repository Settings' : 'Repository settings'}
+        title={__DARWIN__ ? '仓库设置' : '仓库设置'}
         onDismissed={this.props.onDismissed}
         onSubmit={this.onSubmit}
         disabled={this.state.disabled}
@@ -196,20 +196,20 @@ export class RepositorySettings extends React.Component<
           >
             <span>
               <Octicon className="icon" symbol={octicons.server} />
-              Remote
+              远程
             </span>
             <span>
               <Octicon className="icon" symbol={octicons.file} />
-              {__DARWIN__ ? 'Ignored Files' : 'Ignored files'}
+              {__DARWIN__ ? '被忽略的文件' : '被忽略的文件'}
             </span>
             <span>
               <Octicon className="icon" symbol={octicons.gitCommit} />
-              {__DARWIN__ ? 'Git Config' : 'Git config'}
+              {__DARWIN__ ? 'Git 配置' : 'Git 配置'}
             </span>
             {showForkSettings && (
               <span>
                 <Octicon className="icon" symbol={octicons.repoForked} />
-                {__DARWIN__ ? 'Fork Behavior' : 'Fork behavior'}
+                {__DARWIN__ ? '派生仓库行为' : '派生仓库行为'}
               </span>
             )}
           </TabBar>
@@ -218,7 +218,7 @@ export class RepositorySettings extends React.Component<
         </div>
         <DialogFooter>
           <OkCancelButtonGroup
-            okButtonText="Save"
+            okButtonText="保存"
             okButtonDisabled={this.state.saveDisabled}
           />
         </DialogFooter>
@@ -376,7 +376,7 @@ export class RepositorySettings extends React.Component<
     return (
       <div className="repository-account">
         <Select
-          label="Account"
+          label="帐户"
           value={
             identity === null
               ? ''
@@ -384,13 +384,13 @@ export class RepositorySettings extends React.Component<
           }
           onChange={this.onAccountChanged}
         >
-          <option value="">None (unassigned)</option>
+          <option value="">无（未分配）</option>
           {identity !== null && signedOut && (
             <option
               value={this.getAccountOptionValue(identity)}
               disabled={true}
             >
-              {this.getAccountLabel(identity)} (signed out)
+              {this.getAccountLabel(identity)} （已退出登录）
             </option>
           )}
           {this.eligibleAccounts.map(account => (
@@ -403,10 +403,10 @@ export class RepositorySettings extends React.Component<
           ))}
         </Select>
         <p className="repository-account-description">
-          The account used for GitHub API requests and HTTPS authentication.
+          用于 GitHub API 请求和 HTTPS 身份验证的帐户。
           {this.props.commitIdentitySettings?.mode === 'desktop'
-            ? ' This also selects the commit identity used by GitHub Desktop.'
-            : ' This does not change your Git author name or email.'}
+            ? ' 这还会选择 GitHub Desktop 使用的提交身份。'
+            : ' 这不会更改您的 Git 作者名称或邮箱。'}
         </p>
       </div>
     )
@@ -462,7 +462,7 @@ export class RepositorySettings extends React.Component<
           'repositoryAccountChangedFromSettingsCount'
         )
       } catch (e) {
-        errors.push(`Failed saving the repository account: ${e}`)
+        errors.push(`保存仓库帐户失败： ${e}`)
       }
     }
 
@@ -478,10 +478,10 @@ export class RepositorySettings extends React.Component<
           )
         } catch (e) {
           log.error(
-            `RepositorySettings: unable to set remote URL at ${this.props.repository.path}`,
+            `RepositorySettings：无法在以下位置设置远程 URL ${this.props.repository.path}`,
             e
           )
-          errors.push(`Failed setting the remote URL: ${e}`)
+          errors.push(`设置远程 URL 失败： ${e}`)
         }
       }
     }
@@ -494,10 +494,10 @@ export class RepositorySettings extends React.Component<
         )
       } catch (e) {
         log.error(
-          `RepositorySettings: unable to save gitignore at ${this.props.repository.path}`,
+          `RepositorySettings：无法在以下位置保存 gitignore ${this.props.repository.path}`,
           e
         )
-        errors.push(`Failed saving the .gitignore file: ${e}`)
+        errors.push(`保存 .gitignore 文件失败： ${e}`)
       }
     }
 
@@ -560,10 +560,10 @@ export class RepositorySettings extends React.Component<
       }
     } catch (error) {
       log.error(
-        `RepositorySettings: unable to update Git identity at ${this.props.repository.path}`,
+        `RepositorySettings：无法更新以下位置的 Git 身份 ${this.props.repository.path}`,
         error
       )
-      errors.push(`Failed updating Git identity: ${error}`)
+      errors.push(`更新 Git 身份失败： ${error}`)
     }
 
     if (shouldRefreshAuthor) {

@@ -91,9 +91,8 @@ export class ThankYou extends React.Component<IThankYouProps, IThankYouState> {
       this.props.latestVersion !== null ? ` ${this.props.latestVersion}` : ''
     const thankYouNote = (
       <>
-        Thanks so much for all your hard work on GitHub Desktop{version}. We're
-        so grateful for your willingness to contribute and make the app better
-        for everyone!
+        非常感谢您为 GitHub Desktop 所做的工作{version}
+        。我们非常感谢您愿意贡献并让每个人都能更好地使用这款应用！
       </>
     )
 
@@ -101,13 +100,13 @@ export class ThankYou extends React.Component<IThankYouProps, IThankYouState> {
       <Dialog
         id="thank-you-notes"
         onDismissed={this.props.onDismissed}
-        title={`Thank you ${this.props.friendlyName}! 🎉`}
+        title={`感谢您 ${this.props.friendlyName}! 🎉`}
         onDialogRef={this.onDialogRef}
       >
         <DialogContent>
           <div className="container">
             <div className="thank-you-note">{thankYouNote}</div>
-            <div className="contributions-heading">You contributed:</div>
+            <div className="contributions-heading">您的贡献：</div>
             <div className="contributions">
               {this.renderList(this.props.userContributions)}
             </div>

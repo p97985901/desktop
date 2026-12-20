@@ -17,7 +17,7 @@ export function validateURL(address: string): string {
   // relaxed here about what we accept for the server name
   const trimmed = address.trim()
   if (trimmed.length === 0) {
-    const error = new Error('Unknown address')
+    const error = new Error('地址未知')
     error.name = InvalidURLErrorName
     throw error
   }
@@ -30,13 +30,13 @@ export function validateURL(address: string): string {
   }
 
   if (!url.protocol) {
-    const error = new Error('Invalid URL')
+    const error = new Error('URL 无效')
     error.name = InvalidURLErrorName
     throw error
   }
 
   if (url.protocol !== 'https:') {
-    const error = new Error('Invalid protocol')
+    const error = new Error('协议无效')
     error.name = InvalidProtocolErrorName
     throw error
   }

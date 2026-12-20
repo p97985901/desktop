@@ -121,7 +121,7 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
         ? { mode: 'git', identities: [] }
         : JSON.parse(savedIdentities)
     if (!isCommitIdentitySettings(settings)) {
-      throw new Error('Unable to load managed commit identity settings.')
+      throw new Error('无法加载托管提交身份设置。')
     }
     this.commitIdentitySettings = settings
     this.credentials = new CredentialSessions(
@@ -187,7 +187,7 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
         (mode === 'desktop' || edit !== undefined) &&
         !isValidManagedCommitIdentity(updated)
       ) {
-        throw new Error('Enter a valid commit name and email for each account.')
+        throw new Error('请为每个帐户输入有效的提交名称和邮箱。')
       }
       return updated
     })
@@ -196,7 +196,7 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
         e => !identities.some(i => getAccountKey(i) === getAccountKey(e))
       )
     ) {
-      throw new Error('The account identity is no longer available.')
+      throw new Error('该帐户身份已不再可用。')
     }
     this.commitIdentitySettings = {
       mode,
@@ -221,7 +221,7 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
   /** Handle a rejected API token without leaving unhandled callback errors. */
   public handleTokenInvalidated = (endpoint: string, token: string): void => {
     void this.invalidateToken(endpoint, token).catch(error => {
-      log.error('Unable to invalidate rejected GitHub credentials', error)
+      log.error('无法使被拒绝的 GitHub 凭据失效', error)
       this.emitError(error)
     })
   }
@@ -385,18 +385,16 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
     try {
       authenticatedAccount = await this.credentials.add(account, credential)
     } catch (e) {
-      log.error('Unable to save GitHub credentials in secure storage.')
+      log.error('无法将 GitHub 凭据保存到安全存储。')
 
       if (__DARWIN__ && isKeyChainError(e)) {
         this.emitError(
           new Error(
-            `GitHub Desktop was unable to store the account token in the keychain. Please check you have unlocked access to the 'login' keychain.`
+            `GitHub Desktop 无法将帐户令牌存储到钥匙串。请检查您是否已解锁 ‘登录’ 钥匙串的访问权限。`
           )
         )
       } else {
-        this.emitError(
-          new Error('Unable to save GitHub credentials in secure storage.')
-        )
+        this.emitError(new Error('无法将 GitHub 凭据保存到安全存储。'))
       }
       return null
     }
@@ -449,10 +447,8 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
     try {
       await this.credentials.delete(account)
     } catch {
-      log.error('Unable to remove GitHub credentials from secure storage.')
-      this.emitError(
-        new Error('Unable to remove GitHub credentials from secure storage.')
-      )
+      log.error('无法从安全存储中删除 GitHub 凭据。')
+      this.emitError(new Error('无法从安全存储中删除 GitHub 凭据。'))
     }
   }
 
@@ -543,10 +539,8 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
           try {
             await this.secureStore.deleteItem(key, account.login)
           } catch {
-            log.error('Unable to remove unusable GitHub credentials.')
-            this.emitError(
-              new Error('Unable to remove unusable GitHub credentials.')
-            )
+            log.error('无法删除不可用的 GitHub 凭据。')
+            this.emitError(new Error('无法删除不可用的 GitHub 凭据。'))
           }
           continue
         }
@@ -556,7 +550,7 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
         const restored = this.credentials.restore(loaded, credential)
         accountsByKey.set(getAccountKey(restored), restored)
       } catch (e) {
-        log.error(`Error getting token for '${key}'. Skipping.`, e)
+        log.error(`获取 ‘’’ 的令牌时出错${key}’。跳过。`, e)
 
         this.emitError(e)
       }
@@ -598,9 +592,7 @@ export class AccountsStore extends TypedBaseStore<ReadonlyArray<Account>> {
 
 async function updatedAccount(account: Account): Promise<Account> {
   if (!account.token) {
-    return fatalError(
-      `Cannot update an account which doesn't have a token: ${account.login}`
-    )
+    return fatalError(`无法更新没有令牌的帐户： ${account.login}`)
   }
 
   return fetchUser(account.endpoint, account.token)

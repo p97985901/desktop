@@ -95,8 +95,8 @@ export class UnreachableCommitsDialog extends React.Component<
         onTabClicked={this.onTabClicked}
         selectedIndex={this.state.selectedTab}
       >
-        <span>Unreachable</span>
-        <span>Reachable</span>
+        <span>不可达</span>
+        <span>可达</span>
       </TabBar>
     )
   }
@@ -140,18 +140,17 @@ export class UnreachableCommitsDialog extends React.Component<
     const pronounPluralized = count > 1 ? `they're` : `it's`
     return (
       <div className="message">
-        You will{' '}
+        您将{' '}
         {this.state.selectedTab === UnreachableCommitsTab.Unreachable
-          ? 'not'
+          ? '不'
           : ''}{' '}
-        see changes from the following {commitsPluralized} because{' '}
-        {pronounPluralized}{' '}
+        查看以下提交的更改： {commitsPluralized} 因为 {pronounPluralized}{' '}
         {this.state.selectedTab === UnreachableCommitsTab.Unreachable
-          ? 'not'
+          ? '不'
           : ''}{' '}
-        in the ancestry path of the most recent commit in your selection.{' '}
+        在您所选最近提交的祖先路径中。{' '}
         <LinkButton uri="https://github.com/desktop/desktop/blob/development/docs/learn-more/unreachable-commits.md">
-          Learn more about unreachable commits.
+          了解不可达提交。
         </LinkButton>
       </div>
     )
@@ -161,7 +160,7 @@ export class UnreachableCommitsDialog extends React.Component<
     return (
       <Dialog
         className="unreachable-commits"
-        title={__DARWIN__ ? 'Commit Reachability' : 'Commit reachability'}
+        title={__DARWIN__ ? '提交可达性' : '提交可达性'}
         onSubmit={this.props.onDismissed}
         onDismissed={this.props.onDismissed}
       >

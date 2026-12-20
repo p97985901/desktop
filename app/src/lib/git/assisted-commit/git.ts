@@ -83,7 +83,7 @@ export async function readHead(
   if (headState !== null && !headState.isFile()) {
     throw new AssistedCommitError(
       'unsafe-selection',
-      'Assisted commits require a regular HEAD file; symlink HEAD is not supported',
+      '辅助提交需要常规 HEAD 文件；不支持符号链接 HEAD',
       { diagnostic: 'repo-or-config' }
     )
   }
@@ -99,7 +99,7 @@ export async function readHead(
     if (!ref.startsWith('refs/heads/')) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Assisted commits require a branch or a detached commit',
+        '辅助提交需要分支或游离提交',
         { diagnostic: 'repo-or-config' }
       )
     }
@@ -112,7 +112,7 @@ export async function readHead(
     if (alias.exitCode === 0) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Assisted commits do not support symbolic branch aliases',
+        '辅助提交不支持符号分支别名',
         { diagnostic: 'repo-or-config' }
       )
     }
@@ -134,7 +134,7 @@ export async function readHead(
   if (ref === null && sha === null) {
     throw new AssistedCommitError(
       'unsafe-selection',
-      'An unborn detached HEAD cannot be committed',
+      '未出生的游离 HEAD 无法提交',
       { diagnostic: 'repo-or-config' }
     )
   }
@@ -147,10 +147,7 @@ export async function readIndexState(path: string): Promise<IIndexState> {
     return { bytes: null, mode: 0o666 }
   }
   if (!stat.isFile()) {
-    throw new AssistedCommitError(
-      'index-changed',
-      'The real Git index is not a regular file'
-    )
+    throw new AssistedCommitError('index-changed', '真实 Git 索引不是常规文件')
   }
   return {
     bytes: await readFile(path),
@@ -378,10 +375,7 @@ export async function indexStatesEquivalent(
       maxRetries: 3,
       retryDelay: 50,
     }).catch(error => {
-      log.warn(
-        'Failed to remove assisted commit index comparison directory',
-        error
-      )
+      log.warn('删除辅助提交索引比较目录失败', error)
     })
   }
 }
@@ -434,7 +428,7 @@ export async function verifyIndex(
   ) {
     throw new AssistedCommitError(
       'index-changed',
-      'The real Git index changed during the assisted commit run'
+      '辅助提交运行期间真实 Git 索引已更改'
     )
   }
 }
@@ -459,7 +453,7 @@ export async function verifyHead(
   ) {
     throw new AssistedCommitError(
       'repository-changed',
-      'Repository, HEAD, or its full original ref changed during the run'
+      '运行期间仓库、HEAD 或其完整原始引用已更改'
     )
   }
   const bytes = await readFile(join(data.gitDirectory, 'HEAD'))
@@ -469,7 +463,7 @@ export async function verifyHead(
   ) {
     throw new AssistedCommitError(
       'repository-changed',
-      'The original symbolic HEAD changed during the run'
+      '原始符号 HEAD 在运行期间已更改'
     )
   }
 }
@@ -489,7 +483,7 @@ export function validateSelectedPath(path: string): void {
   ) {
     throw new AssistedCommitError(
       'unsafe-selection',
-      `Unsafe repository-relative selected path: ${JSON.stringify(path)}`,
+      `不安全的仓库相对所选路径： ${JSON.stringify(path)}`,
       { diagnostic: 'selection-or-file' }
     )
   }
@@ -507,9 +501,7 @@ async function verifyPathParents(root: string, path: string): Promise<void> {
     if (!stat.isDirectory()) {
       throw new AssistedCommitError(
         'selection-changed',
-        `Selected path has a non-directory or symlink ancestor: ${JSON.stringify(
-          path
-        )}`
+        `所选路径的祖先不是目录或为符号链接： ${JSON.stringify(path)}`
       )
     }
   }
@@ -543,7 +535,7 @@ export async function readSelectedFileState(
   if (!before.isFile() && !before.isSymbolicLink()) {
     throw new AssistedCommitError(
       'unsafe-selection',
-      `Selected path is not a regular file or symlink: ${JSON.stringify(path)}`,
+      `所选路径不是常规文件或符号链接： ${JSON.stringify(path)}`,
       { diagnostic: 'selection-or-file' }
     )
   }
@@ -554,7 +546,7 @@ export async function readSelectedFileState(
   if (after === null || !sameFileIdentity(before, after)) {
     throw new AssistedCommitError(
       'selection-changed',
-      `Selected file changed while being captured: ${JSON.stringify(path)}`
+      `捕获期间所选文件已改变： ${JSON.stringify(path)}`
     )
   }
   return {
@@ -593,9 +585,7 @@ export async function verifySelectedFiles(
     if (!fileStatesEqual(file.state, current)) {
       throw new AssistedCommitError(
         'selection-changed',
-        `Selected file changed during the run: ${JSON.stringify(
-          file.file.path
-        )}`
+        `运行期间所选文件已改变： ${JSON.stringify(file.file.path)}`
       )
     }
   }
@@ -623,9 +613,7 @@ export async function verifySelectedFiles(
       if (!matches) {
         throw new AssistedCommitError(
           'selection-changed',
-          `Selected file changed across verification: ${JSON.stringify(
-            file.file.path
-          )}`
+          `验证期间所选文件已改变： ${JSON.stringify(file.file.path)}`
         )
       }
     })
@@ -668,9 +656,7 @@ export function verifySelectedFileVersionsSync(
     if (!matches) {
       throw new AssistedCommitError(
         'selection-changed',
-        `Selected file changed at final acceptance fence: ${JSON.stringify(
-          file.file.path
-        )}`
+        `最终接受栅栏处所选文件已改变： ${JSON.stringify(file.file.path)}`
       )
     }
   }
@@ -742,7 +728,7 @@ export async function initializePrivateRepository(
     ) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        `Cannot snapshot Git configuration key: ${JSON.stringify(key)}`,
+        `无法快照 Git 配置键： ${JSON.stringify(key)}`,
         { diagnostic: 'repo-or-config' }
       )
     }
@@ -794,7 +780,7 @@ export async function initializePrivateRepository(
     if (target === undefined || !ref.startsWith('refs/')) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Cannot snapshot malformed Git references',
+        '无法快照格式错误的 Git 引用',
         { diagnostic: 'repo-or-config' }
       )
     }
@@ -856,7 +842,7 @@ export async function initializePrivateRepository(
       if (result.stdout.length !== 0 || result.stderr.length !== 0) {
         throw new AssistedCommitError(
           'unsafe-selection',
-          `Could not capture Git attribute source ${source}`,
+          `无法捕获 Git 属性来源 ${source}`,
           {
             cause: new Error(result.stderr || result.stdout),
             diagnostic: 'repo-or-config',
@@ -943,7 +929,7 @@ export async function readTreeEntry(
       type === 'commit'
     throw new AssistedCommitError(
       'unsafe-selection',
-      `Selected trees or submodules are not supported: ${JSON.stringify(path)}`,
+      `不支持所选的树或子模块： ${JSON.stringify(path)}`,
       {
         diagnostic: isSubmodule ? 'submodule-or-conflict' : 'selection-or-file',
       }
@@ -1086,10 +1072,7 @@ export async function lockIndex(
 ): Promise<IOwnedIndexLock> {
   const path = `${data.indexPath}.lock`
   if (signal?.aborted) {
-    throw new AssistedCommitError(
-      'cancelled',
-      'The assisted commit run was cancelled'
-    )
+    throw new AssistedCommitError('cancelled', '辅助提交运行已取消')
   }
   try {
     return await acquireOwnedFileLock(
@@ -1100,10 +1083,7 @@ export async function lockIndex(
     )
   } catch (error) {
     if (signal?.aborted) {
-      throw new AssistedCommitError(
-        'cancelled',
-        'The assisted commit run was cancelled'
-      )
+      throw new AssistedCommitError('cancelled', '辅助提交运行已取消')
     }
     throw error
   }
@@ -1118,7 +1098,7 @@ async function verifyOwnedLock(lock: IOwnedIndexLock): Promise<void> {
   ) {
     throw new AssistedCommitError(
       'index-changed',
-      'The assisted commit index lock was removed or replaced by another writer'
+      '辅助提交索引锁已被移除或被另一写入者替换'
     )
   }
 }
@@ -1194,7 +1174,7 @@ export async function ensureNoRepositoryOperation(
   ) {
     throw new AssistedCommitError(
       'unsafe-selection',
-      'Assisted commits do not support replacement refs or grafted history',
+      '辅助提交不支持替换引用或嫁接历史',
       { diagnostic: 'repo-or-config' }
     )
   }
@@ -1210,7 +1190,7 @@ export async function ensureNoRepositoryOperation(
     if ((await optionalStat(await gitPath(repository, name))) !== null) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        `Cannot create assisted commits during a Git operation (${name})`,
+        `无法在 Git 操作期间创建辅助提交（${name})`,
         { diagnostic: 'submodule-or-conflict' }
       )
     }
@@ -1223,7 +1203,7 @@ export async function ensureNoRepositoryOperation(
   if (conflicts.stdout.length > 0) {
     throw new AssistedCommitError(
       'unsafe-selection',
-      'The real index contains unresolved conflicts',
+      '真实索引包含未解决的冲突',
       { diagnostic: 'submodule-or-conflict' }
     )
   }

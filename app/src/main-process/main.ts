@@ -149,7 +149,7 @@ if (__WIN32__ && process.argv.length > 1) {
   if (promise) {
     handlingSquirrelEvent = true
     promise
-      .catch(e => log.error(`Failed handling Squirrel event: ${arg}`, e))
+      .catch(e => log.error(`处理 Squirrel 事件失败： ${arg}`, e))
       .then(() => app.quit())
   }
 }
@@ -221,7 +221,7 @@ if (__DARWIN__) {
 
     Fs.stat(path, (err, stats) => {
       if (err) {
-        log.error(`Unable to open path '${path}' in Desktop`, err)
+        log.error(`无法打开路径 ‘’${path}’（在 Desktop 中）`, err)
         return
       }
 
@@ -276,7 +276,7 @@ async function handleCommandLineArguments(argv: string[]) {
           new URL(arg)
           return true
         } catch {
-          log.error(`Unable to parse argument as URL: ${arg}`)
+          log.error(`无法将参数解析为 URL： ${arg}`)
         }
       }
       return false
@@ -285,7 +285,7 @@ async function handleCommandLineArguments(argv: string[]) {
     if (matchingUrl) {
       handleAppURL(matchingUrl)
     } else {
-      log.error(`Encountered --protocol-launcher without app url`)
+      log.error(`遇到 --protocol-launcher 但没有应用 URL`)
     }
     // If --protocol-launcher is present we always want to bail and not
     // risk a smuggled cli switch
@@ -503,7 +503,7 @@ app.on('ready', () => {
           sendMenuChangedEvent = true
         }
       } else {
-        fatalError(`Unknown menu id: ${id}`)
+        fatalError(`无法识别的菜单 id： ${id}`)
       }
     }
 
@@ -657,10 +657,9 @@ app.on('ready', () => {
     const window = BrowserWindow.fromWebContents(event.sender)
     const options: Electron.MessageBoxOptions = {
       type: 'warning',
-      title: 'Reveal Repository in Finder?',
-      message: 'This repository might be an application.',
-      detail:
-        'Opening it directly could run software. You can reveal and select it in Finder without opening it.',
+      title: '在 Finder 中显示仓库？',
+      message: '该仓库可能是应用程序。',
+      detail: '直接打开可能运行软件。您可以在 Finder 中显示并选中它而不打开。',
       buttons: ['Reveal in Finder', 'Cancel'],
       defaultId: 1,
       cancelId: 1,

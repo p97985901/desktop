@@ -63,23 +63,18 @@ export class CommitConflictsWarning extends React.Component<
         id="commit-conflict-markers-warning"
         onDismissed={this.onCancel}
         onSubmit={this.onSubmit}
-        title={'Confirm committing conflicted files'}
+        title={'确认提交冲突文件'}
         type={'warning'}
       >
         <DialogContent>
-          <p>
-            If you choose to commit, you’ll be committing the following
-            conflicted files into your repository:
-          </p>
+          <p>选择提交后，您将把以下冲突文件提交到仓库中：</p>
           {this.renderFiles(this.props.files)}
-          <p>Are you sure you want to commit these conflicted files?</p>
+          <p>确定要提交这些冲突文件吗？</p>
         </DialogContent>
         <DialogFooter>
           <OkCancelButtonGroup
             destructive={true}
-            okButtonText={
-              __DARWIN__ ? 'Yes, Commit Files' : 'Yes, commit files'
-            }
+            okButtonText={__DARWIN__ ? '是，提交文件' : '是，提交文件'}
           />
         </DialogFooter>
       </Dialog>

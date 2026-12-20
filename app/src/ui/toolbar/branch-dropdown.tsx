@@ -160,7 +160,7 @@ export class BranchDropdown extends React.Component<IBranchDropdownProps> {
     let icon: OcticonSymbol = octicons.gitBranch
     let iconClassName: string | undefined = undefined
     let title: string
-    let description = __DARWIN__ ? 'Current Branch' : 'Current branch'
+    let description = __DARWIN__ ? '当前分支' : '当前分支'
     let canOpen = true
     let disabled =
       isAssistedCommitRepositoryLocked(changesState.assistedCommit) ||
@@ -176,15 +176,15 @@ export class BranchDropdown extends React.Component<IBranchDropdownProps> {
       return null
     } else if (tip.kind === TipState.Unborn) {
       title = tip.ref
-      tooltip = `Current branch is ${tip.ref}`
+      tooltip = `当前分支为 ${tip.ref}`
       canOpen = branchesState.allBranches.some(
         b => !b.isDesktopForkRemoteBranch
       )
     } else if (tip.kind === TipState.Detached) {
       title = `On ${tip.currentSha.substring(0, 7)}`
-      tooltip = 'Currently on a detached HEAD'
+      tooltip = '当前处于游离 HEAD'
       icon = octicons.gitCommit
-      description = 'Detached HEAD'
+      description = '游离 HEAD'
     } else if (tip.kind === TipState.Valid) {
       title = tooltip = tip.branch.name
     } else {
@@ -209,7 +209,7 @@ export class BranchDropdown extends React.Component<IBranchDropdownProps> {
       canOpen = false
     } else if (conflictState !== null && isRebaseConflictState(conflictState)) {
       title = conflictState.targetBranch
-      description = 'Rebasing branch'
+      description = '正在变基的分支'
       icon = octicons.gitBranch
       canOpen = false
       disabled = true
@@ -240,7 +240,7 @@ export class BranchDropdown extends React.Component<IBranchDropdownProps> {
           onResize={this.onResize}
           maximumWidth={this.props.branchDropdownWidth.max}
           minimumWidth={this.props.branchDropdownWidth.min}
-          description="Current branch dropdown button"
+          description="当前分支下拉按钮"
         >
           <ToolbarDropdown
             className="branch-button"

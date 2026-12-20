@@ -664,7 +664,7 @@ export async function executeAssistedCommitPlan(
           hookAborted ? 'hook-aborted' : 'commit-failed',
           hookAborted
             ? 'Commit hook failure was declined'
-            : 'Git could not create the planned assisted commit',
+            : 'Git 无法创建计划的辅助提交',
           {
             cause:
               callbackErrors.length === 0
@@ -896,7 +896,7 @@ export async function executeAssistedCommitPlan(
         ? error.code
         : 'commit-failed',
       allErrors.length > 0
-        ? 'Assisted commit interrupted; external interference or cleanup failure prevented complete recovery'
+        ? '辅助提交被中断；外部干扰或清理失败导致无法完整恢复'
         : error instanceof Error
         ? error.message
         : 'Assisted commit failed',

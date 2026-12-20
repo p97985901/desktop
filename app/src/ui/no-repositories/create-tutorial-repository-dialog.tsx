@@ -72,7 +72,7 @@ export class CreateTutorialRepositoryDialog extends React.Component<ICreateTutor
     return (
       <Dialog
         id="create-tutorial-repository-dialog"
-        title="Start tutorial"
+        title="开始教程"
         onDismissed={this.props.onDismissed}
         onSubmit={this.onSubmit}
         dismissDisabled={loading}
@@ -81,18 +81,17 @@ export class CreateTutorialRepositoryDialog extends React.Component<ICreateTutor
       >
         <DialogContent>
           <div>
-            This will create a repository on your local machine, and push it to
-            your account <Ref>@{this.props.account.login}</Ref> on{' '}
+            这将在您的本地机器上创建一个仓库，并推送到您的帐户{' '}
+            <Ref>@{this.props.account.login}</Ref> 在{' '}
             <LinkButton uri={getHTMLURL(account.endpoint)}>
               {account.friendlyEndpoint}
             </LinkButton>
-            . This repository will only be visible to you, and not visible
-            publicly.
+            。该仓库仅对您可见，不公开。
           </div>
           {this.renderProgress()}
         </DialogContent>
         <DialogFooter>
-          <OkCancelButtonGroup okButtonText="Continue" />
+          <OkCancelButtonGroup okButtonText="继续" />
         </DialogFooter>
       </Dialog>
     )

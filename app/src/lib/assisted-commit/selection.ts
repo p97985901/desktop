@@ -144,7 +144,7 @@ export class AssistedCommitSelection {
       if (authority === undefined) {
         throw new AssistedCommitError(
           'selection-changed',
-          'Restored selected changes no longer match their verified diff. Review and reselect current changes.'
+          '已恢复的所选更改与其已验证差异不再匹配。请重新核对并重新选择当前更改。'
         )
       }
       if (authority.text === null) {
@@ -171,7 +171,7 @@ export class AssistedCommitSelection {
       ) {
         throw new AssistedCommitError(
           'selection-changed',
-          'Restored selected changes no longer match their verified diff. Review and reselect current changes.'
+          '已恢复的所选更改与其已验证差异不再匹配。请重新核对并重新选择当前更改。'
         )
       }
       if (file.selection.getSelectionType() === DiffSelectionType.Partial) {
@@ -204,7 +204,7 @@ export class AssistedCommitSelection {
     ) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Restored selected files changed before refresh or commit admission. Review and reselect current changes.'
+        '已恢复的所选文件在刷新或提交准入前已更改。请重新核对并重新选择当前更改。'
       )
     }
     return certified
@@ -224,7 +224,7 @@ export class AssistedCommitSelection {
     ) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Restored selected changes changed before manual commit admission. Review and reselect current changes.'
+        '已恢复的所选更改在手动提交准入前已更改。请重新核对并重新选择当前更改。'
       )
     }
     const restored = files.filter(
@@ -247,7 +247,7 @@ export class AssistedCommitSelection {
       ) {
         throw new AssistedCommitError(
           'selection-changed',
-          'Restored selected changes changed before manual commit admission. Review and reselect current changes.'
+          '已恢复的所选更改在手动提交准入前已更改。请重新核对并重新选择当前更改。'
         )
       }
     }
@@ -285,7 +285,7 @@ export class AssistedCommitSelection {
             ) {
               throw new AssistedCommitError(
                 'selection-changed',
-                'The original partial selection became whole-file selection during refresh. Review and reselect current changes.'
+                '原始部分选择在刷新期间变成了整文件选择。请重新核对并重新选择当前更改。'
               )
             }
             const basis =
@@ -301,7 +301,7 @@ export class AssistedCommitSelection {
             ) {
               throw new AssistedCommitError(
                 'selection-changed',
-                'The selected partial diff no longer matches its original basis. Review and reselect current changes.'
+                '所选部分差异与其原始基准不再匹配。请重新核对并重新选择当前更改。'
               )
             }
           }
@@ -312,7 +312,7 @@ export class AssistedCommitSelection {
           if (!arrayEquals(versions, current)) {
             throw new AssistedCommitError(
               'selection-changed',
-              'Selected files changed while their selection was being verified. Review and reselect current changes.'
+              '所选文件在其选择验证期间已更改。请重新核对并重新选择当前更改。'
             )
           }
           return versions
@@ -337,7 +337,7 @@ export class AssistedCommitSelection {
     ) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Selected files changed while waiting. Retry refresh and reselect current changes.'
+        '等待期间所选文件已更改。请重试刷新并重新选择当前更改。'
       )
     }
     const head = await readAssistedCommitHead(run.repository)
@@ -360,7 +360,7 @@ export class AssistedCommitSelection {
         ) {
           throw new AssistedCommitError(
             'selection-changed',
-            'The original partial diff could not be verified. Review and reselect current changes.'
+            '无法验证原始部分差异。请重新核对并重新选择当前更改。'
           )
         }
         bases.set(file.selection, { index, text: diff.text })
@@ -377,7 +377,7 @@ export class AssistedCommitSelection {
     if (!arrayEquals(versions, latestVersions)) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Selected files changed while checking cancellation. Retry refresh and reselect current changes.'
+        '检查取消期间所选文件已更改。请重试刷新并重新选择当前更改。'
       )
     }
     for (const [selection, basis] of bases) {
@@ -434,7 +434,7 @@ export class AssistedCommitSelection {
     ) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Repository or selected files changed during refresh. Retry refresh before committing.'
+        '刷新期间仓库或所选文件已更改。提交前请重试刷新。'
       )
     }
   }
@@ -588,7 +588,7 @@ export class AssistedCommitSelection {
     ) {
       throw new AssistedCommitError(
         'repository-changed',
-        'HEAD changed while restoring selection. Retry refresh after repository changes stop.'
+        '恢复选择时 HEAD 已更改。仓库更改停止后再重试刷新。'
       )
     }
     const latestVersions = await getAssistedCommitInputVersions(
@@ -598,7 +598,7 @@ export class AssistedCommitSelection {
     if (!arrayEquals(versions, latestVersions)) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Selected files changed while restoring selection. Retry refresh after editing stops.'
+        '恢复选择期间所选文件已更改。编辑停止后再重试刷新。'
       )
     }
     for (const [selection, basis] of bases) {
@@ -714,7 +714,7 @@ export class AssistedCommitSelection {
     ) {
       throw new AssistedCommitError(
         'repository-changed',
-        'The intended branch or HEAD changed before capture. Review the repository and try again.'
+        '捕获前目标分支或 HEAD 已更改。请核对仓库后重试。'
       )
     }
   }

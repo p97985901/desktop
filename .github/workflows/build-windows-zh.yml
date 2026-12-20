@@ -1,0 +1,60 @@
+name: Build Windows 汉化安装包
+
+# 使用仓库自身的构建方式（npm run build:prod + npm run package，
+# 即 Electron Forge + Squirrel）在 Windows runner 上生成安装包。
+# RELEASE_CHANNEL=development 是为了跳过需要 Azure 代码签名的
+# 可发布渠道签名路径（与本地无证书构建一致）；NODE_ENV 仍为
+# production，产品名与安装包命名不变。
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/17f82e94-desktop
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 24.22.2
+
+jobs:
+  build:
+    name: Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      RELEASE_CHANNEL: development
+      TARGET_ARCH: x64
+      npm_config_arch: x64
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/setup-ci-environment
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          arch: x64
+          update-submodules: 'false'
+      - name: Install desktop-trampoline dependencies
+        shell: bash
+        run: |
+          cd vendor/desktop-trampoline
+          npm ci
+      - name: Build production app
+        run: npm run build:prod
+      - name: Package Windows installer (Squirrel Setup.exe)
+        run: npm run package
+        env:
+          DESKTOP_SKIP_MSI: '1'
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: GitHubDesktop-Windows-x64-zh-CN
+          compression-level: 0
+          path: |
+            dist/GitHubDesktopSetup-x64.exe
+            dist/GitHubDesktop-*.nupkg
+            dist/RELEASES
+            dist/bundle-size.json
+            dist/bundle-hash.json
+          if-no-files-found: error

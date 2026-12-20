@@ -82,7 +82,7 @@ function readInstallation(
   }
   const result = installationSchema.safeParse(JSON.parse(saved))
   if (!result.success) {
-    throw new Error('Unable to read the external authorship installation.')
+    throw new Error('无法读取外部作者身份安装信息。')
   }
   return result.data
 }
@@ -90,9 +90,7 @@ function readInstallation(
 /** Git subsection names recognize only escaped quotes and backslashes. */
 function quoteSubsection(value: string) {
   if (/[\0\r\n]/.test(value)) {
-    throw new Error(
-      'External authorship configuration cannot contain line breaks.'
-    )
+    throw new Error('外部作者身份配置不能包含换行符。')
   }
   return `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
 }
@@ -113,7 +111,7 @@ async function optionalFile(path: string): Promise<Buffer | undefined> {
   try {
     const stat = await lstat(path)
     if (!stat.isFile()) {
-      throw new Error(`Expected a regular configuration file: ${path}`)
+      throw new Error(`应为常规配置文件： ${path}`)
     }
     return await readFile(path)
   } catch (error) {
@@ -137,9 +135,7 @@ async function replaceFile(
       previous !== undefined &&
       !previous.toString('utf8').startsWith(header)
     ) {
-      throw new Error(
-        `GitHub Desktop will not overwrite an unrecognized file: ${path}`
-      )
+      throw new Error(`GitHub Desktop 不会覆盖无法识别的文件： ${path}`)
     }
     const next = await transform(previous)
     if (previous?.equals(next)) {
@@ -175,9 +171,7 @@ async function ensureIdentityDirectory(path: string) {
       ? await optionalFile(Path.join(path, '.owner'))
       : undefined
     if (marker?.toString('utf8') !== header) {
-      throw new Error(
-        `GitHub Desktop will not use an unrecognized directory: ${path}`
-      )
+      throw new Error(`GitHub Desktop 不会使用无法识别的目录： ${path}`)
     }
     return
   }
@@ -298,17 +292,13 @@ async function updateGlobalInclude(
         JSON.stringify(await readConfigEntries(next)) !==
         JSON.stringify(expected)
       ) {
-        throw new Error(
-          'Unable to update external authorship without changing unrelated Git configuration.'
-        )
+        throw new Error('无法在不更改无关 Git 配置的情况下更新外部作者身份。')
       }
       if (
         (await realpath(globalPath)) !== target ||
         !(await optionalFile(target))?.equals(contents)
       ) {
-        throw new Error(
-          'The global Git configuration changed while updating external authorship. Please try again.'
-        )
+        throw new Error('更新外部作者身份期间全局 Git 配置已更改。请重试。')
       }
       return next
     },
@@ -326,9 +316,7 @@ async function uninstallExternalAuthorship(globalPath: string) {
       (await optionalFile(Path.join(directory, '.owner')))?.toString('utf8') !==
         header
     ) {
-      throw new Error(
-        `GitHub Desktop will not use an unrecognized directory: ${directory}`
-      )
+      throw new Error(`GitHub Desktop 不会使用无法识别的目录： ${directory}`)
     }
   } catch (error) {
     if (isErrnoException(error) && error.code === 'ENOENT') {
@@ -344,18 +332,14 @@ async function uninstallExternalAuthorship(globalPath: string) {
       entry !== fileName &&
       !/^[a-f0-9]{64}\.gitconfig$/.test(entry)
     ) {
-      throw new Error(
-        `GitHub Desktop will not delete an unrecognized file: ${path}`
-      )
+      throw new Error(`GitHub Desktop 不会删除无法识别的文件： ${path}`)
     }
     const contents = await optionalFile(path)
     if (
       contents === undefined ||
       !contents.toString('utf8').startsWith(header)
     ) {
-      throw new Error(
-        `GitHub Desktop will not delete an unrecognized file: ${path}`
-      )
+      throw new Error(`GitHub Desktop 不会删除无法识别的文件： ${path}`)
     }
   }
   for (const entry of entries) {
@@ -399,7 +383,7 @@ async function resolveDirectories(
     !Path.isAbsolute(paths[2])
   ) {
     throw new Error(
-      `Unable to read Git directories for '${repository.name}'. External authorship paths must be absolute and cannot contain line breaks.`
+      `无法读取 ‘’’ 的 Git 目录${repository.name}’。外部作者身份路径必须为绝对路径，且不能包含换行符。`
     )
   }
   if (paths[3] !== '') {
@@ -468,9 +452,7 @@ export function createExternalAuthorshipManager(
     const identities = new Map<string, string>()
     for (const identity of settings.identities) {
       if (!isValidManagedCommitIdentity(identity)) {
-        throw new Error(
-          'Enter a valid managed commit name and email before enabling external authorship.'
-        )
+        throw new Error('启用外部作者身份前，请输入有效的托管提交名称和邮箱。')
       }
       const contents = `[user]\n\tname = ${quote(
         identity.name
@@ -481,9 +463,7 @@ export function createExternalAuthorshipManager(
       const account = getRepositoryAccountIdentity(repository)
       const accountKey = account === null ? null : getAccountKey(account)
       if (account !== null && !identities.has(getAccountKey(account))) {
-        throw new Error(
-          `Sign in to @${account.login} once to initialize its managed commit identity.`
-        )
+        throw new Error(`登录 @${account.login} ，以初始化其托管提交身份。`)
       }
       return { repository, accountKey }
     })
@@ -523,9 +503,7 @@ export function createExternalAuthorshipManager(
         previousRouter !== undefined &&
         !previousRouter.toString('utf8').startsWith(header)
       ) {
-        throw new Error(
-          `GitHub Desktop will not overwrite an unrecognized file: ${routerPath}`
-        )
+        throw new Error(`GitHub Desktop 不会覆盖无法识别的文件： ${routerPath}`)
       }
     }
     const identityFiles = new Map<string, string>()
@@ -595,14 +573,14 @@ export function createExternalAuthorshipManager(
       const commonDir = metadata?.commonDir ?? previousCommonDir
       if (commonDir === undefined) {
         throw new Error(
-          `Locate '${repository.name}' before enabling external authorship for it.`
+          `定位 ‘’${repository.name}’，然后再为其启用外部作者身份。`
         )
       }
       const route = { id: repository.id, path: repository.path, commonDir }
       routes.push(route)
       const identityFile = identityFiles.get(accountKey)
       if (identityFile === undefined) {
-        throw new Error('Unable to find the generated managed identity file.')
+        throw new Error('找不到生成的托管身份文件。')
       }
       contents += condition(literalPattern(route.commonDir), identityFile)
       contents += condition(

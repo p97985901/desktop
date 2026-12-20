@@ -22,7 +22,7 @@ export function formatDate(
   { date = true, time = true }: IFormatDateOptions = {}
 ): string {
   if (isNaN(value.valueOf())) {
-    return 'Invalid date'
+    return '日期无效'
   }
 
   let formatString: string

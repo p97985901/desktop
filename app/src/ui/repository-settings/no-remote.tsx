@@ -13,12 +13,10 @@ interface INoRemoteProps {
 export class NoRemote extends React.Component<INoRemoteProps, {}> {
   public render() {
     return (
-      <CallToAction actionTitle="Publish" onAction={this.props.onPublish}>
+      <CallToAction actionTitle="发布" onAction={this.props.onPublish}>
         <div className="no-remote-publish-message">
-          Publish your repository to GitHub. Need help?{' '}
-          <LinkButton uri={HelpURL}>
-            Learn more about remote repositories.
-          </LinkButton>
+          将您的仓库发布到 GitHub。需要帮助？{' '}
+          <LinkButton uri={HelpURL}>了解远程仓库。</LinkButton>
         </div>
       </CallToAction>
     )

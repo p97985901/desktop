@@ -84,9 +84,9 @@ export class PullRequestListItem extends React.Component<
     const dateText = getPreferAbsoluteDates()
       ? formatDate(this.props.created)
       : formatRelative(this.props.created.getTime() - Date.now())
-    const subtitle = `#${this.props.number} opened ${dateText} by ${this.props.author}`
+    const subtitle = `#${this.props.number} 打开于 ${dateText} 作者： ${this.props.author}`
 
-    return this.props.draft ? `${subtitle} • Draft` : subtitle
+    return this.props.draft ? `${subtitle} • 草稿` : subtitle
   }
 
   private onMouseEnter = (e: React.MouseEvent) => {

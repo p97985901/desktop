@@ -1162,16 +1162,14 @@ export class API {
       if (e instanceof APIError) {
         if (org !== null) {
           throw new Error(
-            `Unable to create repository for organization '${org.login}'. Verify that the repository does not already exist and that you have permission to create a repository there.`
+            `无法为组织「」${org.login}’。请确认该仓库尚不存在，并且您有权限在该位置创建仓库。`
           )
         }
         throw e
       }
 
-      log.error(`createRepository: failed with endpoint ${this.endpoint}`, e)
-      throw new Error(
-        `Unable to publish repository. Please check if you have an internet connection and try again.`
-      )
+      log.error(`createRepository：端点失败 ${this.endpoint}`, e)
+      throw new Error(`无法发布仓库。请检查网络连接后重试。`)
     }
   }
 
@@ -1186,7 +1184,7 @@ export class API {
       return await parsedResponse<IAPIFullRepository>(response)
     } catch (e) {
       log.error(
-        `forkRepository: failed to fork ${owner}/${name} at endpoint: ${this.endpoint}`,
+        `forkRepository：派生失败 ${owner}/${name} （端点：） ${this.endpoint}`,
         e
       )
       throw e
@@ -1924,7 +1922,7 @@ export class API {
     message: string
   ): Promise<CopilotChatCompletionResponse> {
     if (!this.copilotEndpoint) {
-      throw new Error('No Copilot endpoint available')
+      throw new Error('无可用的 Copilot 端点')
     }
 
     const response = await this.request(this.copilotEndpoint, 'POST', path, {
@@ -2006,7 +2004,7 @@ export class API {
         response.status
       }, request ID: ${response.headers.get('X-Github-Request-Id')}.`
       console.error(
-        `Copilot request failed with status ${response.status}: ${internalError}`
+        `Copilot 请求失败，状态码为 ${response.status}: ${internalError}`
       )
       throw new CopilotError(
         'Something went wrong. Please, try again later.',
@@ -2028,7 +2026,7 @@ export class API {
       }
     }
 
-    throw new Error('No data line found in response')
+    throw new Error('响应中未找到数据行')
   }
 
   /**
@@ -2050,12 +2048,12 @@ export class API {
       const choice = response.choices.at(0)
 
       if (!choice) {
-        throw new Error('No choice found in response')
+        throw new Error('响应中未找到选项')
       }
 
       const message = choice.message.content
       if (!message) {
-        throw new Error('No message found in response')
+        throw new Error('响应中未找到消息')
       }
 
       return parseCopilotCommitMessage(message)
@@ -2288,7 +2286,7 @@ export async function deleteToken(
 
     return response.status === 204
   } catch (e) {
-    log.error(`deleteToken: failed with endpoint ${account.endpoint}`, e)
+    log.error(`deleteToken：端点失败 ${account.endpoint}`, e)
     return false
   }
 }

@@ -171,25 +171,22 @@ export class CreateBranch extends React.Component<
     if (targetCommit !== undefined) {
       return (
         <p>
-          Your new branch will be based on the commit '{targetCommit.summary}' (
-          {targetCommit.sha.substring(0, 7)}) from your repository.
+          您的新分支将基于提交 ‘’{targetCommit.summary}' (
+          {targetCommit.sha.substring(0, 7)}）来自您的仓库。
         </p>
       )
     } else if (tip.kind === TipState.Detached) {
       return (
         <p>
-          You do not currently have any branch checked out (your HEAD reference
-          is detached). As such your new branch will be based on your currently
-          checked out commit ({tip.currentSha.substring(0, 7)}
+          您当前没有检出任何分支（HEAD
+          引用处于游离状态）。因此您的新分支将基于当前检出的提交（
+          {tip.currentSha.substring(0, 7)}
           ).
         </p>
       )
     } else if (tip.kind === TipState.Unborn) {
       return (
-        <p>
-          Your current branch is unborn (does not contain any commits). Creating
-          a new branch will rename the current branch.
-        </p>
+        <p>当前分支尚未有任何提交（空分支）。创建新分支将重命名当前分支。</p>
       )
     } else if (tip.kind === TipState.Valid) {
       if (
@@ -237,7 +234,7 @@ export class CreateBranch extends React.Component<
       >
         <DialogContent>
           <RefNameTextBox
-            label="Name"
+            label="名称"
             ariaDescribedBy={hasError ? this.ERRORS_ID : undefined}
             initialValue={this.props.initialName}
             onValueChange={this.onBranchNameChange}
@@ -272,7 +269,7 @@ export class CreateBranch extends React.Component<
       return this.props.headerText
     }
 
-    return __DARWIN__ ? 'Create a Branch' : 'Create a branch'
+    return __DARWIN__ ? '创建分支' : '创建分支'
   }
 
   private getOkButtonText = (): string => {
@@ -280,7 +277,7 @@ export class CreateBranch extends React.Component<
       return this.props.okButtonText
     }
 
-    return __DARWIN__ ? 'Create Branch' : 'Create branch'
+    return __DARWIN__ ? '创建分支' : '创建分支'
   }
 
   private onBranchNameChange = (name: string) => {
@@ -295,7 +292,7 @@ export class CreateBranch extends React.Component<
 
     const currentError = alreadyExists
       ? {
-          error: new Error(`A branch named ${branchName} already exists.`),
+          error: new Error(`名为以下分支已存在： ${branchName} 已存在。`),
           isWarning: false,
         }
       : null
@@ -360,7 +357,7 @@ export class CreateBranch extends React.Component<
       if (!defaultBranch) {
         this.setState({
           currentError: {
-            error: new Error('Could not determine the default branch.'),
+            error: new Error('无法确定默认分支。'),
             isWarning: false,
           },
         })
@@ -374,7 +371,7 @@ export class CreateBranch extends React.Component<
       if (!upstreamDefaultBranch) {
         this.setState({
           currentError: {
-            error: new Error('Could not determine the default branch.'),
+            error: new Error('无法确定默认分支。'),
             isWarning: false,
           },
         })
@@ -429,12 +426,11 @@ export class CreateBranch extends React.Component<
     if (defaultBranch === null || defaultBranch.name === currentBranchName) {
       return (
         <div>
-          Your new branch will be based on your currently checked out branch (
+          您的新分支将基于当前检出的分支（
           <Ref>{currentBranchName}</Ref>){this.renderForkLinkSuffix()}.{' '}
           {defaultBranch?.name === currentBranchName && (
             <>
-              <Ref>{currentBranchName}</Ref> is the {defaultBranchLink} for your
-              repository.
+              <Ref>{currentBranchName}</Ref> 是 {defaultBranchLink} 决定。
             </>
           )}
         </div>
@@ -444,13 +440,13 @@ export class CreateBranch extends React.Component<
         {
           title: defaultBranch.name,
           description:
-            "The default branch in your repository. Pick this to start on something new that's not dependent on your current branch.",
+            '仓库中的默认分支。如果您想从不依赖当前分支的新工作开始，请选择此项。',
           key: StartPoint.DefaultBranch,
         },
         {
           title: currentBranchName,
           description:
-            'The currently checked out branch. Pick this if you need to build on work done on this branch.',
+            '当前检出的分支。如果您需要在该分支的工作基础上继续，请选择此项。',
           key: StartPoint.CurrentBranch,
         },
       ]
@@ -485,9 +481,8 @@ export class CreateBranch extends React.Component<
     if (currentBranchName === upstreamDefaultBranch.nameWithoutRemote) {
       return (
         <div>
-          Your new branch will be based on{' '}
-          <strong>{upstreamRepositoryFullName}</strong>
-          's {defaultBranchLink} (
+          您的新分支将基于 <strong>{upstreamRepositoryFullName}</strong>的{' '}
+          {defaultBranchLink} (
           <Ref>{upstreamDefaultBranch.nameWithoutRemote}</Ref>)
           {this.renderForkLinkSuffix()}.
         </div>
@@ -497,13 +492,13 @@ export class CreateBranch extends React.Component<
         {
           title: upstreamDefaultBranch.name,
           description:
-            "The default branch of the upstream repository. Pick this to start on something new that's not dependent on your current branch.",
+            '上游仓库的默认分支。如果您想从不依赖当前分支的新工作开始，请选择此项。',
           key: StartPoint.UpstreamDefaultBranch,
         },
         {
           title: currentBranchName,
           description:
-            'The currently checked out branch. Pick this if you need to build on work done on this branch.',
+            '当前检出的分支。如果您需要在该分支的工作基础上继续，请选择此项。',
           key: StartPoint.CurrentBranch,
         },
       ]
@@ -525,9 +520,9 @@ export class CreateBranch extends React.Component<
     if (isRepositoryWithForkedGitHubRepository(this.props.repository)) {
       return (
         <div className="secondary-text">
-          Your default branch source is determined by your{' '}
+          您的默认分支来源由您的{' '}
           <LinkButton onClick={this.onForkSettingsClick}>
-            fork behavior settings
+            派生仓库行为设置
           </LinkButton>
           .
         </div>
@@ -541,9 +536,9 @@ export class CreateBranch extends React.Component<
     if (isRepositoryWithForkedGitHubRepository(this.props.repository)) {
       return (
         <span>
-          &nbsp;as determined by your{' '}
+          ，如由您的{' '}
           <LinkButton onClick={this.onForkSettingsClick}>
-            fork behavior settings
+            派生仓库行为设置
           </LinkButton>
         </span>
       )
@@ -559,7 +554,7 @@ export class CreateBranch extends React.Component<
   ) => (
     <Row>
       <VerticalSegmentedControl
-        label="Create branch based on…"
+        label="基于以下分支创建分支…"
         items={items}
         selectedKey={selectedValue}
         onSelectionChanged={this.onBaseBranchChanged}
@@ -579,7 +574,7 @@ export class CreateBranch extends React.Component<
 /** Reusable snippet */
 const defaultBranchLink = (
   <LinkButton uri="https://help.github.com/articles/setting-the-default-branch/">
-    default branch
+    默认分支
   </LinkButton>
 )
 

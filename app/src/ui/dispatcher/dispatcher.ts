@@ -589,9 +589,7 @@ export class Dispatcher {
     if (tip.kind === TipState.Valid) {
       currentBranch = tip.branch
     } else {
-      throw new Error(
-        'Tip is not in a valid state, which is required to start the rebase flow'
-      )
+      throw new Error('提示状态无效，无法开始变基流程')
     }
 
     this.initializeMultiCommitOperation(
@@ -887,7 +885,7 @@ export class Dispatcher {
 
     if (currentError) {
       fatalError(
-        `Unhandled error ${currentError}. This shouldn't happen! All errors should be handled, even if it's just by the default handler.`
+        `未处理的错误 ${currentError}. This shouldn't happen! All errors should be handled, even if it's just by the default handler.`
       )
     }
   }
@@ -1733,9 +1731,7 @@ export class Dispatcher {
     const { conflictState } = repositoryState.changesState
     if (conflictState === null) {
       // if this doesn't exist, something is very wrong and we shouldn't proceed 😢
-      log.error(
-        'Conflict state missing during finishConflictedMerge. No merge will be committed.'
-      )
+      log.error('完成合并时缺少冲突状态。不会提交任何合并。')
       return
     }
     const result = await this.appStore._finishConflictedMerge(
@@ -1939,7 +1935,7 @@ export class Dispatcher {
       this.appStore
         ._setSignInEndpoint(endpoint)
         .then(() => this.requestBrowserAuthentication())
-        .catch(e => log.error(`Error setting sign in endpoint`, e))
+        .catch(e => log.error(`设置登录端点时出错`, e))
     }
   }
 
@@ -2165,7 +2161,7 @@ export class Dispatcher {
 
     if (filepath !== null) {
       if (isAbsolute(filepath)) {
-        log.error(`Refusing to open absolute path: ${filepath}`)
+        log.error(`拒绝打开绝对路径： ${filepath}`)
         return
       }
 
@@ -2174,9 +2170,7 @@ export class Dispatcher {
       if (resolved !== null) {
         shell.showItemInFolder(resolved)
       } else {
-        log.error(
-          `Prevented attempt to open path outside of the repository root: ${filepath}`
-        )
+        log.error(`阻止尝试打开仓库根目录之外的路径： ${filepath}`)
       }
     }
   }
@@ -2225,15 +2219,11 @@ export class Dispatcher {
     }
 
     if (repository === null) {
-      log.warn(
-        `Open Repository from URL failed, did not find or clone repository: ${url}`
-      )
+      log.warn(`从 URL 打开仓库失败，未找到或未克隆仓库： ${url}`)
       return null
     }
     if (!isRepositoryWithGitHubRepository(repository)) {
-      log.warn(
-        `Received a non-GitHub repository when opening repository from URL: ${url}`
-      )
+      log.warn(`从 URL 打开仓库时收到非 GitHub 仓库： ${url}`)
       return null
     }
 
@@ -2274,7 +2264,7 @@ export class Dispatcher {
           t.kind === 'regular' ? t.topLevelWorkingDirectory : action.path
         )
         .catch(e => {
-          log.error('Could not determine repository type', e)
+          log.error('无法确定仓库类型', e)
           return action.path
         })
 
@@ -2290,7 +2280,7 @@ export class Dispatcher {
       // provided path so that we can switch to the worktree instead of adding
       // a new repository.
       const worktrees = await listWorktrees(path).catch(e => {
-        log.error('Could not list worktrees', e)
+        log.error('无法列出工作树', e)
         return []
       })
       const worktree = matchExistingRepository(worktrees, path)
@@ -2469,7 +2459,7 @@ export class Dispatcher {
 
       this.showPopup({ type: PopupType.CLIInstalled })
     } catch (e) {
-      log.error('Error installing CLI', e)
+      log.error('安装 CLI 时出错', e)
 
       this.postError(e)
     }
@@ -2487,10 +2477,7 @@ export class Dispatcher {
     try {
       await setGenericPassword(hostname, username, password)
     } catch (e) {
-      log.error(
-        `Error saving generic git credentials: ${username}@${hostname}`,
-        e
-      )
+      log.error(`保存通用 Git 凭据时出错： ${username}@${hostname}`, e)
 
       this.postError(e)
     }
@@ -2809,14 +2796,14 @@ export class Dispatcher {
     const { tip } = branchesState
 
     if (tip.kind !== TipState.Valid) {
-      log.warn(`Could not find a branch to perform force push`)
+      log.warn(`找不到可强制推送的分支`)
       return
     }
 
     const { upstream } = tip.branch
 
     if (upstream === null) {
-      log.warn(`Could not find an upstream branch which will be pushed`)
+      log.warn(`找不到将要推送的上游分支`)
       return
     }
 
@@ -3276,7 +3263,7 @@ export class Dispatcher {
     )
 
     if (nameAfterCheckout === undefined) {
-      log.error('[cherryPick] - Failed to check out the target branch.')
+      log.error('[cherryPick] - 检出目标分支失败。')
       this.endMultiCommitOperation(repository)
       return
     }
@@ -3328,9 +3315,7 @@ export class Dispatcher {
     )
 
     if (targetBranch === undefined) {
-      log.error(
-        '[startCherryPickWithBranchName] - Unable to create branch for cherry-pick operation'
-      )
+      log.error('[startCherryPickWithBranchName] - 无法为摘取操作创建分支')
       this.endMultiCommitOperation(repository)
       return
     }
@@ -3365,9 +3350,7 @@ export class Dispatcher {
 
     const { dragData } = dragAndDropManager
     if (dragData == null || dragData.type !== DragType.Commit) {
-      log.error(
-        '[cherryPick] Invalid Cherry-picking State: Could not determine selected commits.'
-      )
+      log.error('[cherryPick] 摘取状态无效：无法确定所选提交。')
       this.endMultiCommitOperation(repository)
       return
     }
@@ -3375,9 +3358,7 @@ export class Dispatcher {
     const { tip } = branchesState
     if (tip.kind !== TipState.Valid) {
       this.endMultiCommitOperation(repository)
-      throw new Error(
-        'Tip is not in a valid state, which is required to start the cherry-pick flow.'
-      )
+      throw new Error('提示状态无效，无法开始摘取流程。')
     }
     const sourceBranch = tip.branch
     const { commits } = dragData
@@ -3431,9 +3412,7 @@ export class Dispatcher {
     }
 
     if (targetBranch === undefined) {
-      log.error(
-        '[cherryPick] Could not determine target branch for cherry-pick operation - aborting cherry-pick.'
-      )
+      log.error('[cherryPick] 无法确定摘取操作的目标分支 - 中止摘取。')
       this.endMultiCommitOperation(repository)
       return
     }
@@ -3489,9 +3468,7 @@ export class Dispatcher {
       multiCommitOperationState.operationDetail.kind !==
         MultiCommitOperationKind.CherryPick
     ) {
-      log.error(
-        '[cherryPick] - conflict state was null or not in a cherry-pick conflict state - unable to continue'
-      )
+      log.error('[cherryPick] - 冲突状态为空或不在摘取冲突状态 - 无法继续')
       this.endMultiCommitOperation(repository)
       return
     }
@@ -3610,7 +3587,7 @@ export class Dispatcher {
     if (tip.kind !== TipState.Valid) {
       this.appStore._clearCherryPickingHead(repository, null)
       this.endMultiCommitOperation(repository)
-      log.error('Tip is in unknown state. Cherry-pick aborted.')
+      log.error('提示（tip）状态未知。摘取已中止。')
       return
     }
 
@@ -3963,7 +3940,7 @@ export class Dispatcher {
         sendNonFatalException(
           'rebaseConflictsWithBranchAlreadyUpToDate',
           new Error(
-            `processMultiCommitOperationRebaseResult was invoked (which means Desktop went into a conflicts-found state) but the branch was already up-to-date, so there couldn't be any conflicts at all`
+            `已调用 processMultiCommitOperationRebaseResult（意味着 Desktop 进入了发现冲突状态），但分支实际上已是最新，不可能存在任何冲突`
           )
         )
         break
@@ -4016,7 +3993,7 @@ export class Dispatcher {
 
     if (conflictState === null) {
       log.error(
-        '[startMultiCommitOperationConflictFlow] - conflict state was null - unable to continue'
+        '[startMultiCommitOperationConflictFlow] - 冲突状态为空 - 无法继续'
       )
       this.endMultiCommitOperation(repository)
       return
@@ -4060,9 +4037,7 @@ export class Dispatcher {
     } = this.repositoryStateManager.get(repository)
 
     if (mcos === null) {
-      log.error(
-        '[completeMultiCommitOperation] - No multi commit operation to complete.'
-      )
+      log.error('[completeMultiCommitOperation] - 没有要完成的多提交操作。')
       return
     }
 
@@ -4129,7 +4104,7 @@ export class Dispatcher {
         }
         break
       case MultiCommitOperationKind.Merge:
-        throw new Error(`Unexpected multi commit operation kind ${kind}`)
+        throw new Error(`多提交操作类型意外： ${kind}`)
       default:
         assertNever(kind, `Unsupported multi operation kind ${kind}`)
     }
@@ -4219,7 +4194,7 @@ export class Dispatcher {
 
         if (conflictState == null) {
           log.error(
-            '[onConflictsFoundBanner] App is in invalid state to so conflicts dialog.'
+            '[onConflictsFoundBanner] 应用状态无效，无法显示冲突对话框。'
           )
           return
         }
@@ -4265,9 +4240,7 @@ export class Dispatcher {
     if (tip.kind === TipState.Valid) {
       currentBranch = tip.branch
     } else {
-      throw new Error(
-        'Tip is not in a valid state, which is required to start the merge operation'
-      )
+      throw new Error('提示状态无效，无法开始合并操作')
     }
 
     this.initializeMergeOperation(repository, isSquash, null)
@@ -4310,9 +4283,7 @@ export class Dispatcher {
     if (tip.kind === TipState.Valid) {
       currentBranch = tip.branch
     } else {
-      throw new Error(
-        'Tip is not in a valid state, which is required to initialize the merge operation'
-      )
+      throw new Error('提示状态无效，无法初始化合并操作')
     }
 
     this.initializeMultiCommitOperation(
@@ -4570,7 +4541,7 @@ export class Dispatcher {
     try {
       await this.appStore._addCopilotBYOKProvider(provider, secret)
     } catch (e) {
-      log.error(`Error adding BYOK Copilot provider '${provider.name}'`, e)
+      log.error(`添加 BYOK Copilot 提供商 ‘’’ 时出错${provider.name}'`, e)
       this.postError(e)
     }
   }
@@ -4586,7 +4557,7 @@ export class Dispatcher {
     try {
       await this.appStore._updateCopilotBYOKProvider(provider, secret)
     } catch (e) {
-      log.error(`Error updating BYOK Copilot provider '${provider.name}'`, e)
+      log.error(`更新 BYOK Copilot 提供商 ‘’’ 时出错${provider.name}'`, e)
       this.postError(e)
     }
   }
@@ -4596,7 +4567,7 @@ export class Dispatcher {
     try {
       await this.appStore._deleteCopilotBYOKProvider(id)
     } catch (e) {
-      log.error(`Error deleting BYOK Copilot provider '${id}'`, e)
+      log.error(`删除 BYOK Copilot 提供商 ‘’’ 时出错${id}'`, e)
       this.postError(e)
     }
   }

@@ -21,211 +21,149 @@ export class TermsAndConditions extends React.Component<
     return (
       <Dialog
         id="terms-and-conditions"
-        title="GitHub Open Source Applications Terms and Conditions"
+        title="GitHub 开源应用条款与条件"
         onSubmit={this.props.onDismissed}
         onDismissed={this.props.onDismissed}
       >
         <DialogContent>
           <p>
-            These GitHub Open Source Applications Terms and Conditions
-            ("Application Terms") are a legal agreement between you (either as
-            an individual or on behalf of an entity) and GitHub, Inc. regarding
-            your use of GitHub's applications, such as GitHub Desktop™ and
-            associated documentation ("Software"). These Application Terms apply
-            to the executable code version of the Software. Source code for the
-            Software is available separately and free of charge under open
-            source software license agreements. If you do not agree to all of
-            the terms in these Application Terms, do not download, install, use,
-            or copy the Software.
+            这些 GitHub 开源应用条款与条件（“应用条款”）是您（个人或代表实体）与
+            GitHub, Inc. 就您使用 GitHub 的应用（例如 GitHub
+            Desktop™）及相关文档（“软件”）达成的法律协议。这些应用条款适用于本软件的可执行代码版本。本软件源代码另行依据开源软件许可协议免费提供。如果您不同意这些应用条款的全部条款，请勿下载、安装、使用或复制本软件。
           </p>
 
-          <h2>Connecting to GitHub</h2>
+          <h2>连接 GitHub</h2>
 
           <p>
-            If you configure the Software to work with one or more accounts on
-            the GitHub.com website or with an instance of GitHub Enterprise
-            Server, your use of the Software will also be governed your
-            applicable GitHub.com website Terms of Service and/or the license
-            agreement applicable to your instance of GitHub Enterprise ("GitHub
-            Terms").
+            如果您将本软件配置为与 GitHub.com 网站或 GitHub Enterprise Server
+            实例配合工作，您的使用还将受适用的 GitHub.com 网站服务条款和/或您的
+            GitHub Enterprise 实例许可协议（“GitHub 条款”）的约束。
           </p>
 
           <p>
-            Any use of the Software that violates your applicable GitHub Terms
-            will also be a violation of these Application Terms.
+            任何违反适用 GitHub
+            条款而使用本软件的行为，也将构成对这些应用条款的违反。
           </p>
 
-          <h2>Open Source Licenses and Notices</h2>
+          <h2>开源许可证与声明</h2>
 
           <p>
-            The open source license for the Software is included in the "Open
-            Source Notices" documentation that is included with the Software.
-            That documentation also includes copies of all applicable open
-            source licenses.
+            本软件的开源许可证包含在随软件一起提供的“开源声明”文档中。该文档还包含所有适用开源许可证的副本。
           </p>
 
           <p>
-            To the extent the terms of the licenses applicable to open source
-            components require GitHub to make an offer to provide source code in
-            connection with the Software, such offer is hereby made, and you may
-            exercise it by contacting GitHub:{' '}
-            <LinkButton uri={contact}>contact</LinkButton>.
+            在开源组件的许可条款要求 GitHub
+            必须就本软件提供源代码的情况下，您可通过以下方式联系 GitHub
+            行使该权利： <LinkButton uri={contact}>联系</LinkButton>.
           </p>
 
           <p>
-            Unless otherwise agreed to in writing with GitHub, your agreement
-            with GitHub will always include, at a minimum, these Application
-            Terms. Open source software licenses for the Software's source code
-            constitute separate written agreements. To the limited extent that
-            the open source software licenses expressly supersede these
-            Application Terms, the open source licenses govern your agreement
-            with GitHub for the use of the Software or specific included
-            components of the Software.
+            除非您与 GitHub
+            以书面另行约定，您的协议将至少始终包含这些应用条款。本软件源代码的开源软件许可构成单独的书面协议。在开源软件许可明确取代这些应用条款的有限情况下，开源许可证将管辖您对本软件或特定包含组件的使用。
           </p>
 
-          <h2>GitHub's Logos</h2>
+          <h2>GitHub 徽标</h2>
 
           <p>
-            The license grant included with the Software is not for GitHub's
-            trademarks, which include the Software logo designs. GitHub reserves
-            all trademark and copyright rights in and to all GitHub trademarks.
-            GitHub's logos include, for instance, the stylized designs that
-            include "logo" in the file title in the "logos" folder.
+            本软件包含的许可授权不包括 GitHub
+            的商标，其中包括软件徽标设计。GitHub
+            保留其所有商标和版权权利。GitHub
+            的徽标包括，例如“logos”文件夹中文件名包含“logo”的样式化设计。
           </p>
 
           <p>
-            The names GitHub, GitHub Desktop, GitHub for Mac, GitHub for
-            Windows, Atom, the Octocat, and related GitHub logos and/or stylized
-            names are trademarks of GitHub. You agree not to display or use
-            these trademarks in any manner without GitHub's prior, written
-            permission, except as allowed by GitHub's Logos and Usage Policy:{' '}
+            GitHub、GitHub Desktop、GitHub for Mac、GitHub for
+            Windows、Atom、Octocat 及相关 GitHub 徽标和/或样式化名称是 GitHub
+            的商标。除 GitHub 徽标与使用政策允许的情形外，您同意未经 GitHub
+            事先书面许可，不得以任何方式展示或使用这些商标：{' '}
             <LinkButton uri={logos}>logos</LinkButton>.
           </p>
 
-          <h2>Privacy</h2>
+          <h2>隐私</h2>
 
           <p>
-            The Software may collect personal information. You may control what
-            information the Software collects in the settings panel. If the
-            Software does collect personal information on GitHub's behalf,
-            GitHub will process that information in accordance with the
-            <LinkButton uri={privacyStatement}>
-              GitHub Privacy Statement
-            </LinkButton>
-            .
+            本软件可能收集个人信息。您可以在设置面板中控制软件收集的信息。如果本软件代表
+            GitHub 收集个人信息，GitHub 将按照以下规定处理这些信息：
+            <LinkButton uri={privacyStatement}>GitHub 隐私声明</LinkButton>.
           </p>
 
-          <h2>Additional Services</h2>
+          <h2>附加服务</h2>
 
-          <h3>Auto-Update Services</h3>
+          <h3>自动更新服务</h3>
 
           <p>
-            The Software may include an auto-update service ("Service"). If you
-            choose to use the Service or you download Software that
-            automatically enables the Service, GitHub will automatically update
-            the Software when a new version is available.
+            本软件可能包含自动更新服务（“服务”）。如果您选择使用该服务，或下载的软件自动启用了该服务，GitHub
+            将在新版本可用时自动更新本软件。
           </p>
 
-          <h3>Disclaimers and Limitations of Liability</h3>
+          <h3>免责声明与责任限制</h3>
 
           <p>
-            THE SERVICE IS PROVIDED ON AN "AS IS" BASIS, AND NO WARRANTY, EITHER
-            EXPRESS OR IMPLIED, IS GIVEN. YOUR USE OF THE SERVICE IS AT YOUR
-            SOLE RISK. GitHub does not warrant that (i) the Service will meet
-            your specific requirements; (ii) the Service is fully compatible
-            with any particular platform; (iii) your use of the Service will be
-            uninterrupted, timely, secure, or error-free; (iv) the results that
-            may be obtained from the use of the Service will be accurate or
-            reliable; (v) the quality of any products, services, information, or
-            other material purchased or obtained by you through the Service will
-            meet your expectations; or (vi) any errors in the Service will be
-            corrected.
+            本服务按“现状”提供，不作任何明示或默示的保证。您使用本服务须自行承担风险。GitHub
+            不保证：(i) 本服务将满足您的特定要求；(ii)
+            本服务与任何特定平台完全兼容；(iii)
+            本服务将不间断、及时、安全或无错误；(iv)
+            从本服务获得的结果将准确或可靠；(v)
+            您通过本服务购买的任何产品、服务、信息或其他材料的质量将满足您的期望；或
+            (vi) 本服务中的任何错误都将被修正。
           </p>
 
           <p>
-            YOU EXPRESSLY UNDERSTAND AND AGREE THAT GITHUB SHALL NOT BE LIABLE
-            FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
-            EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO, DAMAGES FOR LOSS OF
-            PROFITS, GOODWILL, USE, DATA OR OTHER INTANGIBLE LOSSES (EVEN IF
-            GITHUB HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES) RELATED
-            TO THE SERVICE, including, for example: (i) the use or the inability
-            to use the Service; (ii) the cost of procurement of substitute goods
-            and services resulting from any goods, data, information or services
-            purchased or obtained or messages received or transactions entered
-            into through or from the Service; (iii) unauthorized access to or
-            alteration of your transmissions or data; (iv) statements or conduct
-            of any third-party on the Service; (v) or any other matter relating
-            to the Service.
+            您明确理解并同意，对于因与本服务相关的任何直接、间接、附带、特殊、后果性或惩罚性损害，包括但不限于利润、商誉、使用、数据或其他无形损失（即使
+            GitHub 已被告知可能发生此类损害），GitHub 概不负责，例如：(i)
+            使用或无法使用本服务；(ii)
+            通过本服务购买或获得的任何商品、数据、信息或服务的采购成本；(iii)
+            未经授权访问或更改您的传输或数据；(iv)
+            本服务中任何第三方对服务所做的陈述或行为；或 (v)
+            与本服务相关的任何其他事项。
           </p>
 
           <p>
-            GitHub reserves the right at any time and from time to time to
-            modify or discontinue, temporarily or permanently, the Service (or
-            any part thereof) with or without notice. GitHub shall not be liable
-            to you or to any third-party for any price change, suspension or
-            discontinuance of the Service.
+            GitHub
+            保留随时修改或终止服务（或其任何部分）的权利，无需另行通知。GitHub
+            不对服务的任何价格变更、暂停或终止向您或任何第三方负责。
           </p>
 
-          <h2>Miscellanea</h2>
+          <h2>杂项</h2>
 
           <ol>
             <li>
-              No Waiver. The failure of GitHub to exercise or enforce any right
-              or provision of these Application Terms shall not constitute a
-              waiver of such right or provision.
+              不弃权。GitHub
+              未能行使或强制执行这些应用条款中的任何权利或条款，不构成对该权利或条款的放弃。
             </li>
 
             <li>
-              Entire Agreement. These Application Terms, together with any
-              applicable Privacy Notices, constitutes the entire agreement
-              between you and GitHub and governs your use of the Software,
-              superseding any prior agreements between you and GitHub
-              (including, but not limited to, any prior versions of the
-              Application Terms).
+              完整协议。这些应用条款连同任何适用的隐私声明，构成您与 GitHub
+              之间就您使用本软件的完整协议，并取代您与 GitHub
+              之间此前任何协议（包括但不限于此前任何版本的应用条款）。
             </li>
 
             <li>
-              Governing Law. You agree that these Application Terms and your use
-              of the Software are governed under California law and any dispute
-              related to the Software must be brought in a tribunal of competent
-              jurisdiction located in or near San Francisco, California.
+              管辖法律。您同意，这些应用条款及您对本软件的使用受加利福尼亚州法律管辖，且与本软件相关的任何争议必须在位于加州旧金山或附近的有管辖权的法庭提起。
             </li>
 
             <li>
-              Third-Party Packages. The Software supports third-party "Packages"
-              which may modify, add, remove, or alter the functionality of the
-              Software. These Packages are not covered by these Application
-              Terms and may include their own license which governs your use of
-              that particular package.
+              第三方包。本软件支持可能修改、添加、移除或改变本软件功能的第三方“包”。这些包不受这些应用条款的约束，并可能包含约束您对该特定包使用的许可。
             </li>
 
             <li>
-              No Modifications; Complete Agreement. These Application Terms may
-              only be modified by a written amendment signed by an authorized
-              representative of GitHub, or by the posting by GitHub of a revised
-              version. These Application Terms, together with any applicable
-              Open Source Licenses and Notices and GitHub's Privacy Statement,
-              represent the complete and exclusive statement of the agreement
-              between you and us. These Application Terms supersede any proposal
-              or prior agreement oral or written, and any other communications
-              between you and GitHub relating to the subject matter of these
-              terms.
+              不得修改；完整协议。仅可通过经 GitHub
+              授权代表签字的书面修正案，或通过 GitHub
+              发布修订版本的方式修改这些应用条款。这些应用条款连同任何适用的开源许可证与声明以及
+              GitHub
+              隐私声明，构成您与我们之间协议的完整且排他的陈述。这些应用条款取代任何口头或书面的提案以及您与
+              GitHub 之间与这些条款主题相关的其他通信。
             </li>
 
             <li>
-              License to GitHub Policies. These Application Terms are licensed
-              under the{' '}
-              <LinkButton uri={license}>
-                Creative Commons Attribution license
-              </LinkButton>
-              . You may use it freely under the terms of the Creative Commons
-              license.
+              许可政策。本应用条款采用以下许可发布：{' '}
+              <LinkButton uri={license}>Creative Commons 署名许可</LinkButton>
+              。您可以在 Creative Commons 许可证条款下自由使用它。
             </li>
 
             <li>
-              Contact Us. Please send any questions about these Application
-              Terms to <LinkButton uri={contact}>support@github.com</LinkButton>
-              .
+              联系我们。如对这些应用条款有任何问题，请发送至{' '}
+              <LinkButton uri={contact}>support@github.com</LinkButton>.
             </li>
           </ol>
         </DialogContent>

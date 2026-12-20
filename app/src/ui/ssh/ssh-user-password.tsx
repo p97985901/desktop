@@ -36,7 +36,7 @@ export class SSHUserPassword extends React.Component<
       <Dialog
         id="ssh-user-password"
         type="normal"
-        title="SSH User Password"
+        title="SSH 用户密码"
         backdropDismissable={false}
         onSubmit={this.onSubmit}
         onDismissed={this.onCancel}
@@ -44,14 +44,14 @@ export class SSHUserPassword extends React.Component<
         <DialogContent>
           <Row>
             <PasswordTextBox
-              label={`Enter password for '${this.props.username}':`}
+              label={`输入 ‘’’ 的密码${this.props.username}':`}
               value={this.state.password}
               onValueChanged={this.onValueChanged}
             />
           </Row>
           <Row>
             <Checkbox
-              label="Remember password"
+              label="记住密码"
               value={
                 this.state.rememberPassword
                   ? CheckboxValue.On

@@ -234,7 +234,7 @@ export class AuthorInput extends React.Component<
         </div>
         <div className="shadow-input" ref={this.shadowInputRef} />
         <label id="author-input-label" className="label" htmlFor="author-input">
-          Co-Authors&nbsp;
+          共同作者&nbsp;
         </label>
         {this.renderAuthors()}
         <AutocompletingInput<UserHit>
@@ -363,7 +363,7 @@ export class AuthorInput extends React.Component<
       }
     }
 
-    let actionDescription = `Removed ${authorToRemove.username}`
+    let actionDescription = `移除了 ${authorToRemove.username}`
     if (isKnownAuthor(authorToRemove)) {
       actionDescription += ` (${authorToRemove.name})`
     }
@@ -485,7 +485,7 @@ export class AuthorInput extends React.Component<
     const newAuthors = [...this.authorsForUpdate, authorToAdd]
     this.emitAuthorsUpdated(newAuthors)
 
-    let actionDescription = `Added ${authorToAdd.username}`
+    let actionDescription = `添加了 ${authorToAdd.username}`
     if (!isKnownAuthor(authorToAdd)) {
       this.attemptUnknownAuthorSearch(authorToAdd)
     } else {
@@ -566,7 +566,7 @@ export class AuthorInput extends React.Component<
     )
     if (failed !== undefined) {
       this.setState({
-        lastActionDescription: `Error: user ${failed.username} not found`,
+        lastActionDescription: `错误：用户 ${failed.username} 未找到`,
       })
     }
   }

@@ -285,7 +285,7 @@ export async function updateWorkingDirectorySelectionDiff(
         run: active,
         error: new AssistedCommitError(
           'selection-changed',
-          'The original partial diff changed during display refresh. Review and reselect current changes.'
+          '原始部分差异在显示刷新期间已更改。请重新核对并重新选择当前更改。'
         ),
       }
     }
@@ -336,7 +336,7 @@ export async function updateWorkingDirectorySelectionDiff(
           run: active,
           error: new AssistedCommitError(
             'selection-changed',
-            'The selected diff changed during refresh. Review and reselect current changes.'
+            '所选差异在刷新期间已更改。请重新核对并重新选择当前更改。'
           ),
         }
       }
@@ -389,7 +389,7 @@ export async function updateWorkingDirectorySelectionDiff(
           run: active,
           error: new AssistedCommitError(
             'selection-changed',
-            'Selected files changed while their diff was being verified. Review and reselect current changes.'
+            '所选文件在其差异验证期间已更改。请重新核对并重新选择当前更改。'
           ),
         }
       }

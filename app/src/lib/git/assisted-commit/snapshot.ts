@@ -120,7 +120,7 @@ export async function retryAssistedCommitCleanup(
   ) {
     throw new AssistedCommitError(
       'busy',
-      'Cannot clean temporary files while the assisted commit snapshot is active'
+      '辅助提交快照活动期间无法清理临时文件'
     )
   }
   cleanup.disposing = true
@@ -164,7 +164,7 @@ export async function retryAssistedCommitCleanup(
     }
     throw new AssistedCommitError(
       'cleanup-failed',
-      'Could not remove owned assisted commit temporary files',
+      '移除自有辅助提交临时文件失败',
       { cause, cleanupToken: token }
     )
   } finally {
@@ -179,7 +179,7 @@ function frozenInputFilterConfiguration(output: string): ReadonlyArray<string> {
     if (delimiter === -1) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Cannot freeze malformed Git filter configuration',
+        '无法冻结格式错误的 Git 过滤器配置',
         { diagnostic: 'repo-or-config' }
       )
     }
@@ -257,7 +257,7 @@ function validateSelectionPaths(request: ICopilotAssistedCommitRequest): void {
     ) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Conflicts and submodules cannot be included in assisted commits',
+        '冲突和子模块无法包含在辅助提交中',
         { diagnostic: 'submodule-or-conflict' }
       )
     }
@@ -444,7 +444,7 @@ async function ensurePartialDiffIsUntransformed(
     if (textconv.exitCode === 0) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Partial selections from text-converted diffs are not supported',
+        '部分选择不支持文本转换差异',
         { diagnostic: 'partial-conversion' }
       )
     }
@@ -483,11 +483,9 @@ export async function captureAssistedCommitSnapshot(
   const request = cloneRequest(input)
   validateSelectionPaths(request)
   if (request.files.length === 0 && !request.allowEmptyCommit) {
-    throw new AssistedCommitError(
-      'unsafe-selection',
-      'No changes are selected',
-      { diagnostic: 'selection-or-file' }
-    )
+    throw new AssistedCommitError('unsafe-selection', '未选择任何更改', {
+      diagnostic: 'selection-or-file',
+    })
   }
   await options.onProgress?.({ kind: 'capturing' })
   checkAssistedCommitCancellation(options.signal)
@@ -767,9 +765,7 @@ export async function captureAssistedCommitSnapshot(
       if (!deleted && !('bytes' in state)) {
         throw new AssistedCommitError(
           'unsafe-selection',
-          `Selected file is missing or is a directory: ${JSON.stringify(
-            file.path
-          )}`,
+          `所选文件缺失或是目录： ${JSON.stringify(file.path)}`,
           { diagnostic: 'selection-or-file' }
         )
       }
@@ -910,9 +906,9 @@ export async function captureAssistedCommitSnapshot(
       )
       const diff = large
         ? {
-            text: `Selected content change: ${JSON.stringify(
+            text: `所选内容变更： ${JSON.stringify(
               file.path
-            )} (too large for hunk splitting)\n`,
+            )} （对于分块拆分来说太大） `,
             parsed: null,
           }
         : await frozenDiff(
@@ -1004,7 +1000,7 @@ export async function captureAssistedCommitSnapshot(
         ) {
           throw new AssistedCommitError(
             'unsafe-selection',
-            'Index-aware conversion changes partial diff identity; select the complete file or refresh selection',
+            '索引感知转换改变了部分差异标识；请选择完整文件或刷新选择',
             { diagnostic: 'partial-conversion' }
           )
         }
@@ -1031,7 +1027,7 @@ export async function captureAssistedCommitSnapshot(
       if (selectedTree === baseTree) {
         throw new AssistedCommitError(
           'unsafe-selection',
-          `Selected file has no commit delta: ${JSON.stringify(file.path)}`,
+          `所选文件没有提交增量： ${JSON.stringify(file.path)}`,
           { diagnostic: 'no-commit-delta' }
         )
       }
@@ -1171,7 +1167,7 @@ export async function captureAssistedCommitSnapshot(
     } catch (cleanupError) {
       throw new AssistedCommitError(
         'cleanup-failed',
-        'Snapshot capture and temporary resource cleanup failed',
+        '快照捕获和临时资源清理均失败',
         {
           cause: new AggregateError([error, cleanupError]),
           cleanupToken,
@@ -1192,10 +1188,7 @@ export async function disposeAssistedCommitSnapshot(
     if (disposedSnapshots.has(snapshot)) {
       return
     }
-    throw new AssistedCommitError(
-      'disposed',
-      'Snapshot was not captured by Desktop'
-    )
+    throw new AssistedCommitError('disposed', '快照不是由 Desktop 捕获的')
   }
   await retryAssistedCommitCleanup(data.cleanupToken, options)
 }
@@ -1237,7 +1230,7 @@ export async function withAssistedCommitSnapshot<T>(
           : undefined
       throw new AssistedCommitError(
         recovery === undefined ? 'cleanup-failed' : 'recovery-failed',
-        'Could not dispose the assisted commit snapshot',
+        '释放辅助提交快照失败',
         {
           cleanupToken:
             cleanup instanceof AssistedCommitError

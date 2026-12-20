@@ -28,7 +28,7 @@ export function createAuthenticatedImageTokenResolver(
         sender.isDestroyed() ||
         !isTrustedIPCSender(sender)
       ) {
-        return Promise.reject(new Error('Image authentication unavailable'))
+        return Promise.reject(new Error('图像身份验证不可用'))
       }
 
       return new Promise((resolve, reject) => {
@@ -39,7 +39,7 @@ export function createAuthenticatedImageTokenResolver(
           if (resolvedToken) {
             resolve(resolvedToken)
           } else {
-            reject(new Error('Image authentication unavailable'))
+            reject(new Error('图像身份验证不可用'))
           }
         }
         const timeout = setTimeout(() => finish(null), timeoutMilliseconds)

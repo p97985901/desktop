@@ -94,7 +94,7 @@ const confirmRevealDirectory = invokeProxy('confirm-reveal-directory', 0)
 export const showItemInFolder = (path: string) =>
   pathExists(path)
     .then(() => _showItemInFolder(path))
-    .catch(err => log.error(`Unable show item in folder '${path}'`, err))
+    .catch(err => log.error(`无法在文件夹中显示项目 ‘’${path}'`, err))
 
 const UNSAFE_openDirectory = sendProxy('unsafe-open-directory', 1)
 
@@ -133,14 +133,14 @@ async function revealAfterConfirmation(
 ) {
   const confirmed = await dependencies.confirmReveal().catch(err => {
     // If the warning cannot be shown, leave the path untouched.
-    log.error(`Unable to confirm revealing folder '${path}'`, err)
+    log.error(`无法确认在文件夹中显示 ‘’${path}'`, err)
     return false
   })
 
   if (confirmed) {
     await dependencies
       .revealItem(path)
-      .catch(err => log.error(`Unable to reveal folder '${path}'`, err))
+      .catch(err => log.error(`无法在文件夹中显示 ‘’${path}'`, err))
   }
 }
 
@@ -155,7 +155,7 @@ export async function showFolderContents(
   dependencies = defaultShowFolderContentsDependencies
 ) {
   const stats = await dependencies.stat(path).catch(err => {
-    log.error(`Unable to retrieve file information for ${path}`, err)
+    log.error(`无法获取文件信息： ${path}`, err)
     return null
   })
 
@@ -163,16 +163,16 @@ export async function showFolderContents(
     if (dependencies.isDarwin) {
       await dependencies
         .revealItem(path)
-        .catch(err => log.error(`Unable to reveal folder '${path}'`, err))
+        .catch(err => log.error(`无法在文件夹中显示 ‘’${path}'`, err))
     }
     return
   }
 
   if (!stats.isDirectory()) {
-    log.error(`Trying to get the folder contents of a non-folder at '${path}'`)
+    log.error(`尝试获取非文件夹在 ‘’’ 的文件夹内容${path}'`)
     await dependencies
       .revealItem(path)
-      .catch(err => log.error(`Unable to reveal folder '${path}'`, err))
+      .catch(err => log.error(`无法在文件夹中显示 ‘’${path}'`, err))
     return
   }
 
@@ -186,14 +186,12 @@ export async function showFolderContents(
   // Warn only when metadata identifies an application bundle. Spotlight may
   // have no metadata for ordinary folders while indexing or on excluded volumes.
   const isBundle = await dependencies.isApplicationBundle(path).catch(err => {
-    log.error(`Failed to load metadata for path '${path}'`, err)
+    log.error(`加载路径 ‘’’ 的元数据失败${path}'`, err)
     return false
   })
 
   if (isBundle) {
-    log.info(
-      `Preventing direct open of path '${path}' because it was identified as an application bundle`
-    )
+    log.info(`阻止直接打开路径 ‘’${path}，因为它被识别为应用包`)
 
     await revealAfterConfirmation(path, dependencies)
   } else {
@@ -212,7 +210,7 @@ export async function writeClipboardText(text: string): Promise<boolean> {
     await writeClipboardTextProxy(text)
     return true
   } catch (error) {
-    log.error('Failed to write text to clipboard', error)
+    log.error('将文本写入剪贴板失败', error)
     return false
   }
 }

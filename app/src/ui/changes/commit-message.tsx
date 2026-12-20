@@ -96,14 +96,14 @@ const commitModeOptions: ReadonlyArray<
 > = [
   {
     id: 'manual',
-    label: 'Commit',
-    description: 'Write the commit summary and description yourself.',
+    label: '绕过提交钩子',
+    description: '自行编写提交摘要和描述。',
   },
   {
     id: 'copilot',
-    label: 'Commit with Copilot',
+    label: '使用 Copilot 提交',
     description:
-      'Copilot groups the selected changes into one or more commits and writes a message for each.',
+      'Copilot 将所选更改分组为一次或多次提交，并为每次提交编写信息。',
   },
 ]
 
@@ -522,7 +522,7 @@ export class CommitMessage extends React.Component<
       this.props.mostRecentLocalCommit !== null
     ) {
       this.setState({
-        isCommittingStatusMessage: `Committed Just now - ${this.props.mostRecentLocalCommit.summary} (Sha: ${this.props.mostRecentLocalCommit.shortSha})`,
+        isCommittingStatusMessage: `刚刚已提交 - ${this.props.mostRecentLocalCommit.summary} (Sha: ${this.props.mostRecentLocalCommit.shortSha})`,
       })
     }
 
@@ -800,9 +800,7 @@ export class CommitMessage extends React.Component<
     ) {
       this.props.onShowPopup({
         type: PopupType.Error,
-        error: new Error(
-          'The selected changes or commit options changed. Review your selection and try again.'
-        ),
+        error: new Error('所选更改或提交选项已更改。请重新核对选择后重试。'),
       })
       return
     }
@@ -845,9 +843,7 @@ export class CommitMessage extends React.Component<
       ) {
         this.props.onShowPopup({
           type: PopupType.Error,
-          error: new Error(
-            'The selected changes or commit options changed. Review your selection and try again.'
-          ),
+          error: new Error('所选更改或提交选项已更改。请重新核对选择后重试。'),
         })
         return
       }
@@ -956,7 +952,7 @@ export class CommitMessage extends React.Component<
       return
     }
 
-    const timer = startTimer('create commit', this.props.repository)
+    const timer = startTimer('创建提交', this.props.repository)
     const commitCreated = await this.props.onCreateCommit(commitContext)
     timer.done()
 
@@ -1037,15 +1033,15 @@ export class CommitMessage extends React.Component<
       >
         <div id={this.assistedAuthorWarningID} role="alert">
           <p>
-            Your commit author email does not meet this repository's rules.
-            {canBypass && ' You can bypass these rules.'}
+            您的提交作者邮箱不符合此仓库的规则。
+            {canBypass && ' 您可绕过这些规则。'}
           </p>
           {repository.gitHubRepository !== null && branch !== null && (
             <RepoRulesMetadataFailureList
               repository={repository.gitHubRepository}
               branch={branch}
               failures={repoRuleCommitAuthorFailures}
-              leadingText="The commit author email"
+              leadingText="提交作者邮箱"
             />
           )}
         </div>
@@ -1054,7 +1050,7 @@ export class CommitMessage extends React.Component<
           onClick={this.onOpenRepositorySettings}
           disabled={this.isBusy}
         >
-          Update author email
+          更新作者邮箱
         </Button>
       </CommitWarning>
     )
@@ -1250,11 +1246,11 @@ export class CommitMessage extends React.Component<
   private get toggleCoAuthorsText(): string {
     return this.props.showCoAuthoredBy
       ? __DARWIN__
-        ? 'Remove Co-Authors'
-        : 'Remove co-authors'
+        ? '移除共同作者'
+        : '移除共同作者'
       : __DARWIN__
-      ? 'Add Co-Authors'
-      : 'Add co-authors'
+      ? '添加共同作者'
+      : '添加共同作者'
   }
 
   private getAddRemoveCoAuthorsMenuItem(): IMenuItem {
@@ -1281,8 +1277,8 @@ export class CommitMessage extends React.Component<
 
     return {
       label: __DARWIN__
-        ? 'Generate Commit Message with Copilot'
-        : 'Generate commit message with Copilot',
+        ? '使用 Copilot 生成提交信息'
+        : '使用 Copilot 生成提交信息',
       action: () => {
         if (this.isBusy) {
           return
@@ -1340,12 +1336,8 @@ export class CommitMessage extends React.Component<
   }
 
   private getCommitSpellcheckEnabilityMenuItem(isEnabled: boolean): IMenuItem {
-    const enableLabel = __DARWIN__
-      ? 'Enable Commit Spellcheck'
-      : 'Enable commit spellcheck'
-    const disableLabel = __DARWIN__
-      ? 'Disable Commit Spellcheck'
-      : 'Disable commit spellcheck'
+    const enableLabel = __DARWIN__ ? '启用提交拼写检查' : '启用提交拼写检查'
+    const disableLabel = __DARWIN__ ? '禁用提交拼写检查' : '禁用提交拼写检查'
     return {
       label: isEnabled ? disableLabel : enableLabel,
       action: () => this.props.onCommitSpellcheckEnabledChanged(!isEnabled),
@@ -1404,17 +1396,17 @@ export class CommitMessage extends React.Component<
     const noFilesSelected = filesSelected.length === 0
     const noChangesAvailable = !commitToAmend && noFilesSelected
 
-    let ariaLabel = 'Generate commit message with Copilot'
+    let ariaLabel = '使用 Copilot 生成提交信息'
     const canCancelGenerateCommitMessage = this.canCancelGenerateCommitMessage
     const showCancelGenerateCommitMessage =
       isGeneratingCommitMessage === true && canCancelGenerateCommitMessage
 
     if (!isGeneratingCommitMessage && noChangesAvailable) {
-      ariaLabel += '. Files must be selected to generate a commit message.'
+      ariaLabel += '。生成提交信息前必须先选择文件。'
     } else if (showCancelGenerateCommitMessage) {
-      ariaLabel = 'Cancel generating commit details'
+      ariaLabel = '取消生成提交详情'
     } else if (isGeneratingCommitMessage) {
-      ariaLabel = 'Generating commit details…'
+      ariaLabel = '正在生成提交详情…'
     }
 
     return (
@@ -1434,9 +1426,7 @@ export class CommitMessage extends React.Component<
           }
         >
           <AriaLiveContainer
-            message={
-              isGeneratingCommitMessage ? 'Generating commit details…' : ''
-            }
+            message={isGeneratingCommitMessage ? '正在生成提交详情…' : ''}
           />
           <Octicon
             symbol={
@@ -1446,7 +1436,7 @@ export class CommitMessage extends React.Component<
             }
           />
           {shouldShowGenerateCommitMessageCallOut && (
-            <span className="call-to-action-bubble">New</span>
+            <span className="call-to-action-bubble">新建</span>
           )}
         </Button>
       </>
@@ -1454,7 +1444,7 @@ export class CommitMessage extends React.Component<
   }
 
   private renderCommitOptionsButton() {
-    const ariaLabel = 'Configure commit options'
+    const ariaLabel = '配置提交选项'
 
     return (
       <>
@@ -1504,7 +1494,7 @@ export class CommitMessage extends React.Component<
           this.props.canPushAfterCommit !== false &&
           this.props.commitToAmend === null &&
           !this.props.repository.isTutorialRepository,
-        label: 'Push after committing',
+        label: '提交后推送',
         action: this.onPushAfterCommitChanged,
       })
     }
@@ -1513,7 +1503,7 @@ export class CommitMessage extends React.Component<
       type: 'checkbox',
       checked: this.props.skipCommitHooks,
       enabled: !this.isBusy,
-      label: __DARWIN__ ? 'Bypass Commit Hooks' : 'Bypass Commit hooks',
+      label: __DARWIN__ ? '绕过提交钩子' : '绕过提交钩子',
       action: () => {
         this.updateCommitOptions({
           skipCommitHooks: !this.props.skipCommitHooks,
@@ -1525,9 +1515,7 @@ export class CommitMessage extends React.Component<
       type: 'checkbox',
       checked: this.props.signOffCommits,
       enabled: !this.isBusy,
-      label: __DARWIN__
-        ? 'Add Signed-off-by Trailer'
-        : 'Add Signed-off-by trailer',
+      label: __DARWIN__ ? '添加 Signed-off-by 尾注' : '添加 Signed-off-by 尾注',
       action: () => {
         this.updateCommitOptions({
           signOffCommits: !this.props.signOffCommits,
@@ -1540,7 +1528,7 @@ export class CommitMessage extends React.Component<
         type: 'checkbox',
         checked: this.props.allowEmptyCommit,
         enabled: !this.isBusy,
-        label: __DARWIN__ ? 'Allow Empty Commit' : 'Allow empty commit',
+        label: __DARWIN__ ? '允许空提交' : '允许空提交',
         action: () => {
           this.updateCommitOptions({
             allowEmptyCommit: !this.props.allowEmptyCommit,
@@ -1698,11 +1686,9 @@ export class CommitMessage extends React.Component<
     if (commitToAmend !== null) {
       return (
         <CommitWarning icon={CommitWarningIcon.Information}>
-          Your changes will modify your <strong>most recent commit</strong>.{' '}
-          <LinkButton onClick={this.props.onStopAmending}>
-            Stop amending
-          </LinkButton>{' '}
-          to make these changes as a new commit.
+          您的更改将修改您的 <strong>最近一次提交</strong>.{' '}
+          <LinkButton onClick={this.props.onStopAmending}>停止修订</LinkButton>{' '}
+          以新提交形式做出这些更改。
         </CommitWarning>
       )
     } else {
@@ -1778,10 +1764,9 @@ export class CommitMessage extends React.Component<
     if (showNoWriteAccess) {
       return (
         <CommitWarning icon={CommitWarningIcon.Warning}>
-          You don't have write access to <strong>{repository.name}</strong>.
-          Want to{' '}
+          您无权写入 <strong>{repository.name}</strong>。是否要{' '}
           <LinkButton onClick={this.props.onShowCreateForkDialog}>
-            create a fork
+            创建派生仓库
           </LinkButton>
           ?
         </CommitWarning>
@@ -1797,9 +1782,8 @@ export class CommitMessage extends React.Component<
 
       return (
         <CommitWarning icon={CommitWarningIcon.Warning}>
-          <strong>{branch}</strong> is a protected branch. Want to{' '}
-          <LinkButton onClick={this.onSwitchBranch}>switch branches</LinkButton>
-          ?
+          <strong>{branch}</strong> 是受保护分支。是否要{' '}
+          <LinkButton onClick={this.onSwitchBranch}>切换分支</LinkButton>?
         </CommitWarning>
       )
     } else if (repoRuleWarningToDisplay === 'publish') {
@@ -1809,22 +1793,19 @@ export class CommitMessage extends React.Component<
         <CommitWarning
           icon={canBypass ? CommitWarningIcon.Warning : CommitWarningIcon.Error}
         >
-          The branch name <strong>{branch}</strong> fails{' '}
+          分支名称 <strong>{branch}</strong> 失败{' '}
           <RepoRulesetsForBranchLink
             repository={repository.gitHubRepository}
             branch={branch}
           >
-            one or more rules
+            一条或多条规则
           </RepoRulesetsForBranchLink>{' '}
-          that {canBypass ? 'would' : 'will'} prevent it from being published
-          {canBypass && ', but you can bypass them. Proceed with caution!'}
+          即 {canBypass ? 'would' : 'will'} 阻止其发布
+          {canBypass && '。但您可绕过这些规则。操作时请谨慎！'}
           {!canBypass && (
             <>
-              . Want to{' '}
-              <LinkButton onClick={this.onSwitchBranch}>
-                switch branches
-              </LinkButton>
-              ?
+              。是否要{' '}
+              <LinkButton onClick={this.onSwitchBranch}>切换分支</LinkButton>?
             </>
           )}
         </CommitWarning>
@@ -1840,14 +1821,13 @@ export class CommitMessage extends React.Component<
             repository={repository.gitHubRepository}
             branch={branch}
           >
-            One or more rules
+            一条或多条规则
           </RepoRulesetsForBranchLink>{' '}
-          apply to the branch <strong>{branch}</strong> that require signed
-          commits
-          {canBypass && ', but you can bypass them. Proceed with caution!'}
+          应用到分支 <strong>{branch}</strong> 要求已签名提交的规则
+          {canBypass && '。但您可绕过这些规则。操作时请谨慎！'}
           {!canBypass && '.'}{' '}
           <LinkButton uri="https://docs.github.com/authentication/managing-commit-signature-verification/signing-commits">
-            Learn more about commit signing.
+            了解提交签名。
           </LinkButton>
         </CommitWarning>
       )
@@ -1862,18 +1842,15 @@ export class CommitMessage extends React.Component<
             repository={repository.gitHubRepository}
             branch={branch}
           >
-            One or more rules
+            一条或多条规则
           </RepoRulesetsForBranchLink>{' '}
-          apply to the branch <strong>{branch}</strong> that{' '}
-          {canBypass ? 'would' : 'will'} prevent pushing
-          {canBypass && ', but you can bypass them. Proceed with caution!'}
+          应用到分支 <strong>{branch}</strong> 即 {canBypass ? 'would' : 'will'}{' '}
+          阻止推送
+          {canBypass && '。但您可绕过这些规则。操作时请谨慎！'}
           {!canBypass && (
             <>
-              . Want to{' '}
-              <LinkButton onClick={this.onSwitchBranch}>
-                switch branches
-              </LinkButton>
-              ?
+              。是否要{' '}
+              <LinkButton onClick={this.onSwitchBranch}>切换分支</LinkButton>?
             </>
           )}
         </CommitWarning>
@@ -1899,9 +1876,7 @@ export class CommitMessage extends React.Component<
       return
     }
 
-    const header = __DARWIN__
-      ? 'Commit Message Rule Failures'
-      : 'Commit message rule failures'
+    const header = __DARWIN__ ? '提交信息规则失败' : '提交信息规则失败'
     return (
       <Popover
         anchor={this.summaryTextInput}
@@ -1917,7 +1892,7 @@ export class CommitMessage extends React.Component<
           repository={repository.gitHubRepository}
           branch={branch}
           failures={this.state.repoRuleCommitMessageFailures}
-          leadingText="This commit message"
+          leadingText="此提交信息"
         />
       </Popover>
     )
@@ -1995,7 +1970,7 @@ export class CommitMessage extends React.Component<
       return verb
     }
 
-    return `${verb} to ${branch}`
+    return `${verb} 到 ${branch}`
   }
 
   private getButtonText() {
@@ -2018,7 +1993,7 @@ export class CommitMessage extends React.Component<
 
     const isAmending = commitToAmend !== null
     return isAmending
-      ? `${this.getButtonVerb()} last commit`
+      ? `${this.getButtonVerb()} 最后一次提交`
       : this.getCommittingButtonTitle()
   }
 
@@ -2029,15 +2004,15 @@ export class CommitMessage extends React.Component<
 
     const isSummaryBlank = isEmptyOrWhitespace(this.summaryOrPlaceholder)
     if (isSummaryBlank) {
-      return `A commit summary is required to commit`
+      return `提交时必须填写提交摘要`
     } else if (
       !this.props.anyFilesSelected &&
       this.props.anyFilesAvailable &&
       !this.props.allowEmptyCommit
     ) {
-      return `Select one or more files to commit`
+      return `请选择一个或多个要提交的文件`
     } else if (this.props.isCommitting) {
-      return `Committing changes…`
+      return `正在提交更改…`
     }
 
     return undefined
@@ -2067,9 +2042,7 @@ export class CommitMessage extends React.Component<
     return (
       <>
         {loading}
-        {isGeneratingCommitMessage
-          ? 'Generating commit details…'
-          : this.getButtonText()}
+        {isGeneratingCommitMessage ? '正在生成提交详情…' : this.getButtonText()}
       </>
     )
   }
@@ -2085,14 +2058,14 @@ export class CommitMessage extends React.Component<
 
     const tooltip = isCopilotCommitMode
       ? buttonEnabled
-        ? `${this.getButtonTitle()} with Copilot`
+        ? `${this.getButtonTitle()} （使用 Copilot）`
         : this.hasCommitAuthorRuleFailure
-        ? "Your commit author email does not meet this repository's rules."
+        ? '您的提交作者邮箱不符合此仓库的规则。'
         : anyFilesSelected || allowEmptyCommit
         ? undefined
-        : 'Select one or more files to commit'
+        : '请选择一个或多个要提交的文件'
       : isGeneratingCommitMessage
-      ? 'Generating commit details…'
+      ? '正在生成提交详情…'
       : this.getButtonTooltip(buttonEnabled)
 
     const ariaDescribedBy =
@@ -2114,7 +2087,7 @@ export class CommitMessage extends React.Component<
         tooltipDismissable={false}
         onlyShowTooltipWhenOverflowed={buttonEnabled}
         ariaDescribedBy={ariaDescribedBy}
-        dropdownAriaLabel="Choose how to commit"
+        dropdownAriaLabel="选择提交方式"
         onCheckedOptionChange={this.onCommitModeChanged}
         onDropdownOpened={this.onCommitModeDropdownOpened}
         onSubmit={this.onSubmit}
@@ -2145,7 +2118,7 @@ export class CommitMessage extends React.Component<
     const { isGeneratingCommitMessage } = this.props
     const buttonEnabled = this.isManualCommitButtonEnabled()
     const tooltip = isGeneratingCommitMessage
-      ? 'Generating commit details…'
+      ? '正在生成提交详情…'
       : this.getButtonTooltip(buttonEnabled)
 
     return (
@@ -2170,21 +2143,17 @@ export class CommitMessage extends React.Component<
         delay={0}
         tooltip={
           <>
-            <div className="title">
-              Great commit summaries contain fewer than 50 characters
-            </div>
-            <div className="description">
-              Place extra information in the description field.
-            </div>
+            <div className="title">优秀的提交摘要应少于 50 个字符</div>
+            <div className="description">将额外信息放在描述字段中。</div>
           </>
         }
         ariaLiveMessage={
-          'Great commit summaries contain fewer than 50 characters. Place extra information in the description field.'
+          '优秀的提交摘要应少于 50 个字符。将额外信息放在描述字段中。'
         }
         direction={TooltipDirection.NORTH}
         className="length-hint"
         tooltipClassName="length-hint-tooltip"
-        ariaLabel="Open Summary Length Info"
+        ariaLabel="打开提交摘要长度信息"
       >
         <Octicon symbol={octicons.lightBulb} />
       </ToggledtippedContent>
@@ -2205,7 +2174,7 @@ export class CommitMessage extends React.Component<
     let bypassMessage = ''
     if (canBypass) {
       ariaLabelPrefix = 'Warning'
-      bypassMessage = ', but you can bypass them'
+      bypassMessage = '，但您可绕过这些规则'
     } else {
       ariaLabelPrefix = 'Error'
     }
@@ -2214,7 +2183,7 @@ export class CommitMessage extends React.Component<
       <button
         id="commit-message-failure-hint"
         className="commit-message-failure-hint button-component"
-        aria-label={`${ariaLabelPrefix}: Commit message fails repository rules${bypassMessage}. View details.`}
+        aria-label={`${ariaLabelPrefix}： 提交信息不符合仓库规则${bypassMessage}。查看详情。`}
         aria-haspopup="dialog"
         aria-expanded={this.state.isRuleFailurePopoverOpen}
         onClick={this.toggleRuleFailurePopover}
@@ -2237,13 +2206,13 @@ export class CommitMessage extends React.Component<
 
     const text =
       hookName === 'pre-auto-gc' && status === 'finished'
-        ? 'Optimizing repository…'
+        ? '正在优化仓库…'
         : status === 'started'
-        ? `${hookName} hook running…`
+        ? `${hookName} 钩子运行中…`
         : status === 'finished'
-        ? `${hookName} hook finished`
+        ? `${hookName} 钩子完成`
         : status === 'failed'
-        ? `${hookName} hook failed`
+        ? `${hookName} 钩子失败`
         : assertNever(status, `Unknown hook status: ${status}`)
 
     const cn = classNames('commit-progress', {
@@ -2253,7 +2222,7 @@ export class CommitMessage extends React.Component<
       <div className={cn}>
         <div className="description">{text}</div>
         {onShowCommitProgress && (
-          <Button tooltip="Show commit progress" onClick={onShowCommitProgress}>
+          <Button tooltip="显示提交进度" onClick={onShowCommitProgress}>
             <Octicon symbol={octicons.terminal} />
           </Button>
         )}
@@ -2341,7 +2310,7 @@ export class CommitMessage extends React.Component<
     return (
       <div
         role="group"
-        aria-label="Create commit"
+        aria-label="创建提交"
         className={className}
         onContextMenu={this.onContextMenu}
         ref={this.wrapperRef}
@@ -2358,10 +2327,8 @@ export class CommitMessage extends React.Component<
 
               <AutocompletingInput
                 required={true}
-                label={
-                  this.props.showInputLabels === true ? 'Summary' : undefined
-                }
-                screenReaderLabel="Commit summary"
+                label={this.props.showInputLabels === true ? '摘要' : undefined}
+                screenReaderLabel="提交摘要"
                 className={summaryInputClassName}
                 placeholder={placeholder}
                 value={this.state.commitMessage.summary}
@@ -2385,7 +2352,7 @@ export class CommitMessage extends React.Component<
               this.renderRuleFailurePopover()}
 
             {this.props.showInputLabels === true && (
-              <label htmlFor="commit-message-description">Description</label>
+              <label htmlFor="commit-message-description">描述</label>
             )}
             <FocusContainer
               className="description-focus-container"
@@ -2395,11 +2362,9 @@ export class CommitMessage extends React.Component<
                 inputId="commit-message-description"
                 className={descriptionClassName}
                 screenReaderLabel={
-                  this.props.showInputLabels !== true
-                    ? 'Commit description'
-                    : undefined
+                  this.props.showInputLabels !== true ? '提交描述' : undefined
                 }
-                placeholder="Description"
+                placeholder="描述"
                 value={this.state.commitMessage.description || ''}
                 onValueChanged={this.onDescriptionChanged}
                 autocompletionProviders={

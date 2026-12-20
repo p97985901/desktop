@@ -86,7 +86,7 @@ export class CrashWindow {
     })
 
     this.window.webContents.on('did-fail-load', () => {
-      log.error('Crash process failed to load')
+      log.error('崩溃报告进程加载失败')
       if (__DEV__) {
         this.window.webContents.openDevTools()
         this.window.show()

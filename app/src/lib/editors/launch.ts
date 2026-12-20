@@ -14,7 +14,7 @@ async function launchEditor(
   spawnAsDarwinApp: boolean
 ) {
   const exists = await pathExists(editorPath)
-  const label = __DARWIN__ ? 'Settings' : 'Options'
+  const label = __DARWIN__ ? '设置' : '选项'
   if (!exists) {
     throw new ExternalEditorError(
       `Could not find executable for ${editorName} at path '${editorPath}'. Please open ${label} and select an available editor.`,

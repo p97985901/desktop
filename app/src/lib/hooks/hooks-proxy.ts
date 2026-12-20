@@ -231,8 +231,8 @@ export const createHooksProxy = (
         })
       } catch (error) {
         const message = abortController.signal.aborted
-          ? `hook ${hookName} aborted`
-          : `Failed to buffer stdin for ${hookName} hook: ${
+          ? `钩子 ${hookName} 已中止`
+          : `无法为以下对象缓冲标准输入： ${hookName} 钩子： ${
               error instanceof Error ? error.message : String(error)
             }`
 
@@ -274,8 +274,8 @@ export const createHooksProxy = (
     const dur = `after ${((Date.now() - startTime) / 1000).toFixed(2)}s`
     const prefix = `${hookName} hook`
     const terminationMessage = signal
-      ? `${prefix} killed by signal ${signal} ${dur}`
-      : `${prefix} ${code ? `failed with code ${code}` : 'done'} ${dur}`
+      ? `${prefix} 被信号终止 ${signal} ${dur}`
+      : `${prefix} ${code ? `失败，退出码 ${code}` : '完成'} ${dur}`
 
     debug(terminationMessage)
 

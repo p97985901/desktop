@@ -49,8 +49,8 @@ export class RepositoryIndicatorUpdater {
 
       const timeout = Math.max(RefreshInterval - timeSinceLastRefresh, 0) + skew
       const lastRefreshText = isFinite(timeSinceLastRefresh)
-        ? `${(timeSinceLastRefresh / 1000).toFixed(3)}s ago`
-        : 'never'
+        ? `${(timeSinceLastRefresh / 1000).toFixed(3)}秒前`
+        : '从不'
       const timeoutText = `${(timeout / 1000).toFixed(3)}s`
 
       log.debug(

@@ -222,7 +222,7 @@ export function assertRepositoryGitAvailable(path: string): void {
   if (isRepositoryGitPaused(path)) {
     throw new AssistedCommitError(
       'busy',
-      'Finish or cancel the assisted commit run before changing this repository'
+      '更改此仓库前，请先完成或取消辅助提交运行'
     )
   }
 }
@@ -265,7 +265,7 @@ export function assertRepositoryGitDestructionAvailable(path: string): void {
   ) {
     throw new AssistedCommitError(
       'busy',
-      'An assisted commit run depends on files or Git metadata in this directory'
+      '辅助提交运行依赖此目录中的文件或 Git 元数据'
     )
   }
 }
@@ -524,10 +524,7 @@ export async function withRepositoryGitDestruction<T>(
   }
   assertRepositoryGitDestructionAvailable(key)
   if (destructiveOperations.has(key)) {
-    throw new AssistedCommitError(
-      'busy',
-      'This directory is already being removed'
-    )
+    throw new AssistedCommitError('busy', '此目录正在被移除')
   }
 
   const ownership = Object.freeze({})
@@ -709,7 +706,7 @@ export async function getAssistedCommitProtectedResources(
     objectRoutingDiagnostics: alternates.stderr
       .split(/\r?\n/)
       .filter(
-        line => line.length > 0 && !line.startsWith('warning: garbage found: ')
+        line => line.length > 0 && !line.startsWith('警告：发现垃圾数据： ')
       )
       .join('\n'),
   }
@@ -804,7 +801,7 @@ export async function withRepositoryGitOperation<T>(
       ) {
         throw new AssistedCommitError(
           'busy',
-          'An assisted commit run protects these working files or shared Git metadata'
+          '辅助提交运行保护这些工作文件或共享 Git 元数据'
         )
       }
       verifyRepositoryGitSpawnFence()
@@ -815,10 +812,7 @@ export async function withRepositoryGitOperation<T>(
     }
     while (!admitted && repository.lease !== undefined) {
       if (kind === 'mutation') {
-        throw new AssistedCommitError(
-          'busy',
-          'An assisted commit run owns this repository'
-        )
+        throw new AssistedCommitError('busy', '辅助提交运行拥有此仓库')
       }
       repository.waiters++
       try {
@@ -975,7 +969,7 @@ export function assertAssistedCommitGitResourceAdmission(
     ) {
       throw new AssistedCommitError(
         'busy',
-        'Another Git operation owns repository metadata needed for assisted push'
+        '另一个 Git 操作拥有辅助推送所需的仓库元数据'
       )
     }
   }
@@ -1031,10 +1025,7 @@ export async function acquireAssistedCommitGitLease(
   try {
     repository = await pinRepositoryOperations(path)
     if (repository.lease !== undefined) {
-      throw new AssistedCommitError(
-        'busy',
-        'An assisted commit run already owns this repository'
-      )
+      throw new AssistedCommitError('busy', '辅助提交运行已拥有此仓库')
     }
     await resolveUnresolvedMutationRepositories()
     const overlappingRepositories = await findOverlappingActiveRepositories(
@@ -1042,10 +1033,7 @@ export async function acquireAssistedCommitGitLease(
       protectedPaths
     )
     if (repository.lease !== undefined) {
-      throw new AssistedCommitError(
-        'busy',
-        'An assisted commit run already owns this repository'
-      )
+      throw new AssistedCommitError('busy', '辅助提交运行已拥有此仓库')
     }
     assertAssistedCommitGitResourceAdmission(path, protectedPaths)
     for (const protectedPath of protectedPaths) {
@@ -1079,7 +1067,7 @@ export async function acquireAssistedCommitGitLease(
         if (activeRepository.lease !== lease) {
           throw new AssistedCommitError(
             'disposed',
-            'Assisted commit Git ownership was released'
+            '辅助提交的 Git 所有权已释放'
           )
         }
         return contexts.run(

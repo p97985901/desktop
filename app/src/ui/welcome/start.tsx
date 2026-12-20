@@ -28,19 +28,18 @@ export class Start extends React.Component<IStartProps, {}> {
     return (
       <section
         id="start"
-        aria-label="Welcome to GitHub Desktop"
+        aria-label="欢迎使用 GitHub Desktop"
         aria-describedby="start-description"
       >
         <div className="start-content">
           <h1 className="welcome-title">
-            Welcome to <span>GitHub Desktop</span>
+            欢迎使用 <span>GitHub Desktop</span>
           </h1>
           {!this.props.loadingBrowserAuth ? (
             <>
               <p id="start-description" className="welcome-text">
-                GitHub Desktop is a seamless way to contribute to projects on
-                GitHub and GitHub Enterprise. Sign in below to get started with
-                your existing projects.
+                GitHub Desktop 是为 GitHub 和 GitHub Enterprise
+                项目贡献的无缝方式。在下方登录，即可使用现有项目开始工作。
               </p>
             </>
           ) : (
@@ -57,50 +56,47 @@ export class Start extends React.Component<IStartProps, {}> {
               role="link"
             >
               {this.props.loadingBrowserAuth && <Loading />}
-              Sign in to GitHub.com
+              登录 GitHub.com
               <Octicon symbol={octicons.linkExternal} />
             </Button>
             {this.props.loadingBrowserAuth ? (
-              <Button onClick={this.cancelBrowserAuth}>Cancel</Button>
+              <Button onClick={this.cancelBrowserAuth}>取消</Button>
             ) : (
               <Button onClick={this.signInToEnterprise}>
-                Sign in to GitHub Enterprise
+                登录 GitHub Enterprise
               </Button>
             )}
           </div>
           <div className="skip-action-container">
             <p className="welcome-text">
-              New to GitHub?{' '}
+              初次使用 GitHub？{' '}
               <LinkButton
                 uri={CreateAccountURL}
                 className="create-account-link"
               >
-                Create your free account.
+                创建免费帐户。
               </LinkButton>
             </p>
             <LinkButton className="skip-button" onClick={this.skip}>
-              Skip this step
+              跳过此步
             </LinkButton>
           </div>
         </div>
 
         <div className="start-footer">
           <p>
-            By creating an account, you agree to the{' '}
+            创建帐户即表示您同意{' '}
             <LinkButton uri={'https://github.com/site/terms'}>
-              Terms of Service
+              服务条款
             </LinkButton>
-            . For more information about GitHub's privacy practices, see the{' '}
+            。了解 GitHub 隐私实践的更多信息，请参阅{' '}
             <LinkButton uri={'https://github.com/site/privacy'}>
-              GitHub Privacy Statement.
+              GitHub 隐私声明。
             </LinkButton>
           </p>
           <p>
-            GitHub Desktop sends usage metrics to improve the product and inform
-            feature decisions.{' '}
-            <LinkButton uri={SamplesURL}>
-              Learn more about user metrics.
-            </LinkButton>
+            GitHub Desktop 发送使用指标以改进产品并指导功能决策。{' '}
+            <LinkButton uri={SamplesURL}>了解用户指标。</LinkButton>
           </p>
         </div>
       </section>

@@ -305,7 +305,7 @@ export class ChangesSidebar extends React.Component<IChangesSidebarProps, {}> {
     try {
       await this.props.dispatcher.appendIgnoreFile(this.props.repository, file)
     } catch (error) {
-      log.error('Failed to ignore file(s)', error)
+      log.error('忽略文件失败', error)
       await this.props.dispatcher.postError(error)
     }
   }
@@ -317,7 +317,7 @@ export class ChangesSidebar extends React.Component<IChangesSidebarProps, {}> {
         pattern
       )
     } catch (error) {
-      log.error('Failed to ignore pattern(s)', error)
+      log.error('忽略模式失败', error)
       await this.props.dispatcher.postError(error)
     }
   }

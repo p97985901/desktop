@@ -135,10 +135,7 @@ export class AssistedCommitContext {
   /** Revalidate account session, provider revision and cooperative cancellation. */
   public check(run: IAssistedCommitRun): void {
     if (this.state.runs.get(run.repository.id) !== run) {
-      throw new AssistedCommitError(
-        'disposed',
-        'Assisted commit run was replaced'
-      )
+      throw new AssistedCommitError('disposed', '辅助提交运行已被替换')
     }
     const repository = this.getCurrentRepository(run.repository)
     const originalIdentity = getRepositoryAccountIdentity(run.repository)
@@ -268,7 +265,7 @@ export class AssistedCommitContext {
     if (run.request.files.length === 0 && !run.request.allowEmptyCommit) {
       throw new AssistedCommitError(
         'unsafe-selection',
-        'Select changes or enable Allow empty commit',
+        '请选择更改或启用“允许空提交”',
         { diagnostic: 'selection-or-file' }
       )
     }
@@ -288,7 +285,7 @@ export class AssistedCommitContext {
     ) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Selected files changed while waiting. Review your selection and try again.'
+        '等待期间所选文件已更改。请重新核对选择后重试。'
       )
     }
   }

@@ -19,30 +19,25 @@ export class AttributeMismatch extends React.Component<IAttributeMismatchProps> 
       <Dialog
         id="lfs-attribute-mismatch"
         title={
-          __DARWIN__
-            ? 'Update Existing Git LFS Filters?'
-            : 'Update existing Git LFS filters?'
+          __DARWIN__ ? '更新现有 Git LFS 过滤器？' : '更新现有 Git LFS 过滤器？'
         }
         onDismissed={this.props.onDismissed}
         onSubmit={this.onSubmit}
       >
         <DialogContent>
           <p>
-            Git LFS filters are already configured in{' '}
+            Git LFS 过滤器已在以下位置配置：{' '}
             <LinkButton onClick={this.props.onEditGlobalGitConfig}>
-              your global git config
+              您的全局 git 配置
             </LinkButton>{' '}
-            but are not the values it expects. Would you like to update them
-            now?
+            但不是期望的值。要现在更新吗？
           </p>
         </DialogContent>
 
         <DialogFooter>
           <OkCancelButtonGroup
-            okButtonText={
-              __DARWIN__ ? 'Update Existing Filters' : 'Update existing filters'
-            }
-            cancelButtonText={__DARWIN__ ? 'Not Now' : 'Not now'}
+            okButtonText={__DARWIN__ ? '更新现有过滤器' : '更新现有过滤器'}
+            cancelButtonText={__DARWIN__ ? '以后再说' : '以后再说'}
           />
         </DialogFooter>
       </Dialog>

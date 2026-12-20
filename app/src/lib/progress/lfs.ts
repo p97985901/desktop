@@ -103,7 +103,7 @@ export class GitLFSProgressParser {
       total: totalEstimated,
       percent: 0,
       done: false,
-      text: `${verb} ${fileName} (${finishedFiles} out of an estimated ${fileCount} completed, ${transferProgress})`,
+      text: `${verb} ${fileName} (${finishedFiles} （共估计 ${fileCount} 已完成， ${transferProgress})`,
     }
 
     return {

@@ -20,7 +20,7 @@ export async function openFile(
   if (errorMessage !== '') {
     const error = {
       name: 'no-external-program',
-      message: `Unable to open file ${fullPath} in an external program. Please check you have a program associated with this file extension`,
+      message: `无法打开文件 ${fullPath} 在外部程序中打开。请检查是否已为此文件扩展名关联程序`,
     }
     await dispatcher.postError(error)
   }

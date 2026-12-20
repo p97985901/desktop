@@ -14,7 +14,7 @@ export async function openNotificationSettings(): Promise<boolean> {
     await shell.openExternal(url)
     return true
   } catch (error) {
-    log.error('Failed to open notification settings', error)
+    log.error('打开通知设置失败', error)
     return false
   }
 }

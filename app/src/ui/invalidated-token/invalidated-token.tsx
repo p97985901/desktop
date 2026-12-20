@@ -23,19 +23,17 @@ export class InvalidatedToken extends React.Component<IInvalidatedTokenProps> {
       <Dialog
         id="invalidated-token"
         type="warning"
-        title={
-          __DARWIN__ ? 'Invalidated Account Token' : 'Invalidated account token'
-        }
+        title={__DARWIN__ ? '帐户令牌已失效' : '帐户令牌已失效'}
         onSubmit={this.onSubmit}
         onDismissed={this.props.onDismissed}
       >
         <DialogContent>
-          Your account token is no longer valid and you have been signed out
-          from your <Ref>{account.login}</Ref> account on{' '}
-          <Ref>{account.friendlyEndpoint}</Ref>. Do you want to sign in again?
+          您的帐户令牌已失效，您已从以下帐户退出登录：{' '}
+          <Ref>{account.login}</Ref> 帐户：{' '}
+          <Ref>{account.friendlyEndpoint}</Ref>。您要重新登录吗？
         </DialogContent>
         <DialogFooter>
-          <OkCancelButtonGroup okButtonText="Yes" cancelButtonText="No" />
+          <OkCancelButtonGroup okButtonText="是" cancelButtonText="否" />
         </DialogFooter>
       </Dialog>
     )

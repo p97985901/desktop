@@ -87,14 +87,12 @@ export class PullRequestChecksFailed extends React.Component<
   }
 
   public render() {
-    let okButtonTitle = __DARWIN__
-      ? 'Switch to Pull Request'
-      : 'Switch to pull request'
+    let okButtonTitle = __DARWIN__ ? '切换到拉取请求' : '切换到拉取请求'
 
     if (this.props.shouldChangeRepository) {
       okButtonTitle = __DARWIN__
-        ? 'Switch to Repository and Pull Request'
-        : 'Switch to repository and pull request'
+        ? '切换到仓库和拉取请求'
+        : '切换到仓库和拉取请求'
     }
 
     const { pullRequest } = this.props
@@ -109,7 +107,7 @@ export class PullRequestChecksFailed extends React.Component<
         <Octicon symbol={octicons.xCircleFill} />
         <div className="title-container">
           <div className="summary">
-            {failedChecks.length} {pluralChecks} failed in your pull request
+            {failedChecks.length} {pluralChecks} 在你的拉取请求中失败：
           </div>
           <span className="pr-title">
             {pullRequest.title}{' '}
@@ -145,7 +143,7 @@ export class PullRequestChecksFailed extends React.Component<
             {this.renderSummary()}
             <OkCancelButtonGroup
               onCancelButtonClick={this.props.onDismissed}
-              cancelButtonText="Dismiss"
+              cancelButtonText="忽略"
               okButtonText={okButtonTitle}
               okButtonDisabled={this.state.switchingToPullRequest}
               onOkButtonClick={this.onSubmit}
@@ -161,10 +159,7 @@ export class PullRequestChecksFailed extends React.Component<
     const pluralThem = failedChecks.length > 1 ? 'them' : 'it'
     return (
       <div className="footer-question">
-        <span>
-          Do you want to switch to that Pull Request now and start fixing{' '}
-          {pluralThem}?
-        </span>
+        <span>要现在切换到该拉取请求并开始修复吗？ {pluralThem}?</span>
       </div>
     )
   }
@@ -246,8 +241,8 @@ export class PullRequestChecksFailed extends React.Component<
     return (
       <div className="loading-check-runs">
         <img src={BlankSlateImage} className="blankslate-image" alt="" />
-        <div className="title">Stand By</div>
-        <div className="call-to-action">Check run steps incoming!</div>
+        <div className="title">待命</div>
+        <div className="call-to-action">检查运行步骤即将到来！</div>
       </div>
     )
   }

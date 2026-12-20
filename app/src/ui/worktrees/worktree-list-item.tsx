@@ -32,21 +32,19 @@ export function renderWorktreeListItemTooltip(
   return (
     <div className="worktree-list-item-tooltip list-item-tooltip">
       <div>
-        <div className="label">Name: </div>
+        <div className="label">名称： </div>
         <div className="value">
           {getWorktreeDisplayName(worktree)}
-          {worktree.isPrunable && ' (missing)'}
+          {worktree.isPrunable && ' （缺失）'}
         </div>
       </div>
       <div>
-        <div className="label">Path: </div>
+        <div className="label">路径： </div>
         <div className="value">{worktree.path}</div>
       </div>
       {(worktree.branch || worktree.head) && (
         <div>
-          <div className="label">
-            {worktree.branch ? 'Branch: ' : 'Commit: '}
-          </div>
+          <div className="label">{worktree.branch ? '分支： ' : '提交： '}</div>
           <div className="value">
             {worktree.branch ? getWorktreeDescription(worktree) : worktree.head}
           </div>
@@ -86,7 +84,7 @@ export class WorktreeListItem extends React.Component<IWorktreeListItemProps> {
         <div className="name">
           <HighlightText text={name} highlight={matches.title} />
         </div>
-        {isMissing && <div className="missing-indicator">(missing)</div>}
+        {isMissing && <div className="missing-indicator">（缺失）</div>}
         <div className="description">{description}</div>
       </div>
     )

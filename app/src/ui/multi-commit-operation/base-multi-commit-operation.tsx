@@ -279,7 +279,7 @@ export abstract class BaseMultiCommitOperation extends React.Component<IMultiCom
             ourBranch={ourBranch}
             theirBranch={theirBranch}
             manualResolutions={manualResolutions}
-            headerTitle={`Resolve conflicts before ${operationDetail.kind}`}
+            headerTitle={`解决冲突后再 ${operationDetail.kind}`}
             submitButton={submit}
             abortButton={abort}
             onSubmit={this.onContinueAfterConflicts}

@@ -65,10 +65,7 @@ export class AssistedCommitState {
     assistedCommit: AssistedCommitRunState
   ): void {
     if (this.runs.get(run.repository.id) !== run) {
-      throw new AssistedCommitError(
-        'disposed',
-        'Assisted commit run was replaced'
-      )
+      throw new AssistedCommitError('disposed', '辅助提交运行已被替换')
     }
     this.cache.updateChangesState(run.repository, () => ({
       assistedCommit,
@@ -98,10 +95,7 @@ export class AssistedCommitState {
         ? error
         : assistedCommitErrorCauses(existing.error).includes(error)
         ? existing.error
-        : new AggregateError(
-            [existing.error, error],
-            'Assisted commit run needs attention'
-          )
+        : new AggregateError([existing.error, error], '辅助提交运行需要处理')
     const metadata = new ErrorWithMetadata(
       preserved instanceof Error
         ? preserved
@@ -189,17 +183,14 @@ export class AssistedCommitState {
         throw new ErrorWithMetadata(
           new AssistedCommitError(
             'busy',
-            'Finish or cancel the assisted commit run before changing this repository'
+            '更改此仓库前，请先完成或取消辅助提交运行'
           ),
           { repository }
         )
       }
     }
     if (this.selectionReaders.has(repository.id)) {
-      throw new AssistedCommitError(
-        'busy',
-        'Assisted commit selections are still being verified'
-      )
+      throw new AssistedCommitError('busy', '辅助提交选择仍在验证中')
     }
     assertRepositoryGitAvailable(repository.path)
   }
@@ -227,7 +218,7 @@ export class AssistedCommitState {
         if (paths.some(path => repositoryPathsOverlap(path, removingPath))) {
           throw new AssistedCommitError(
             'busy',
-            'An assisted commit run depends on files or Git metadata in this directory'
+            '辅助提交运行依赖此目录中的文件或 Git 元数据'
           )
         }
       }

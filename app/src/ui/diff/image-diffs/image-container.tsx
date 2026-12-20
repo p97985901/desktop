@@ -34,7 +34,7 @@ export class ImageContainer extends React.Component<IImageProps, IImageState> {
           imageSource: dataURL,
         })
       } catch (error) {
-        console.error('Error loading DDS image:', error)
+        console.error('加载 DDS 图像时出错：', error)
         this.setState({ imageSource: null })
       }
     } else {

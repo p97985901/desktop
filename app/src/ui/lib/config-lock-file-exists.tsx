@@ -41,17 +41,14 @@ export class ConfigLockFileExists extends React.Component<IConfigLockFileExistsP
     return (
       <div className="config-lock-file-exists-component">
         <p>
-          Failed to update Git configuration file. A lock file already exists at{' '}
+          更新 Git 配置文件失败。锁文件已存在于{' '}
           <Ref>{this.props.lockFilePath}</Ref>.
         </p>
         <p>
-          This can happen if another tool is currently modifying the Git
-          configuration or if a Git process has terminated earlier without
-          cleaning up the lock file. Do you want to{' '}
-          <LinkButton onClick={this.onDeleteLockFile}>
-            delete the lock file
-          </LinkButton>{' '}
-          and try again?
+          出现这种情况可能是因为另一个工具正在修改 Git 配置，或某个 Git
+          进程提前终止但未清理锁文件。您要{' '}
+          <LinkButton onClick={this.onDeleteLockFile}>删除锁文件</LinkButton>{' '}
+          并重试吗？
         </p>
       </div>
     )

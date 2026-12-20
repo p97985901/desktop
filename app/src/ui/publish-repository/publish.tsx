@@ -123,7 +123,7 @@ export class Publish extends React.Component<IPublishProps, IPublishState> {
     return (
       <Dialog
         id="publish-repository"
-        title={__DARWIN__ ? 'Publish Repository' : 'Publish repository'}
+        title={__DARWIN__ ? '发布仓库' : '发布仓库'}
         onDismissed={this.props.onDismissed}
         onSubmit={this.publishRepository}
         disabled={this.state.publishing}
@@ -150,7 +150,7 @@ export class Publish extends React.Component<IPublishProps, IPublishState> {
         }))
       }
     } catch (error) {
-      log.warn(`Couldn't get the repository's description`, error)
+      log.warn(`周上限`, error)
     }
   }
 
@@ -210,19 +210,15 @@ export class Publish extends React.Component<IPublishProps, IPublishState> {
   }
 
   private renderSignIn() {
-    const signInTitle = __DARWIN__ ? 'Sign In' : 'Sign in'
+    const signInTitle = __DARWIN__ ? '登录' : '登录'
     return (
       <>
         <CallToAction actionTitle={signInTitle} onAction={this.signInDotCom}>
-          <div>
-            Sign in to your GitHub.com account to publish your repository.
-          </div>
+          <div>登录 GitHub.com 帐户以发布您的仓库。</div>
         </CallToAction>
         <Row className="sign-in-enterprise">
           <LinkButton onClick={this.signInEnterprise}>
-            {__DARWIN__
-              ? 'Sign In to GitHub Enterprise'
-              : 'Sign in to GitHub Enterprise'}
+            {__DARWIN__ ? '登录 GitHub Enterprise' : '登录 GitHub Enterprise'}
           </LinkButton>
         </Row>
       </>
@@ -240,9 +236,7 @@ export class Publish extends React.Component<IPublishProps, IPublishState> {
     return (
       <DialogFooter>
         <OkCancelButtonGroup
-          okButtonText={
-            __DARWIN__ ? 'Publish Repository' : 'Publish repository'
-          }
+          okButtonText={__DARWIN__ ? '发布仓库' : '发布仓库'}
           okButtonDisabled={disabled}
         />
       </DialogFooter>

@@ -625,7 +625,7 @@ export async function secretScanningPushProtectionErrorHandler(
   const remoteMessage = getRemoteMessage(coerceToString(gitError.result.stderr))
   const secrets = extractSecretScanningResults(remoteMessage)
   if (secrets.length === 0) {
-    log.warn('Unable to parse Push Protection results; showing the Git error')
+    log.warn('无法解析推送保护结果；显示 Git 错误')
     return error
   }
 

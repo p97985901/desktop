@@ -164,12 +164,10 @@ export class RepositoryPath extends React.Component<
       <InputWarning
         id="repo-sanitized-name-warning"
         trackedUserInput={this.state.name}
-        ariaLiveMessage={`Will be created as ${sanitizedName}. Invalid characters have been replaced by hyphens.`}
+        ariaLiveMessage={`将创建为 ${sanitizedName}。无效字符已替换为连字符。`}
       >
-        <p>Will be created as {sanitizedName}</p>
-        <span className="sr-only">
-          Invalid characters have been replaced by hyphens.
-        </span>
+        <p>将创建为 {sanitizedName}</p>
+        <span className="sr-only">无效字符已替换为连字符。</span>
       </InputWarning>
     )
   }
@@ -195,7 +193,7 @@ export class RepositoryPath extends React.Component<
           <TextBox
             value={this.state.path ?? ''}
             label={
-              this.props.pathLabel ?? (__DARWIN__ ? 'Local Path' : 'Local path')
+              this.props.pathLabel ?? (__DARWIN__ ? '本地路径' : '本地路径')
             }
             placeholder={this.props.pathPlaceholder ?? 'path'}
             onValueChanged={this.onPathChanged}
@@ -203,7 +201,7 @@ export class RepositoryPath extends React.Component<
             ariaDescribedBy={this.props.pathAriaDescribedBy}
           />
           <Button onClick={this.showFilePicker} disabled={loadingPath}>
-            Choose…
+            选择…
           </Button>
         </Row>
       </>

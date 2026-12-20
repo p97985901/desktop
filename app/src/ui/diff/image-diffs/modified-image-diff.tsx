@@ -153,10 +153,10 @@ export class ModifiedImageDiff extends React.Component<
           onTabClicked={this.props.onChangeDiffType}
           type={TabBarType.Switch}
         >
-          <span>2-up</span>
-          <span>Swipe</span>
-          <span>Onion Skin</span>
-          <span>Difference</span>
+          <span>双栏对比</span>
+          <span>滑动</span>
+          <span>洋葱皮</span>
+          <span>差异</span>
         </TabBar>
 
         {this.renderCurrentDiffType()}

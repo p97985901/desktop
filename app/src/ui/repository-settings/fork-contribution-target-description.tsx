@@ -18,23 +18,21 @@ export function ForkSettingsDescription(props: IForkSettingsDescription) {
   return (
     <ul className="fork-settings-description">
       <li>
-        Pull requests targeting <strong>{targetRepository.fullName}</strong>{' '}
-        will be shown in the pull request list.
+        指向以下目标的拉取请求： <strong>{targetRepository.fullName}</strong>{' '}
+        将显示在拉取请求列表中。
       </li>
       <li>
-        Issues will be created in <strong>{targetRepository.fullName}</strong>.
+        议题将在以下位置创建： <strong>{targetRepository.fullName}</strong>.
       </li>
       <li>
-        "View on GitHub" will open <strong>{targetRepository.fullName}</strong>{' '}
-        in the browser.
+        “在 GitHub 上查看”将打开 <strong>{targetRepository.fullName}</strong>{' '}
+        （在浏览器中）。
       </li>
       <li>
-        New branches will be based on{' '}
-        <strong>{targetRepository.fullName}</strong>'s default branch.
+        新分支将基于 <strong>{targetRepository.fullName}</strong>的默认分支。
       </li>
       <li>
-        Autocompletion of user and issues will be based on{' '}
-        <strong>{targetRepository.fullName}</strong>.
+        用户和议题的自动补全将基于 <strong>{targetRepository.fullName}</strong>.
       </li>
     </ul>
   )

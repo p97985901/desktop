@@ -71,8 +71,8 @@ export class PushPullButtonDropDown extends React.Component<IPushPullButtonDropD
     switch (type) {
       case DropdownItemType.Fetch:
         return {
-          title: `Fetch ${remoteName}`,
-          description: `Fetch the latest changes from ${remoteName}`,
+          title: `获取 ${remoteName}`,
+          description: `从以下位置获取最新更改 ${remoteName}`,
           action: this.props.fetch,
           icon: syncClockwise,
         }
@@ -80,17 +80,15 @@ export class PushPullButtonDropDown extends React.Component<IPushPullButtonDropD
         const forcePushWarning = this.props
           .askForConfirmationOnForcePush ? null : (
           <div className="warning">
-            <span className="warning-title">Warning:</span> A force push will
-            rewrite history on the remote. Any collaborators working on this
-            branch will need to reset their own local branch to match the
-            history of the remote.
+            <span className="warning-title">警告：</span>{' '}
+            强制推送将重写远程历史。任何在此分支上协作的人员都需要将自己的本地分支重置为与远程历史一致。
           </div>
         )
         return {
-          title: `Force push ${remoteName}`,
+          title: `强制推送到 ${remoteName}`,
           description: (
             <>
-              Overwrite any changes on {remoteName} with your local changes
+              用您的本地更改覆盖以下位置的更改： {remoteName} 与你的本地更改
               {forcePushWarning}
             </>
           ),

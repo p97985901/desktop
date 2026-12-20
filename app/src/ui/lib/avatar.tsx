@@ -390,8 +390,8 @@ export class Avatar extends React.Component<IAvatarProps, IAvatarState> {
   private renderAvatar = () => {
     const { imageError, user } = this.state
     const alt = user
-      ? `Avatar for ${user.name || user.email}`
-      : `Avatar for unknown user`
+      ? `以下用户的头像： ${user.name || user.email}`
+      : `未知用户的头像`
     const now = Date.now()
     const src = this.state.candidates.find(c => {
       const lastFailed = FailingAvatars.get(c)

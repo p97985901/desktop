@@ -57,7 +57,7 @@ export async function installWindowsCLI(): Promise<void> {
       await setPathSegments([...paths, binPath])
     }
   } catch (e) {
-    log.error('Failed inserting bin path into PATH environment variable', e)
+    log.error('无法将 bin 路径插入 PATH 环境变量', e)
   }
 }
 
@@ -68,7 +68,7 @@ export async function uninstallWindowsCLI() {
     const pathsWithoutBinPath = paths.filter(p => p !== binPath)
     return setPathSegments(pathsWithoutBinPath)
   } catch (e) {
-    log.error('Failed removing bin path from PATH environment variable', e)
+    log.error('无法将 bin 路径从 PATH 环境变量中移除', e)
   }
 }
 

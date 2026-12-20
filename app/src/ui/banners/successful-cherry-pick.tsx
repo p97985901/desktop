@@ -21,7 +21,7 @@ export class SuccessfulCherryPick extends React.Component<
     return (
       <SuccessBanner timeout={15000} onDismissed={onDismissed} onUndo={onUndo}>
         <span>
-          Successfully copied {countCherryPicked} {pluralized} to{' '}
+          成功复制 {countCherryPicked} {pluralized} 到{' '}
           <strong>{targetBranchName}</strong>.
         </span>
       </SuccessBanner>

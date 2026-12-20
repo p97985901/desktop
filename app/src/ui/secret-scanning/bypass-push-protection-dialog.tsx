@@ -48,34 +48,34 @@ export class BypassPushProtectionDialog extends React.Component<
   public render() {
     const items = [
       {
-        title: "It's used in tests",
+        title: '测试中使用了它',
         description:
-          'The secret poses no risk. If anyone finds it, they cannot do any damage or gain access to sensitive information.',
+          '该密钥没有风险。任何人发现它都无法造成损害或访问敏感信息。',
         key: BypassReason.UsedInTests,
       },
       {
-        title: "It's a false positive",
-        description: 'The detected string is not a secret',
+        title: '这是误报',
+        description: '检测到的字符串不是密钥',
         key: BypassReason.FalsePositive,
       },
       {
-        title: "I'll fix it later",
+        title: '我会稍后修复',
         description:
-          'The secret is real, I understand the risk, and I will need to revoke it. This will open a security alert and notify admins of this repository.',
+          '该密钥是真实的，我了解风险，并需要撤销它。这将打开安全警报并通知此仓库的管理员。',
         key: BypassReason.WillFixLater,
       },
     ]
 
     return (
       <Dialog
-        title={__DARWIN__ ? 'Bypass Push Detection' : 'Bypass push detection'}
+        title={__DARWIN__ ? '绕过推送检测' : '绕过推送检测'}
         onDismissed={this.props.onDismissed}
         onSubmit={this.bypassPushProtection}
         className="bypass-push-protection-dialog"
       >
         <DialogContent>
           <VerticalSegmentedControl
-            label={`Why are you bypassing this ${this.props.secret.description}?`}
+            label={`您为何要绕过此 ${this.props.secret.description}?`}
             items={items}
             selectedKey={this.state.reason}
             onSelectionChanged={this.onSelectionChanged}
@@ -83,7 +83,7 @@ export class BypassPushProtectionDialog extends React.Component<
         </DialogContent>
         <DialogFooter>
           <OkCancelButtonGroup
-            okButtonText="Allow me to expose this secret"
+            okButtonText="允许我暴露此密钥"
             destructive={true}
           />
         </DialogFooter>

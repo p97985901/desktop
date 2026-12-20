@@ -126,13 +126,13 @@ function getFallbackPaymentRequiredMessage(
 ) {
   switch (code) {
     case 'quota_exceeded':
-      return 'You have reached your GitHub Copilot usage limit.'
+      return '您已达到 GitHub Copilot 使用上限。'
     case 'session_quota_exceeded':
-      return 'You have reached your GitHub Copilot session limit.'
+      return '您已达到 GitHub Copilot 会话上限。'
     case 'billing_not_configured':
-      return 'GitHub Copilot billing is not configured for this account.'
+      return '此帐户未配置 GitHub Copilot 账单。'
     default:
-      return 'GitHub Copilot returned a billing error.'
+      return 'GitHub Copilot 返回了账单错误。'
   }
 }
 
@@ -193,10 +193,10 @@ function getRetryAfterMessage(retryAfter: string) {
   if (/^\d+$/.test(retryAfter)) {
     const seconds = Number(retryAfter)
     const unit = seconds === 1 ? 'second' : 'seconds'
-    return `You can try again in ${seconds} ${unit}.`
+    return `您可以在 以下时间后重试： ${seconds} ${unit}.`
   }
 
-  return `You can try again after ${retryAfter}.`
+  return `您可以在 以下时间后重试： ${retryAfter}.`
 }
 
 export function getCopilotErrorDisplayInfo(
@@ -209,7 +209,7 @@ export function getCopilotErrorDisplayInfo(
   switch (error.code) {
     case 'quota_exceeded':
       return {
-        title: 'Quota exceeded',
+        title: '配额已用尽',
         message: error.message,
         retryAfterMessage:
           error.retryAfter !== undefined
@@ -219,7 +219,7 @@ export function getCopilotErrorDisplayInfo(
 
     case 'session_quota_exceeded':
       return {
-        title: 'Session quota exceeded',
+        title: '会话配额已用尽',
         message: error.message,
         retryAfterMessage:
           error.retryAfter !== undefined
@@ -229,15 +229,15 @@ export function getCopilotErrorDisplayInfo(
 
     case 'billing_not_configured':
       return {
-        title: 'Copilot billing not configured',
+        title: '未配置 Copilot 账单',
         message: error.message,
-        actionText: 'Open GitHub Copilot settings',
+        actionText: '打开 GitHub Copilot 设置',
         actionURL: 'https://github.com/settings/copilot',
       }
 
     default:
       return {
-        title: 'Copilot billing issue',
+        title: 'Copilot 账单问题',
         message: error.message,
       }
   }

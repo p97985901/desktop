@@ -777,9 +777,7 @@ export class GitStore extends BaseStore {
     )
 
     if (status == null) {
-      throw new Error(
-        `Unable to undo commit because there are too many files in your repository's working directory.`
-      )
+      throw new Error(`仓库工作目录文件太多，无法撤销提交。`)
     }
 
     const paths = status.workingDirectory.files
@@ -862,7 +860,7 @@ export class GitStore extends BaseStore {
 
         return true
       } catch (e) {
-        log.error('Failed to restore commit and co-authors, falling back', e)
+        log.error('无法恢复提交和共同作者，回退处理', e)
       }
     }
 
@@ -1206,7 +1204,7 @@ export class GitStore extends BaseStore {
       // to show an error message to the user and have them retry the
       // entire pull operation if it fails.
       await updateRemoteHEAD(repo, remote, backgroundTask).catch(e =>
-        log.error('Failed updating remote HEAD', e)
+        log.error('更新远程 HEAD 失败', e)
       )
     }
   }
@@ -1249,7 +1247,7 @@ export class GitStore extends BaseStore {
 
     if (!status) {
       if (strict) {
-        throw new Error('Required Git status could not be loaded')
+        throw new Error('无法加载所需的 Git 状态')
       }
       return null
     }
@@ -1305,7 +1303,7 @@ export class GitStore extends BaseStore {
       return foundCommit
     }
 
-    throw new Error(`Could not load commit: '${sha}'`)
+    throw new Error(`无法加载提交：‘’${sha}'`)
   }
 
   /**
@@ -1639,7 +1637,7 @@ export class GitStore extends BaseStore {
   ): Promise<MergeResult | undefined> {
     if (this.tip.kind !== TipState.Valid) {
       throw new Error(
-        `unable to merge as tip state is '${this.tip.kind}' and the application expects the repository to be on a branch currently`
+        `无法合并，提示状态为 ‘’${this.tip.kind}’，而应用期望仓库当前位于某个分支上`
       )
     }
 

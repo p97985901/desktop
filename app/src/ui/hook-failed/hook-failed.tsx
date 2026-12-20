@@ -15,7 +15,7 @@ interface IHookFailedProps {
 /** A component to confirm and then discard changes. */
 export class HookFailed extends React.Component<IHookFailedProps> {
   private getDialogTitle() {
-    return `${this.props.hookName} ${__DARWIN__ ? 'Failed' : 'failed'}`
+    return `${this.props.hookName} ${__DARWIN__ ? '失败' : 'failed'}`
   }
 
   private onDismissed = () => {
@@ -41,7 +41,7 @@ export class HookFailed extends React.Component<IHookFailedProps> {
       >
         <DialogContent>
           <p id="hook-failure-message">
-            The {this.props.hookName} hook failed. What would you like to do?
+            系统 {this.props.hookName} 钩子失败。您想如何处理？
           </p>
           <Terminal
             terminalOutput={this.props.terminalOutput}
@@ -53,8 +53,8 @@ export class HookFailed extends React.Component<IHookFailedProps> {
         <DialogFooter>
           <OkCancelButtonGroup
             destructive={true}
-            okButtonText={'Ignore and Continue'}
-            cancelButtonText={'Abort'}
+            okButtonText={'忽略并继续'}
+            cancelButtonText={'中止'}
           />
         </DialogFooter>
       </Dialog>

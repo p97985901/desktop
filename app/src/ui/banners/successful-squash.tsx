@@ -19,7 +19,7 @@ export class SuccessfulSquash extends React.Component<
     return (
       <SuccessBanner timeout={15000} onDismissed={onDismissed} onUndo={onUndo}>
         <span>
-          Successfully squashed {count} {pluralized}.
+          成功压缩 {count} {pluralized}.
         </span>
       </SuccessBanner>
     )

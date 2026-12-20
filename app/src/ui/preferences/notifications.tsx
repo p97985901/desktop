@@ -52,9 +52,9 @@ export class Notifications extends React.Component<
     return (
       <DialogContent>
         <div className="advanced-section">
-          <h2>Notifications</h2>
+          <h2>通知</h2>
           <Checkbox
-            label="Enable notifications"
+            label="启用通知"
             value={
               this.props.notificationsEnabled
                 ? CheckboxValue.On
@@ -63,8 +63,7 @@ export class Notifications extends React.Component<
             onChange={this.onNotificationsEnabledChanged}
           />
           <p className="settings-description">
-            Allows the display of notifications when high-signal events take
-            place in the current repository.{this.renderNotificationHint()}
+            当前仓库发生重要事件时允许显示通知。{this.renderNotificationHint()}
           </p>
         </div>
       </DialogContent>
@@ -104,11 +103,11 @@ export class Notifications extends React.Component<
       return (
         <>
           {' '}
-          You need to{' '}
+          您需要{' '}
           <LinkButton onClick={this.onGrantNotificationPermission}>
-            grant permission
+            授予权限
           </LinkButton>{' '}
-          to display these notifications from GitHub Desktop.
+          ，以便从 GitHub Desktop 显示这些通知。
         </>
       )
     }
@@ -122,28 +121,20 @@ export class Notifications extends React.Component<
     if (warnNotificationsDenied) {
       return (
         <div className="setting-hint-warning">
-          <span className="warning-icon">⚠️</span> GitHub Desktop has no
-          permission to display notifications. Please, enable them in the{' '}
-          <LinkButton onClick={openNotificationSettings}>
-            Notifications Settings
-          </LinkButton>
-          .
+          <span className="warning-icon">⚠️</span> GitHub Desktop
+          没有显示通知的权限。请在以下位置启用：{' '}
+          <LinkButton onClick={openNotificationSettings}>通知设置</LinkButton>.
         </div>
       )
     }
 
-    const verb = suggestConfigureNotifications
-      ? 'properly configured'
-      : 'enabled'
+    const verb = suggestConfigureNotifications ? '正确配置' : 'enabled'
 
     return (
       <>
         {' '}
-        Make sure notifications are {verb} for GitHub Desktop in the{' '}
-        <LinkButton onClick={openNotificationSettings}>
-          Notifications Settings
-        </LinkButton>
-        .
+        请确保通知已 {verb} 在以下位置为 GitHub Desktop{' '}
+        <LinkButton onClick={openNotificationSettings}>通知设置</LinkButton>.
       </>
     )
   }

@@ -78,7 +78,7 @@ export async function executeAssistedCommitRun(
   ) {
     throw new AssistedCommitError(
       'selection-changed',
-      'The first-click commit request changed. Review your selection and try again.'
+      '首次单击提交请求已更改。请重新核对选择后重试。'
     )
   }
   if (request.intent !== undefined) {
@@ -96,7 +96,7 @@ export async function executeAssistedCommitRun(
     if (!arrayEquals(run.inputVersions, verifiedVersions)) {
       throw new AssistedCommitError(
         'selection-changed',
-        'Selected files changed after the first-click request. Review and reselect current changes.'
+        '首次单击请求后所选文件已更改。请重新核对并重新选择当前更改。'
       )
     }
     await context.assertFreshInputs(run)
@@ -113,10 +113,7 @@ export async function executeAssistedCommitRun(
     if (!accepted && !run.controller.signal.aborted) {
       run.declined = true
       await selections.certifyUncaptured(run)
-      throw new AssistedCommitError(
-        'cancelled',
-        'Assisted commit consent was declined'
-      )
+      throw new AssistedCommitError('cancelled', '辅助提交同意被拒绝')
     }
   }
   await context.assertFreshInputs(run)
@@ -166,7 +163,7 @@ export async function executeAssistedCommitRun(
                 snapshot,
                 createSingleAssistedCommitPlan(snapshot, {
                   reason: 'empty-selection',
-                  title: 'Empty commit',
+                  title: '空提交',
                 }),
                 options
               )
@@ -244,7 +241,7 @@ export async function executeAssistedCommitRun(
             ) {
               throw new AssistedCommitError(
                 'commit-failed',
-                'A commit hook changed the required Empty commit title'
+                '提交钩子更改了必需的空提交标题'
               )
             }
             if (
@@ -269,7 +266,7 @@ export async function executeAssistedCommitRun(
               ) {
                 throw new AssistedCommitError(
                   'unsafe-plan',
-                  'The created commit message, author or committer does not meet repository rules'
+                  '创建的提交信息、作者或提交者不符合仓库规则'
                 )
               }
             }
@@ -343,7 +340,7 @@ async function validateAssistedCommitMessages(
   ) {
     throw new AssistedCommitError(
       'unsafe-plan',
-      "The commit author, committer or branch does not meet this repository's rules"
+      '提交作者、提交者或分支不符合此仓库的规则'
     )
   }
   for (const [index, commit] of checked.plan.commits.entries()) {
@@ -352,7 +349,7 @@ async function validateAssistedCommitMessages(
     if (rules.commitMessagePatterns.getFailedRules(message).status === 'fail') {
       throw new AssistedCommitError(
         'unsafe-plan',
-        `The generated commit message "${commit.title}" does not meet this repository's rules`
+        `生成的提交信息 "${commit.title}"不符合此仓库的规则`
       )
     }
   }

@@ -488,9 +488,9 @@ export class FilterChangesList extends React.Component<
       isUncommittableSubmodule
 
     const checkboxTooltip = isUncommittableSubmodule
-      ? 'This submodule change cannot be added to a commit in this repository because it contains changes that have not been committed.'
+      ? '此子模块更改无法添加到此仓库的提交中，因为其中包含尚未提交的更改。'
       : isPartiallyCommittableSubmodule
-      ? 'Only changes that have been committed within the submodule will be added to this repository. You need to commit any other modified or untracked changes in the submodule before including them in this repository.'
+      ? '只有在子模块内已提交的更改才会被添加到此仓库。包含前，您需要先在子模块中提交所有已修改或未跟踪的更改。'
       : undefined
 
     return (
@@ -557,11 +557,11 @@ export class FilterChangesList extends React.Component<
     const label =
       files.length === 1
         ? __DARWIN__
-          ? `Discard Changes`
-          : `Discard changes`
+          ? `丢弃更改`
+          : `丢弃更改`
         : __DARWIN__
-        ? `Discard ${files.length} Selected Changes`
-        : `Discard ${files.length} selected changes`
+        ? `丢弃 ${files.length} 已选更改`
+        : `丢弃 ${files.length} 所选更改`
 
     return this.props.askForConfirmationOnDiscardChanges ? `${label}…` : label
   }
@@ -580,16 +580,14 @@ export class FilterChangesList extends React.Component<
       this.props.conflictState !== null ||
       hasConflictedFiles(this.props.workingDirectory)
 
-    const stashAllChangesLabel = __DARWIN__
-      ? 'Stash All Changes'
-      : 'Stash all changes'
+    const stashAllChangesLabel = __DARWIN__ ? '贮藏所有更改' : '贮藏所有更改'
     const confirmStashAllChangesLabel = __DARWIN__
-      ? 'Stash All Changes…'
-      : 'Stash all changes…'
+      ? '贮藏所有更改…'
+      : '贮藏所有更改…'
 
     const items: IMenuItem[] = [
       {
-        label: __DARWIN__ ? 'Discard All Changes…' : 'Discard all changes…',
+        label: __DARWIN__ ? '丢弃所有更改…' : '丢弃所有更改…',
         action: this.onDiscardAllChanges,
         enabled: hasLocalChanges,
       },
@@ -732,8 +730,8 @@ export class FilterChangesList extends React.Component<
       const enabled = Path.basename(path) !== GitIgnoreFileName
       items.push({
         label: __DARWIN__
-          ? 'Ignore File (Add to .gitignore)'
-          : 'Ignore file (add to .gitignore)',
+          ? '忽略文件（添加到 .gitignore）'
+          : '忽略文件（添加到 .gitignore）',
         action: () => this.props.onIgnoreFile(path),
         enabled,
       })
@@ -754,8 +752,8 @@ export class FilterChangesList extends React.Component<
 
         items.push({
           label: __DARWIN__
-            ? 'Ignore Folder (Add to .gitignore)'
-            : 'Ignore folder (add to .gitignore)',
+            ? '忽略文件夹（添加到 .gitignore）'
+            : '忽略文件夹（添加到 .gitignore）',
           submenu,
           enabled,
         })
@@ -763,8 +761,8 @@ export class FilterChangesList extends React.Component<
     } else if (paths.length > 1) {
       items.push({
         label: __DARWIN__
-          ? `Ignore ${paths.length} Selected Files (Add to .gitignore)`
-          : `Ignore ${paths.length} selected files (add to .gitignore)`,
+          ? `忽略 ${paths.length} 已选文件（添加到 .gitignore）`
+          : `忽略 ${paths.length} 已选文件（添加到 .gitignore）`,
         action: () => {
           // Filter out any .gitignores that happens to be selected, ignoring
           // those doesn't make sense.
@@ -783,8 +781,8 @@ export class FilterChangesList extends React.Component<
       .forEach(extension => {
         items.push({
           label: __DARWIN__
-            ? `Ignore All ${extension} Files (Add to .gitignore)`
-            : `Ignore all ${extension} files (add to .gitignore)`,
+            ? `忽略全部 ${extension} 文件（添加到 .gitignore）`
+            : `忽略全部 ${extension} 文件（添加到 .gitignore）`,
           action: () => this.props.onIgnorePattern(`*${extension}`),
         })
       })
@@ -793,17 +791,13 @@ export class FilterChangesList extends React.Component<
       items.push(
         { type: 'separator' },
         {
-          label: __DARWIN__
-            ? 'Include Selected Files'
-            : 'Include selected files',
+          label: __DARWIN__ ? '包含所选文件' : '包含所选文件',
           action: () => {
             selectedFiles.map(file => this.props.onIncludeChanged(file, true))
           },
         },
         {
-          label: __DARWIN__
-            ? 'Exclude Selected Files'
-            : 'Exclude selected files',
+          label: __DARWIN__ ? '排除所选文件' : '排除所选文件',
           action: () => {
             selectedFiles.map(file => this.props.onIncludeChanged(file, false))
           },
@@ -893,7 +887,7 @@ export class FilterChangesList extends React.Component<
     prepopulateCommitSummary: boolean
   ) {
     if (!prepopulateCommitSummary) {
-      return 'Summary (required)'
+      return '摘要（必填）'
     }
 
     const firstFile = files[0]
@@ -902,15 +896,15 @@ export class FilterChangesList extends React.Component<
     switch (firstFile.status.kind) {
       case AppFileStatusKind.New:
       case AppFileStatusKind.Untracked:
-        return `Create ${fileName}`
+        return `创建 ${fileName}`
       case AppFileStatusKind.Deleted:
-        return `Delete ${fileName}`
+        return `删除 ${fileName}`
       default:
         // TODO:
         // this doesn't feel like a great message for AppFileStatus.Copied or
         // AppFileStatus.Renamed but without more insight (and whether this
         // affects other parts of the flow) we can just default to this for now
-        return `Update ${fileName}`
+        return `更新 ${fileName}`
     }
   }
 
@@ -1252,7 +1246,7 @@ export class FilterChangesList extends React.Component<
         }
       >
         <Octicon className="stack-icon" symbol={StashIcon} />
-        <div className="text">Stashed Changes</div>
+        <div className="text">贮藏的更改</div>
         <Octicon symbol={octicons.chevronRight} />
       </button>
     )
@@ -1392,9 +1386,9 @@ export class FilterChangesList extends React.Component<
       rebaseConflictState !== null
 
     const checkAllLabel = `${
-      visibleFiles !== files.length ? `${formatNumber(visibleFiles)} of ` : ''
+      visibleFiles !== files.length ? `${formatNumber(visibleFiles)} 共 ` : ''
     }
-    ${formatNumber(files.length)} changed file${plural(files.length)}`
+    ${formatNumber(files.length)} 个已更改文件${plural(files.length)}`
 
     return (
       <div className="checkbox-container">
@@ -1434,7 +1428,7 @@ export class FilterChangesList extends React.Component<
         <TextBox
           ref={this.onTextBoxRef}
           displayClearButton={true}
-          placeholder={'Filter'}
+          placeholder={'筛选'}
           className="filter-list-filter-field"
           onValueChanged={this.onFilterTextChanged}
           onKeyDown={this.onFilterKeyDown}
@@ -1454,7 +1448,7 @@ export class FilterChangesList extends React.Component<
 
   private getListAriaLabel = () => {
     const { files } = this.props.workingDirectory
-    return `${formatNumber(files.length)} changed file${plural(files.length)}`
+    return `${formatNumber(files.length)} 个已更改文件${plural(files.length)}`
   }
 
   public render() {
@@ -1542,11 +1536,10 @@ export class FilterChangesList extends React.Component<
     return (
       <div className="hidden-changes-warning" id="hidden-changes-warning">
         <Octicon symbol={octicons.alert} />
-        <span className="sr-only">Warning:</span>
-        <span>Hidden changes will be committed. </span>
+        <span className="sr-only">警告：</span>
+        <span>隐藏更改将被提交。 </span>
         <LinkButton onClick={this.showFilesToBeCommitted}>
-          Adjust the filters to see all {formatNumber(filesSelected.length)}{' '}
-          changes
+          调整筛选条件以查看全部 {formatNumber(filesSelected.length)} 更改
         </LinkButton>
       </div>
     )
@@ -1569,7 +1562,7 @@ export class FilterChangesList extends React.Component<
       <div className="no-changes-filtered">
         <img src={BlankSlateImage} className="blankslate-image" alt="" />
 
-        <div className="title">No files match your current filters</div>
+        <div className="title">没有文件符合当前筛选条件</div>
 
         <div className="subtitle">
           {getNoResultsMessage(this.props.fileListFilter)}
@@ -1580,7 +1573,7 @@ export class FilterChangesList extends React.Component<
             className="clear-filters-button"
             onClick={this.onClearAllFilters}
           >
-            Clear filters
+            清除筛选器
           </Button>
         )}
       </div>

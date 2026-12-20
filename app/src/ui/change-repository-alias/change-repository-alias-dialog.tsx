@@ -33,34 +33,30 @@ export class ChangeRepositoryAlias extends React.Component<
     return (
       <Dialog
         id="change-repository-alias"
-        title={
-          __DARWIN__ ? `${verb} Repository Alias` : `${verb} repository alias`
-        }
+        title={__DARWIN__ ? `${verb} 仓库别名` : `${verb} 仓库别名`}
         ariaDescribedBy="change-repository-alias-description"
         onDismissed={this.props.onDismissed}
         onSubmit={this.changeAlias}
       >
         <DialogContent>
           <p id="change-repository-alias-description">
-            Choose a new alias for the repository "{nameOf(repository)}".{' '}
+            为仓库选择新别名 “”{nameOf(repository)}".{' '}
           </p>
           <p>
             <TextBox
-              ariaLabel="Alias"
+              ariaLabel="别名"
               value={this.state.newAlias}
               onValueChanged={this.onNameChanged}
             />
           </p>
           {repository.gitHubRepository !== null && (
-            <p className="description">
-              This will not affect the original repository name on GitHub.
-            </p>
+            <p className="description">这不会影响 GitHub 上原始仓库的名称。</p>
           )}
         </DialogContent>
 
         <DialogFooter>
           <OkCancelButtonGroup
-            okButtonText={__DARWIN__ ? `${verb} Alias` : `${verb} alias`}
+            okButtonText={__DARWIN__ ? `${verb} 别名：` : `${verb} 别名`}
             okButtonDisabled={this.state.newAlias.length === 0}
           />
         </DialogFooter>

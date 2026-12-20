@@ -195,7 +195,7 @@ export class Integrations extends React.Component<
 
     return (
       <Select
-        aria-label="External editor"
+        aria-label="外部编辑器"
         value={
           useCustomEditor
             ? CustomIntegrationValue
@@ -209,7 +209,7 @@ export class Integrations extends React.Component<
           </option>
         ))}
         <option key={CustomIntegrationValue} value={CustomIntegrationValue}>
-          {__DARWIN__ ? 'Configure Custom Editor…' : 'Configure custom editor…'}
+          {__DARWIN__ ? '配置自定义编辑器…' : '配置自定义编辑器…'}
         </option>
       </Select>
     )
@@ -225,9 +225,9 @@ export class Integrations extends React.Component<
       <Row>
         <div className="no-options-found">
           <span>
-            No other editors found.{' '}
+            未找到其他编辑器。{' '}
             <LinkButton uri={suggestedExternalEditor.url}>
-              Install {suggestedExternalEditor.name}?
+              安装 {suggestedExternalEditor.name}?
             </LinkButton>
           </span>
         </div>
@@ -288,7 +288,7 @@ export class Integrations extends React.Component<
           </option>
         ))}
         <option key={CustomIntegrationValue} value={CustomIntegrationValue}>
-          {__DARWIN__ ? 'Configure Custom Shell…' : 'Configure custom shell…'}
+          {__DARWIN__ ? '配置自定义 Shell…' : '配置自定义 Shell…'}
         </option>
       </Select>
     )
@@ -338,7 +338,7 @@ export class Integrations extends React.Component<
 
   private onChooseCopilotAppPath = async () => {
     const path = await showOpenDialog({
-      title: 'Choose GitHub Copilot',
+      title: '选择 GitHub Copilot',
       properties: __DARWIN__ ? ['openFile', 'openDirectory'] : ['openFile'],
       filters: [
         { name: 'GitHub Copilot', extensions: [__DARWIN__ ? 'app' : 'exe'] },
@@ -357,9 +357,9 @@ export class Integrations extends React.Component<
           <h2>GitHub Copilot</h2>
         </legend>
         <p>
-          Experience agent-driven development built natively on GitHub.{' '}
+          体验原生构建在 GitHub 上的智能体驱动开发。{' '}
           <LinkButton uri={copilotAppMarketingUrl}>
-            Learn more about GitHub Copilot
+            了解 GitHub Copilot
           </LinkButton>
           .
         </p>
@@ -367,7 +367,7 @@ export class Integrations extends React.Component<
           <div className="custom-integration-form-container">
             <div className="custom-integration-form-path-container">
               <TextBox
-                label="App location"
+                label="应用位置"
                 value={this.state.copilotAppPath}
                 placeholder={
                   __DARWIN__
@@ -381,7 +381,7 @@ export class Integrations extends React.Component<
                     : 'copilot-app-path-error'
                 }
               />
-              <Button onClick={this.onChooseCopilotAppPath}>Choose…</Button>
+              <Button onClick={this.onChooseCopilotAppPath}>选择…</Button>
             </div>
             {this.props.copilotAppPathError !== undefined && (
               <div className="custom-integration-form-error">
@@ -405,7 +405,7 @@ export class Integrations extends React.Component<
       <DialogContent>
         <fieldset>
           <legend>
-            <h2>{__DARWIN__ ? 'External Editor' : 'External editor'}</h2>
+            <h2>{__DARWIN__ ? '外部编辑器' : '外部编辑器'}</h2>
           </legend>
           <Row>{this.renderExternalEditor()}</Row>
           {this.state.useCustomEditor && this.renderCustomExternalEditor()}

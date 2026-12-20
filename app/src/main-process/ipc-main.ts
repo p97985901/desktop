@@ -55,9 +55,7 @@ function safeListener<E extends IpcMainEvent | IpcMainInvokeEvent, R>(
 ) {
   return (event: E, ...args: any) => {
     if (!isTrustedIPCSender(event.sender)) {
-      log.error(
-        `IPC message received from invalid sender: ${event.senderFrame?.url}`
-      )
+      log.error(`收到来自无效发送者的 IPC 消息： ${event.senderFrame?.url}`)
       return
     }
 

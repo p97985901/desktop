@@ -58,7 +58,7 @@ export async function findEditorOrDefault(
     const match = editors.find(p => p.editor === name) || null
     if (!match) {
       const menuItemName = __DARWIN__ ? 'Settings' : 'Options'
-      const message = `The editor '${name}' could not be found. Please open ${menuItemName} and choose an available editor.`
+      const message = `编辑器 ‘’${name}’无法找到。请打开 ${menuItemName} ，并选择一个可用的编辑器。`
 
       throw new ExternalEditorError(message, { openPreferences: true })
     }

@@ -133,7 +133,7 @@ export class CopilotPreferences extends React.Component<ICopilotPreferencesProps
     return (
       <div className="copilot-tab-footer">
         <LinkButton uri="https://gh.io/disable-copilot-in-github-desktop">
-          How to disable Copilot in GitHub Desktop
+          如何在 GitHub Desktop 中禁用 Copilot
         </LinkButton>
       </div>
     )
@@ -246,23 +246,23 @@ export class CopilotPreferences extends React.Component<ICopilotPreferencesProps
     switch (accessState) {
       case 'signed-out':
         return this.renderAccessCallToAction(
-          'Sign in to an account with a Copilot license to configure Copilot settings.',
+          '登录具有 Copilot 许可证的帐户以配置 Copilot 设置。',
           'Sign In',
           this.props.onSignIn,
           DialogPreferredFocusClassName
         )
       case 'checking':
-        return <p>Checking Copilot access…</p>
+        return <p>正在检查 Copilot 访问权限…</p>
       case 'no-license':
         return this.renderAccessCallToAction(
-          'Copilot features in GitHub Desktop require a GitHub Copilot license.',
-          'View Copilot plans',
+          'Copilot 在 GitHub Desktop 中的功能需要 GitHub Copilot 许可证。',
+          '查看 Copilot 方案',
           this.props.onOpenCopilotPlans
         )
       case 'desktop-disabled':
         return this.renderAccessCallToAction(
-          'A Copilot license is available for your account, but "Copilot in GitHub Desktop" is disabled in your Copilot feature settings.',
-          'Open Copilot feature settings',
+          '您的帐户有可用的 Copilot 许可证，但“GitHub Desktop 中的 Copilot”已在您的 Copilot 功能设置中禁用。',
+          '打开 Copilot 功能设置',
           this.props.onOpenCopilotFeatureSettings
         )
     }

@@ -68,7 +68,7 @@ export class CreateForkDialog extends React.Component<
         })
       }
     } catch (e) {
-      log.error(`Fork creation through API failed (${e})`)
+      log.error(`通过 API 创建派生仓库失败（${e})`)
       sendNonFatalException('forkCreation', e)
       this.setState({ error: e, loading: false })
     }
@@ -77,7 +77,7 @@ export class CreateForkDialog extends React.Component<
   public render() {
     return (
       <Dialog
-        title="Do you want to fork this repository?"
+        title="要派生此仓库吗？"
         onDismissed={this.props.onDismissed}
         onSubmit={this.state.error ? undefined : this.onSubmit}
         dismissDisabled={this.state.loading}
@@ -112,24 +112,22 @@ function renderCreateForkDialogContent(
     <>
       <DialogContent>
         <p>
-          {`It looks like you don’t have write access to `}
+          {`您似乎没有以下仓库的写入权限： `}
           <strong>{repository.gitHubRepository.fullName}</strong>
-          {`. If you should, please check with a repository administrator.`}
+          {`。如果应该有权限，请向仓库管理员确认。`}
         </p>
         <p>
-          {` Do you want to create a fork of this repository at `}
+          {` 要在 以下位置创建此仓库的派生仓库吗： `}
           <strong>
             {`${account.login}/${repository.gitHubRepository.name}`}
           </strong>
-          {` to continue?`}
+          {` 以继续？`}
         </p>
       </DialogContent>
       <DialogFooter>
         <OkCancelButtonGroup
           destructive={true}
-          okButtonText={
-            __DARWIN__ ? 'Fork This Repository' : 'Fork this repository'
-          }
+          okButtonText={__DARWIN__ ? '派生此仓库' : '派生此仓库'}
           okButtonDisabled={loading}
           cancelButtonDisabled={loading}
         />
@@ -147,9 +145,9 @@ function renderCreateForkDialogError(
   const suggestion =
     repository.gitHubRepository.htmlURL !== null ? (
       <>
-        {`You can try `}
+        {`您可以尝试 `}
         <LinkButton uri={repository.gitHubRepository.htmlURL}>
-          creating the fork manually on GitHub
+          在 GitHub 上手动创建派生仓库
         </LinkButton>
         .
       </>
@@ -158,15 +156,15 @@ function renderCreateForkDialogError(
     <>
       <DialogContent>
         <div>
-          {`Creating your fork `}
+          {`正在创建您的派生仓库 `}
           <strong>
             {`${account.login}/${repository.gitHubRepository.name}`}
           </strong>
-          {` failed. `}
+          {` 失败。 `}
           {suggestion}
         </div>
         <details>
-          <summary>Error details</summary>
+          <summary>错误详情</summary>
           <pre className="error">{error.message}</pre>
         </details>
       </DialogContent>

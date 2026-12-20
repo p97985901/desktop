@@ -110,11 +110,11 @@ export async function getFileContents(
 ): Promise<IFileContents> {
   const [oldContents, newContents] = await Promise.all([
     getOldFileContent(repo, file).catch(e => {
-      log.error('Could not load old contents for syntax highlighting', e)
+      log.error('无法加载语法高亮的旧内容', e)
       return null
     }),
     getNewFileContent(repo, file).catch(e => {
-      log.error('Could not load new contents for syntax highlighting', e)
+      log.error('无法加载语法高亮的新内容', e)
       return null
     }),
   ])
@@ -198,7 +198,7 @@ export async function highlightContents(
           tabSize,
           lineFilters.oldLineFilter
         ).catch(e => {
-          log.error('Highlighter worked failed for old contents', e)
+          log.error('旧内容语法高亮失败', e)
           return {}
         }),
     newContents === null
@@ -210,7 +210,7 @@ export async function highlightContents(
           tabSize,
           lineFilters.newLineFilter
         ).catch(e => {
-          log.error('Highlighter worked failed for new contents', e)
+          log.error('新内容语法高亮失败', e)
           return {}
         }),
   ])

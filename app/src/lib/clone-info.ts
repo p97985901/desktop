@@ -55,7 +55,7 @@ export async function resolveURLCloneInfo(
     }
     const { owner, name } = identifier
     return lookup(account, owner, name, undefined).catch(err => {
-      log.error(`Failed to look up repository clone info for '${url}'`, err)
+      log.error(`查找仓库克隆信息失败，仓库为 ‘’${url}'`, err)
       return fallback
     })
   }
@@ -76,7 +76,7 @@ export async function resolveURLCloneInfo(
         return info
       }
     } catch (err) {
-      log.error(`Failed to look up repository clone info for '${url}'`, err)
+      log.error(`查找仓库克隆信息失败，仓库为 ‘’${url}'`, err)
       return fallback
     }
   }

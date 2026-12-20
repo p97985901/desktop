@@ -95,9 +95,9 @@ export class RebaseChooseBranchDialog extends React.Component<
         : false
 
     return selectedBranchIsCurrentBranch
-      ? 'You are not able to rebase this branch onto itself.'
+      ? '不能将此分支变基到自身。'
       : !currentBranchIsBehindSelectedBranch
-      ? 'The current branch is already up to date with the selected branch.'
+      ? '当前分支与所选分支已是最新。'
       : undefined
   }
 
@@ -108,7 +108,7 @@ export class RebaseChooseBranchDialog extends React.Component<
     )
     return (
       <>
-        Rebase <strong>{truncatedName}</strong>
+        变基 <strong>{truncatedName}</strong>
       </>
     )
   }
@@ -148,11 +148,11 @@ export class RebaseChooseBranchDialog extends React.Component<
   }
 
   private renderLoadingRebaseMessage() {
-    return <>Checking for ability to rebase automatically…</>
+    return <>正在检查是否可自动变基…</>
   }
 
   private renderInvalidRebaseMessage() {
-    return <>Unable to start rebase. Check you have chosen a valid branch.</>
+    return <>无法开始变基。请检查是否已选择有效分支。</>
   }
 
   private renderCleanRebaseMessage(
@@ -166,9 +166,9 @@ export class RebaseChooseBranchDialog extends React.Component<
       const pluralized = commitsBehindCount === 1 ? 'commit' : 'commits'
       return (
         <>
-          This will fast-forward <strong>{currentBranch.name}</strong> by
+          这将快进 <strong>{currentBranch.name}</strong> 通过
           <strong>{` ${commitsBehindCount} ${pluralized}`}</strong>
-          {` to match `}
+          {` 以匹配 `}
           <strong>{baseBranch.name}</strong>
         </>
       )
@@ -179,10 +179,10 @@ export class RebaseChooseBranchDialog extends React.Component<
       const pluralized = commitsAheadCount === 1 ? 'commit' : 'commits'
       return (
         <>
-          This will update <strong>{currentBranch.name}</strong>
-          {` by applying its `}
+          这将更新 <strong>{currentBranch.name}</strong>
+          {` 通过应用其 `}
           <strong>{` ${commitsAheadCount} ${pluralized}`}</strong>
-          {` on top of `}
+          {` 在其之上 `}
           <strong>{baseBranch.name}</strong>
         </>
       )
@@ -194,7 +194,7 @@ export class RebaseChooseBranchDialog extends React.Component<
       <>
         <strong>{currentBranch.name}</strong>
         {` `}
-        is already up to date with <strong>{baseBranch.name}</strong>
+        与以下分支已是最新： <strong>{baseBranch.name}</strong>
       </>
     )
   }

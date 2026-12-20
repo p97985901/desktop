@@ -353,7 +353,7 @@ export class App extends React.Component<IAppProps, IAppState> {
     })
 
     updateStore.onError(error => {
-      log.error(`Error checking for updates`, error)
+      log.error(`检查更新出错`, error)
 
       this.props.dispatcher.postError(error)
     })
@@ -667,14 +667,14 @@ export class App extends React.Component<IAppProps, IAppState> {
 
     if (isWindowsAndNoLongerSupportedByElectron()) {
       log.error(
-        `Can't check for updates on Windows 8.1 or older. Next available update only supports Windows 10 and later`
+        `无法在 Windows 8.1 或更早版本上检查更新。下一次可用更新仅支持 Windows 10 及更高版本`
       )
       return
     }
 
     if (isMacOSAndNoLongerSupportedByElectron()) {
       log.error(
-        `Can't check for updates on macOS 12 or older. Next available update only supports macOS 13 and later`
+        `无法在 macOS 12 或更早版本上检查更新。下一次可用更新仅支持 macOS 13 及更高版本`
       )
       return
     }
@@ -1257,7 +1257,7 @@ export class App extends React.Component<IAppProps, IAppState> {
           t.kind === 'regular' ? t.topLevelWorkingDirectory : paths[0]
         )
         .catch(e => {
-          log.error('Could not determine repository type', e)
+          log.error('无法确定仓库类型', e)
           return paths[0]
         })
 
@@ -1537,7 +1537,7 @@ export class App extends React.Component<IAppProps, IAppState> {
   ) => {
     showCertificateTrustDialog(
       certificate,
-      'Could not securely connect to the server, because its certificate is not trusted. Attackers might be trying to steal your information.\n\nTo connect unsafely, which may put your data at risk, you can “Always trust” the certificate and try again.'
+      '无法安全连接到服务器，因为其证书不受信任。攻击者可能试图窃取您的信息。\n\n如需不安全地连接（可能危及您的数据），您可以“始终信任”该证书并重试。'
     )
   }
 
@@ -1635,9 +1635,7 @@ export class App extends React.Component<IAppProps, IAppState> {
       // Should not be possible... but if it does we want to know about it.
       sendNonFatalException(
         'PopupNoId',
-        new Error(
-          `Attempted to open a popup of type '${popup.type}' without an Id`
-        )
+        new Error(`尝试打开类型为 ‘’${popup.type}' without an Id`)
       )
       return null
     }
@@ -2724,9 +2722,7 @@ export class App extends React.Component<IAppProps, IAppState> {
           // This shouldn't happen..
           sendNonFatalException(
             'FailedToStartPullRequest',
-            new Error(
-              'Failed to start pull request because pull request state was null'
-            )
+            new Error('拉取请求状态为空，无法开始创建拉取请求')
           )
           return null
         }
@@ -2937,7 +2933,7 @@ export class App extends React.Component<IAppProps, IAppState> {
             onAccepted={onAccepted}
             onDismissed={onPopupDismissedFn}
           >
-            Review and edit the generated message carefully before use.
+            使用前请仔细查看并编辑生成的提交信息。
           </CopilotDisclaimer>
         )
       }
@@ -2948,12 +2944,9 @@ export class App extends React.Component<IAppProps, IAppState> {
             onAccepted={popup.onAccepted}
             onDismissed={onPopupDismissedFn}
           >
-            Copilot will plan your selected changes, and GitHub Desktop will
-            create one or more local commits with their generated messages.
-            Copilot will not edit your files. You can cancel before local
-            acceptance to undo commits created by this run. If Push after
-            committing is enabled, all local commits are kept once pushing
-            starts, even if the push fails.
+            Copilot 将规划您选中的更改，GitHub Desktop
+            将使用生成的提交信息创建一次或多次本地提交。Copilot
+            不会编辑您的文件。您可以在本地接受前取消，以撤销此次运行创建的提交。如果启用了“提交后推送”，一旦推送开始，所有本地提交都会保留，即使推送失败也是如此。
           </CopilotDisclaimer>
         )
       }
@@ -2970,8 +2963,7 @@ export class App extends React.Component<IAppProps, IAppState> {
             onAccepted={onAccepted}
             onDismissed={onPopupDismissedFn}
           >
-            Review the suggested resolutions carefully before applying them to
-            your files.
+            应用到文件前，请仔细查看建议的解决方案。
           </CopilotDisclaimer>
         )
       }
@@ -3597,10 +3589,10 @@ export class App extends React.Component<IAppProps, IAppState> {
       title = alias ?? repository.name
     } else if (this.state.repositories.length > 0) {
       icon = octicons.repo
-      title = __DARWIN__ ? 'Select a Repository' : 'Select a repository'
+      title = __DARWIN__ ? '选择仓库' : '选择仓库'
     } else {
       icon = octicons.repo
-      title = __DARWIN__ ? 'No Repositories' : 'No repositories'
+      title = __DARWIN__ ? '无仓库' : '无仓库'
     }
 
     const isOpen =
@@ -3631,7 +3623,7 @@ export class App extends React.Component<IAppProps, IAppState> {
       <ToolbarDropdown
         icon={icon}
         title={title}
-        description={__DARWIN__ ? 'Current Repository' : 'Current repository'}
+        description={__DARWIN__ ? '当前仓库' : '当前仓库'}
         tooltip={tooltip}
         foldoutStyle={foldoutStyle}
         onContextMenu={this.onRepositoryToolbarButtonContextMenu}
@@ -4260,9 +4252,7 @@ export class App extends React.Component<IAppProps, IAppState> {
     if (tip.kind === TipState.Valid) {
       currentBranch = tip.branch
     } else {
-      throw new Error(
-        'Tip is not in a valid state, which is required to start the cherry-pick flow'
-      )
+      throw new Error('提示（tip）状态无效，这是开始摘取流程所需的条件')
     }
 
     this.props.dispatcher.initializeMultiCommitOperation(
@@ -4380,5 +4370,5 @@ export class App extends React.Component<IAppProps, IAppState> {
 }
 
 function NoRepositorySelected() {
-  return <div className="panel blankslate">No repository selected</div>
+  return <div className="panel blankslate">未选择仓库</div>
 }

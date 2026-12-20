@@ -54,7 +54,7 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
         <div className="content">
           <div className="interstitial-header">
             <div className="text">
-              <h1>Submodule changes</h1>
+              <h1>子模块更改</h1>
             </div>
           </div>
           {this.renderSubmoduleInfo()}
@@ -84,7 +84,7 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
     return this.renderSubmoduleDiffItem(
       { octicon: octicons.info, className: 'info-icon' },
       <>
-        This is a submodule based on the repository{' '}
+        这是一个基于以下仓库的子模块：{' '}
         <LinkButton
           uri={`https://${repoIdentifier.hostname}/${repoIdentifier.owner}/${repoIdentifier.name}`}
         >
@@ -101,16 +101,14 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
     const { oldSHA, newSHA } = diff
 
     const verb = readOnly ? 'was' : 'has been'
-    const suffix = readOnly
-      ? ''
-      : ' This change can be committed to the parent repository.'
+    const suffix = readOnly ? '' : ' 此更改可提交到上级仓库。'
 
     if (oldSHA !== null && newSHA !== null) {
       return this.renderSubmoduleDiffItem(
         { octicon: octicons.diffModified, className: 'modified-icon' },
         <>
-          This submodule changed its commit from{' '}
-          {this.renderCommitSHA(oldSHA, 'previous')} to{' '}
+          此子模块的提交已从以下提交更改：{' '}
+          {this.renderCommitSHA(oldSHA, 'previous')} 到{' '}
           {this.renderCommitSHA(newSHA, 'new')}.{suffix}
         </>
       )
@@ -118,16 +116,16 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
       return this.renderSubmoduleDiffItem(
         { octicon: octicons.diffAdded, className: 'added-icon' },
         <>
-          This submodule {verb} added pointing at commit{' '}
-          {this.renderCommitSHA(newSHA)}.{suffix}
+          此子模块 {verb} 的添加，指向提交 {this.renderCommitSHA(newSHA)}.
+          {suffix}
         </>
       )
     } else if (oldSHA !== null && newSHA === null) {
       return this.renderSubmoduleDiffItem(
         { octicon: octicons.diffRemoved, className: 'removed-icon' },
         <>
-          This submodule {verb} removed while it was pointing at commit{' '}
-          {this.renderCommitSHA(oldSHA)}.{suffix}
+          此子模块 {verb} 的移除，当时指向提交 {this.renderCommitSHA(oldSHA)}.
+          {suffix}
         </>
       )
     }
@@ -142,7 +140,7 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
       <>
         <Ref>{shortenSHA(sha)}</Ref>
         <CopyButton
-          ariaLabel={`Copy the full${whichInfix} SHA`}
+          ariaLabel={`复制完整的${whichInfix} SHA`}
           copyContent={sha}
         />
       </>
@@ -158,7 +156,7 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
 
     const changes =
       diff.status.untrackedChanges && diff.status.modifiedChanges
-        ? 'modified and untracked'
+        ? '已修改且未跟踪'
         : diff.status.untrackedChanges
         ? 'untracked'
         : 'modified'
@@ -166,9 +164,8 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
     return this.renderSubmoduleDiffItem(
       { octicon: octicons.fileDiff, className: 'untracked-icon' },
       <>
-        This submodule has {changes} changes. Those changes must be committed
-        inside of the submodule before they can be part of the parent
-        repository.
+        此子模块有 {changes}{' '}
+        更改。这些更改必须在子模块内部提交，才能成为上级仓库的一部分。
       </>
     )
   }
@@ -196,9 +193,9 @@ export class SubmoduleDiff extends React.Component<ISubmoduleDiffProps> {
     return (
       <span>
         <SuggestedAction
-          title="Open this submodule on GitHub Desktop"
-          description="You can open this submodule on GitHub Desktop as a normal repository to manage and commit any changes in it."
-          buttonText={__DARWIN__ ? 'Open Repository' : 'Open repository'}
+          title="在 GitHub Desktop 中打开此子模块"
+          description="您可以像普通仓库一样在 GitHub Desktop 中打开此子模块，以管理并提交其中的更改。"
+          buttonText={__DARWIN__ ? '打开仓库' : '打开仓库'}
           type="primary"
           onClick={this.onOpenSubmoduleClick}
         />

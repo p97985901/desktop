@@ -267,10 +267,7 @@ async function readRebaseHead(repository: Repository): Promise<string | null> {
     const rebaseCurrentCommitOutput = await readFile(rebaseHead, 'utf8')
     return rebaseCurrentCommitOutput.trim()
   } catch (err) {
-    log.warn(
-      '[rebase] a problem was encountered reading .git/REBASE_HEAD, so it is unsafe to continue rebasing',
-      err
-    )
+    log.warn('[rebase] 读取 .git/REBASE_HEAD 时遇到问题，继续变基不安全', err)
     return null
   }
 }
@@ -380,9 +377,7 @@ export async function rebase(
       // BadRevision can be raised here if git rev-list is unable to resolve a
       // ref to a commit ID, so we need to signal to the caller that this rebase
       // is not possible to perform
-      log.warn(
-        'Unable to rebase these branches because one or both of the refs do not exist in the repository'
-      )
+      log.warn('无法变基这些分支，因为其中一个或两个引用在仓库中不存在')
       return RebaseResult.Error
     }
 
@@ -521,7 +516,7 @@ export async function continueRebase(
 
   if (trackedFilesAfter.length === 0) {
     log.warn(
-      `[rebase] no tracked changes to commit for ${rebaseCurrentCommit}, continuing rebase but skipping this commit`
+      `[rebase] 没有要提交的已跟踪更改： ${rebaseCurrentCommit}，继续变基但跳过此提交`
     )
 
     const result = await git(
@@ -593,7 +588,7 @@ export async function rebaseInteractive(
 
   if (progressCallback) {
     if (!commits) {
-      log.warn(`Unable to interactively rebase if no commits`)
+      log.warn(`没有提交时无法交互式变基`)
       return RebaseResult.Error
     }
 
@@ -625,7 +620,7 @@ export async function rebaseInteractive(
       ref,
     ],
     repository.path,
-    opts?.action ?? 'Interactive rebase',
+    opts?.action ?? '交互式变基',
     options
   )
 

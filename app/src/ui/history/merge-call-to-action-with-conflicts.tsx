@@ -191,7 +191,7 @@ export class MergeCallToActionWithConflicts extends React.Component<
         <DropdownSelectButton
           checkedOption={this.state.selectedOperation}
           options={getMergeOptions()}
-          dropdownAriaLabel="Merge options"
+          dropdownAriaLabel="合并选项"
           disabled={disabled}
           onCheckedOptionChange={this.onOperationChange}
           onSubmit={this.onOperationInvoked}
@@ -249,8 +249,7 @@ export class MergeCallToActionWithConflicts extends React.Component<
   private renderLoadingMessage() {
     return (
       <div className="merge-message merge-message-loading">
-        Checking for ability to {this.state.selectedOperation.toLowerCase()}{' '}
-        automatically…
+        正在检查是否能 {this.state.selectedOperation.toLowerCase()} 自动完成…
       </div>
     )
   }
@@ -265,10 +264,10 @@ export class MergeCallToActionWithConflicts extends React.Component<
     if (this.state.selectedOperation === MultiCommitOperationKind.Rebase) {
       return (
         <div className="merge-message">
-          This will update <strong>{currentBranch.name}</strong>
-          {` by applying its `}
+          这将更新 <strong>{currentBranch.name}</strong>
+          {` 通过应用其 `}
           <strong>{`${this.commitCount} ${pluralized}`}</strong>
-          {` on top of `}
+          {` 在其之上 `}
           <strong>{branch.name}</strong>
         </div>
       )
@@ -276,11 +275,11 @@ export class MergeCallToActionWithConflicts extends React.Component<
 
     return (
       <div className="merge-message">
-        This will merge
+        这将合并
         <strong>{` ${this.commitCount} ${pluralized}`}</strong>
-        {` from `}
+        {` 来自 `}
         <strong>{branch.name}</strong>
-        {` into `}
+        {` 合并到 `}
         <strong>{currentBranch.name}</strong>
       </div>
     )
@@ -290,16 +289,12 @@ export class MergeCallToActionWithConflicts extends React.Component<
     if (this.state.selectedOperation === MultiCommitOperationKind.Rebase) {
       return (
         <div className="merge-message">
-          Unable to start rebase. Check you have chosen a valid branch.
+          无法开始变基。请检查是否已选择有效分支。
         </div>
       )
     }
 
-    return (
-      <div className="merge-message">
-        Unable to merge unrelated histories in this repository
-      </div>
-    )
+    return <div className="merge-message">无法在此仓库合并无关的历史</div>
   }
 
   private renderConflictedMergeMessage(
@@ -310,11 +305,11 @@ export class MergeCallToActionWithConflicts extends React.Component<
     const pluralized = count === 1 ? 'file' : 'files'
     return (
       <div className="merge-message">
-        There will be
-        <strong>{` ${count} conflicted ${pluralized}`}</strong>
-        {` when merging `}
+        将会有
+        <strong>{` ${count} 冲突的 ${pluralized}`}</strong>
+        {` （合并时来自） `}
         <strong>{branch.name}</strong>
-        {` into `}
+        {` 合并到 `}
         <strong>{currentBranch.name}</strong>
       </div>
     )

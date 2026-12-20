@@ -13,14 +13,14 @@ export function SuccessfulMerge({
   const message =
     theirBranch !== undefined ? (
       <span>
-        {'Successfully merged '}
+        {'成功合并 '}
         <strong>{theirBranch}</strong>
-        {' into '}
+        {' 合并到 '}
         <strong>{ourBranch}</strong>
       </span>
     ) : (
       <span>
-        {'Successfully merged into '}
+        {'成功合并到 '}
         <strong>{ourBranch}</strong>
       </span>
     )

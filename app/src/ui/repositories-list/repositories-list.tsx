@@ -192,11 +192,11 @@ export class RepositoriesList extends React.Component<
     }
 
     return (
-      'The currently checked out branch is' +
-      (behind ? ` ${commitGrammar(behind)} behind ` : '') +
-      (behind && ahead ? 'and' : '') +
-      (ahead ? ` ${commitGrammar(ahead)} ahead of ` : '') +
-      'its tracked branch.'
+      '当前检出的分支' +
+      (behind ? ` ${commitGrammar(behind)} 落后于 ` : '') +
+      (behind && ahead ? '和' : '') +
+      (ahead ? ` ${commitGrammar(ahead)} 领先于 ` : '') +
+      '其跟踪分支。'
     )
   }
 
@@ -211,7 +211,7 @@ export class RepositoriesList extends React.Component<
     const aheadBehindTooltip = this.getAheadBehindTooltip(aheadBehind)
     const hasChanges = changedFilesCount > 0
     const uncommittedChangesTooltip = hasChanges
-      ? `There are uncommitted changes in this repository.`
+      ? `此仓库有未提交的更改。`
       : null
 
     const ahead = aheadBehind?.ahead ?? 0
@@ -220,12 +220,12 @@ export class RepositoriesList extends React.Component<
     return (
       <div className="repository-list-item-tooltip list-item-tooltip">
         <div>
-          <div className="label">Full Name: </div>
+          <div className="label">全名： </div>
           {realName}
           {alias && <> ({alias})</>}
         </div>
         <div>
-          <div className="label">Path: </div>
+          <div className="label">路径： </div>
           {repository.path}
         </div>
         {aheadBehindTooltip && (
@@ -266,11 +266,11 @@ export class RepositoriesList extends React.Component<
     if (kind === 'enterprise') {
       return group.host + qualifier
     } else if (kind === 'other') {
-      return 'Other' + qualifier
+      return '其他' + qualifier
     } else if (kind === 'dotcom') {
       return group.owner.login + qualifier
     } else if (kind === 'recent') {
-      return 'Recent'
+      return '最近'
     } else {
       assertNever(kind, `Unknown repository group kind ${kind}`)
     }
@@ -398,7 +398,7 @@ export class RepositoriesList extends React.Component<
         ariaExpanded={this.state.newRepositoryMenuExpanded}
         onKeyDown={this.onNewRepositoryButtonKeyDown}
       >
-        Add
+        添加
         <Octicon symbol={octicons.triangleDown} />
       </Button>
     )
@@ -416,21 +416,21 @@ export class RepositoriesList extends React.Component<
     return (
       <div className="no-items no-results-found">
         <img src={BlankSlateImage} className="blankslate-image" alt="" />
-        <div className="title">Sorry, I can't find that repository</div>
+        <div className="title">抱歉，找不到该仓库</div>
 
         <div className="protip">
-          ProTip! Press{' '}
+          小提示！按下{' '}
           <div className="kbd-shortcut">
             <KeyboardShortcut darwinKeys={['⌘', 'O']} keys={['Ctrl', 'O']} />
           </div>{' '}
-          to quickly add a local repository, and{' '}
+          可在应用内任何位置快速添加本地仓库，{' '}
           <div className="kbd-shortcut">
             <KeyboardShortcut
               darwinKeys={['⇧', '⌘', 'O']}
               keys={['Ctrl', 'Shift', 'O']}
             />
           </div>{' '}
-          to clone from anywhere within the app
+          可在应用内任何位置克隆
         </div>
       </div>
     )
@@ -439,17 +439,15 @@ export class RepositoriesList extends React.Component<
   private onNewRepositoryButtonClick = () => {
     const items: IMenuItem[] = [
       {
-        label: __DARWIN__ ? 'Clone Repository…' : 'Clone repository…',
+        label: __DARWIN__ ? '克隆仓库…' : '克隆仓库…',
         action: this.onCloneRepository,
       },
       {
-        label: __DARWIN__ ? 'Create New Repository…' : 'Create new repository…',
+        label: __DARWIN__ ? '创建新仓库…' : '创建新仓库…',
         action: this.onCreateNewRepository,
       },
       {
-        label: __DARWIN__
-          ? 'Add Existing Repository…'
-          : 'Add existing repository…',
+        label: __DARWIN__ ? '添加现有仓库…' : '添加现有仓库…',
         action: this.onAddExistingRepository,
       },
     ]

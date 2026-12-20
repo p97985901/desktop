@@ -44,23 +44,20 @@ export class ConfirmAccountSignOut extends React.Component<
     return (
       <Dialog
         id="confirm-account-sign-out"
-        title={`Sign out of @${account.login}?`}
+        title={`退出以下帐户：${account.login}?`}
         onSubmit={this.onSubmit}
         onDismissed={this.onDismissed}
       >
         <DialogContent>
           <p>
-            {repositoryCount}{' '}
-            {repositoryCount === 1 ? 'repository is' : 'repositories are'}{' '}
-            assigned to @{account.login} on {account.friendlyEndpoint}.
+            {repositoryCount} {repositoryCount === 1 ? '个仓库已' : '个仓库已'}{' '}
+            已分配给 @{account.login} 在 {account.friendlyEndpoint}.
           </p>
           <p>
-            Keep these assignments to use this account when you sign in again,
-            or clear them to choose an account the next time you use these
-            repositories.
+            保留这些分配，下次登录时使用此帐户；或清除分配，下次使用这些仓库时重新选择帐户。
           </p>
           <Checkbox
-            label="Clear repository account assignments"
+            label="清除仓库帐户分配"
             value={
               this.state.clearAssignments ? CheckboxValue.On : CheckboxValue.Off
             }
@@ -68,7 +65,7 @@ export class ConfirmAccountSignOut extends React.Component<
           />
         </DialogContent>
         <DialogFooter>
-          <OkCancelButtonGroup okButtonText="Sign out" />
+          <OkCancelButtonGroup okButtonText="退出登录" />
         </DialogFooter>
       </Dialog>
     )

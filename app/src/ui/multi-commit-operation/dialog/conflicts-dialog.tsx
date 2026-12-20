@@ -134,7 +134,7 @@ export class ConflictsDialog extends React.Component<
     } catch (e) {
       this.setState({ isCommitting: false })
       const error = e instanceof Error ? e : new Error(String(e))
-      log.error('ConflictsDialog: onSubmit failed', error)
+      log.error('ConflictsDialog：提交失败', error)
       sendNonFatalException('multiCommitOperation', error)
     }
   }
@@ -150,7 +150,7 @@ export class ConflictsDialog extends React.Component<
       await this.props.onAbort()
     } catch (e) {
       const error = e instanceof Error ? e : new Error(String(e))
-      log.error('ConflictsDialog: onAbort failed', error)
+      log.error('ConflictsDialog：中止失败', error)
       sendNonFatalException('multiCommitOperation', error)
     } finally {
       this.setState({ isAborting: false })
@@ -241,19 +241,17 @@ export class ConflictsDialog extends React.Component<
     }
 
     if (countResolved === 0) {
-      return <DialogSuccess>All resolutions have been undone.</DialogSuccess>
+      return <DialogSuccess>所有解决方案均已撤销。</DialogSuccess>
     }
 
     if (conflictedFilesCount === 0) {
-      return (
-        <DialogSuccess>All conflicted files have been resolved. </DialogSuccess>
-      )
+      return <DialogSuccess>所有冲突文件均已解决。 </DialogSuccess>
     }
 
-    const conflictPluralized = countResolved === 1 ? 'file has' : 'files have'
+    const conflictPluralized = countResolved === 1 ? 'file has' : '个文件已'
     return (
       <DialogSuccess>
-        {countResolved} conflicted {conflictPluralized} been resolved.
+        {countResolved} 冲突 {conflictPluralized} 已解决。
       </DialogSuccess>
     )
   }
@@ -288,12 +286,12 @@ export class ConflictsDialog extends React.Component<
         disabled={this.state.isAborting}
         tooltip={
           this.state.isAborting
-            ? 'Cannot resolve while operation is being aborted'
-            : 'Use Copilot to suggest resolutions for conflicted files'
+            ? '中止期间无法解决冲突'
+            : '使用 Copilot 为冲突文件建议解决方案'
         }
       >
         <Octicon symbol={octicons.copilot} />
-        {' Resolve with Copilot'}
+        {' 使用 Copilot 解决'}
       </Button>
     )
 
@@ -303,7 +301,7 @@ export class ConflictsDialog extends React.Component<
 
     return (
       <div className="copilot-resolve-button-with-call-out">
-        <span className="call-to-action-bubble">New</span>
+        <span className="call-to-action-bubble">新建</span>
         {button}
       </div>
     )
@@ -355,9 +353,7 @@ export class ConflictsDialog extends React.Component<
     )
 
     const tooltipString =
-      conflictedFiles.length > 0
-        ? 'Resolve all changes before continuing'
-        : undefined
+      conflictedFiles.length > 0 ? '继续前请解决所有更改' : undefined
 
     return (
       <Dialog

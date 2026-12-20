@@ -35,7 +35,7 @@ function compileShader(
   gl.compileShader(shader)
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
     const errLog = gl.getShaderInfoLog(shader)
-    throw new Error('Error compiling shader:\n' + errLog)
+    throw new Error('编译着色器时出错： ' + errLog)
   }
   return shader
 }
@@ -54,7 +54,7 @@ function linkProgram(
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     const errLog = gl.getProgramInfoLog(program)
-    throw new Error('Error linking program: ' + errLog)
+    throw new Error('链接程序时出错： ' + errLog)
   }
   return program
 }
@@ -66,12 +66,12 @@ function compileProgram(
 ) {
   const vertShader = compileShader(gl, gl.VERTEX_SHADER, vertSource)
   if (!vertShader) {
-    throw new Error('Failed to compile vertex shader')
+    throw new Error('编译顶点着色器失败')
   }
 
   const fragShader = compileShader(gl, gl.FRAGMENT_SHADER, fragSource)
   if (!fragShader) {
-    throw new Error('Failed to compile fragment shader')
+    throw new Error('编译片段着色器失败')
   }
 
   const program = linkProgram(gl, vertShader, fragShader)
@@ -93,7 +93,7 @@ function createBuffer(gl: WebGL2RenderingContext, data: Float32Array) {
 function createVertexArray(gl: WebGL2RenderingContext, buffer: WebGLBuffer) {
   const handle = gl.createVertexArray()
   if (!handle) {
-    throw new Error('Failed to create WebGLVertexArrayObject')
+    throw new Error('创建 WebGLVertexArrayObject 失败')
   }
 
   // Bind (setup) vertex array and buffer
@@ -116,7 +116,7 @@ function createVertexArray(gl: WebGL2RenderingContext, buffer: WebGLBuffer) {
 function triangle(gl: WebGL2RenderingContext) {
   const buffer = createBuffer(gl, new Float32Array([-1, -1, -1, 4, 4, -1]))
   if (!buffer) {
-    throw new Error('Failed to create WebGLBuffer')
+    throw new Error('创建 WebGLBuffer 失败')
   }
 
   // Bind (setup) vertex array and buffer
@@ -141,7 +141,7 @@ function getFormat(ext: WEBGL_compressed_texture_s3tc, ddsFormat: string) {
     case 'dxt5':
       return ext.COMPRESSED_RGBA_S3TC_DXT5_EXT
     default:
-      throw new Error('Unsupported format ' + ddsFormat)
+      throw new Error('不支持的格式 ' + ddsFormat)
   }
 }
 
@@ -156,7 +156,7 @@ function drawToCanvas(
   canvas.height = height
   const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true })
   if (!gl) {
-    throw new Error('Failed to get webgl2 context')
+    throw new Error('获取 webgl2 上下文失败')
   }
 
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
@@ -164,7 +164,7 @@ function drawToCanvas(
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
   const ext = gl.getExtension('WEBGL_compressed_texture_s3tc')
   if (!ext) {
-    throw new Error('Failed to get WEBGL_compressed_texture_s3tc extension')
+    throw new Error('获取 WEBGL_compressed_texture_s3tc 扩展失败')
   }
 
   const internalFormat = getFormat(ext, format)

@@ -76,7 +76,7 @@ export class PullRequestComment extends React.Component<
         pullRequest={pullRequest}
         emoji={emoji}
         eventDate={new Date(comment.created_at)}
-        eventVerb="commented on"
+        eventVerb="在以下内容中发表评论："
         eventIconSymbol={icon.symbol}
         eventIconClass={icon.className}
         externalURL={comment.html_url}
@@ -99,8 +99,8 @@ export class PullRequestComment extends React.Component<
 
     if (shouldChangeRepository) {
       okButtonTitle = __DARWIN__
-        ? 'Switch to Repository and Pull Request'
-        : 'Switch to repository and pull request'
+        ? '切换到仓库和拉取请求'
+        : '切换到仓库和拉取请求'
     } else if (shouldCheckoutBranch) {
       okButtonTitle = __DARWIN__
         ? 'Switch to Pull Request'
@@ -110,7 +110,7 @@ export class PullRequestComment extends React.Component<
     const okCancelButtonGroup = (
       <OkCancelButtonGroup
         onCancelButtonClick={this.props.onDismissed}
-        cancelButtonText="Dismiss"
+        cancelButtonText="忽略"
         // If there is nothing special about the OK button, just hide the cancel
         // button, since they will both just dismiss the dialog.
         cancelButtonVisible={okButtonTitle !== undefined}
@@ -120,7 +120,7 @@ export class PullRequestComment extends React.Component<
       />
     )
 
-    const openInBrowserText = __DARWIN__ ? 'Open in Browser' : 'Open in browser'
+    const openInBrowserText = __DARWIN__ ? '在浏览器中打开' : '在浏览器中打开'
 
     return (
       <Row>

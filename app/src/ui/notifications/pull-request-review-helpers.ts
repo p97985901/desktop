@@ -11,11 +11,11 @@ export function getVerbForPullRequestReview(
 ) {
   switch (review.state) {
     case 'APPROVED':
-      return 'approved'
+      return '已批准'
     case 'CHANGES_REQUESTED':
-      return 'requested changes on'
+      return '已要求对以下内容做出更改：'
     case 'COMMENTED':
-      return 'reviewed'
+      return '已审查'
   }
 }
 

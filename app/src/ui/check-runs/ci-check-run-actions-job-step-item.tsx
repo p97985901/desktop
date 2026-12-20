@@ -77,8 +77,8 @@ export class CICheckRunActionsJobStepListItem extends React.PureComponent<ICIChe
           role="link"
           className="view-check-externally"
           onClick={this.onViewJobStepExternally}
-          tooltip={`View ${step.name} on GitHub`}
-          ariaLabel={`View ${step.name} on GitHub`}
+          tooltip={`查看 ${step.name} 在 GitHub 上`}
+          ariaLabel={`查看 ${step.name} 在 GitHub 上`}
         >
           <Octicon symbol={octicons.linkExternal} />
         </Button>

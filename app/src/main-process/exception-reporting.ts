@@ -112,6 +112,6 @@ export async function reportError(
     })
     log.info('Error report submitted')
   } catch {
-    log.error('Failed submitting error report', error)
+    log.error('提交错误报告失败', error)
   }
 }

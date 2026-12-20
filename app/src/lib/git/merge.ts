@@ -90,7 +90,7 @@ export async function merge(
     : MergeResult.Success
 }
 
-const noopMergeMessage = 'Already up to date.\n'
+const noopMergeMessage = '已是最新。 '
 
 /**
  * Find the base commit between two commit-ish identifiers

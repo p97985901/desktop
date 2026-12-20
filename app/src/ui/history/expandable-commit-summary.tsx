@@ -125,7 +125,7 @@ function createState(
 
 function getCommitSummary(selectedCommits: ReadonlyArray<Commit>) {
   return selectedCommits[0].summary.length === 0
-    ? 'Empty commit message'
+    ? '空提交信息'
     : selectedCommits[0].summary
 }
 
@@ -220,12 +220,10 @@ export class ExpandableCommitSummary extends React.Component<
       <Button
         onClick={isExpanded ? this.onCollapse : this.onExpand}
         className="expander"
-        tooltip={isExpanded ? 'Collapse' : 'Expand'}
+        tooltip={isExpanded ? '收起' : '展开'}
         applyTooltipAriaDescribedBy={false}
         ariaExpanded={isExpanded}
-        ariaLabel={
-          isExpanded ? 'Collapse commit details' : 'Expand commit details'
-        }
+        ariaLabel={isExpanded ? '收起提交详情' : '展开提交详情'}
         ariaControls="expandable-commit-summary"
       >
         <Octicon symbol={isExpanded ? octicons.fold : octicons.unfold} />
@@ -369,16 +367,16 @@ export class ExpandableCommitSummary extends React.Component<
           onMouseOver={this.onHighlightShasNotInDiff}
           onMouseOut={this.onRemoveHighlightOfShas}
         >
-          {excludedCommitsCount} unreachable {commitsPluralized}
+          {excludedCommitsCount} 不可达 {commitsPluralized}
         </LinkButton>{' '}
-        not included.
+        未包含。
       </div>
     )
   }
 
   private renderExpandedAuthor(user: IAvatarUser): string | JSX.Element {
     if (!user) {
-      return 'Unknown user'
+      return '未知用户'
     }
 
     if (user.name) {
@@ -443,7 +441,7 @@ export class ExpandableCommitSummary extends React.Component<
       <div className="ecs-meta-item commit-ref">
         <Octicon symbol={octicons.gitCommit} />
         <div className="ref selectable">{isExpanded ? sha : shortSha}</div>
-        <CopyButton ariaLabel="Copy the full SHA" copyContent={sha} />
+        <CopyButton ariaLabel="复制完整的 SHA" copyContent={sha} />
       </div>
     )
   }
@@ -472,7 +470,7 @@ export class ExpandableCommitSummary extends React.Component<
 
     return (
       <>
-        Showing changes from{' '}
+        显示以下提交的更改：{' '}
         {commitsNotInDiff > 0 ? (
           <LinkButton
             className="commits-in-diff"
@@ -553,14 +551,10 @@ export class ExpandableCommitSummary extends React.Component<
       <div className="ecs-meta-item lines-added-deleted">
         {isExpanded ? <Octicon symbol={octicons.diff} /> : null}
         <div className="lines-added">
-          {!isExpanded ? <>+{linesAdded}</> : <>{linesAdded} added lines</>}
+          {!isExpanded ? <>+{linesAdded}</> : <>{linesAdded} 新增行</>}
         </div>
         <div className="lines-deleted">
-          {!isExpanded ? (
-            <>-{linesDeleted}</>
-          ) : (
-            <>{linesDeleted} removed lines</>
-          )}
+          {!isExpanded ? <>-{linesDeleted}</> : <>{linesDeleted} 删除行</>}
         </div>
       </div>
     )

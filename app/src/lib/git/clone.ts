@@ -195,8 +195,7 @@ export async function clone(
 
   if (isClonePathSensitive(path)) {
     throw new Error(
-      `The clone destination "${path}" targets a sensitive system location. ` +
-        'Cloning into this directory is not allowed.'
+      `克隆目标 "${path}" 指向敏感的系统位置。 ` + '不允许克隆到此目录。'
     )
   }
 
@@ -250,7 +249,7 @@ async function cloneCore(
   if (progressCallback) {
     args.push('--progress')
 
-    const title = `Cloning into ${path}`
+    const title = `正在克隆到 ${path}`
     const kind = 'clone'
 
     opts = await executionOptionsWithProgress(

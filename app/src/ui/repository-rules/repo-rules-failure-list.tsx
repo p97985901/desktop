@@ -30,9 +30,9 @@ export class RepoRulesMetadataFailureList extends React.Component<IRepoRulesMeta
     const totalFails = failures.failed.length + failures.bypassed.length
     let endText: string
     if (failures.status === 'bypass') {
-      endText = `, but you can bypass ${
+      endText = `，但您可绕过 ${
         totalFails === 1 ? 'it' : 'them'
-      }. Proceed with caution!`
+      }。操作时请谨慎！`
     } else {
       endText = '.'
     }
@@ -40,14 +40,14 @@ export class RepoRulesMetadataFailureList extends React.Component<IRepoRulesMeta
     return (
       <div className="repo-rules-failure-list-component">
         <p>
-          {leadingText} fails {totalFails} rule{totalFails > 1 ? 's' : ''}
+          {leadingText} 失败 {totalFails} 条规则{totalFails > 1 ? 's' : ''}
           {endText}{' '}
           <RepoRulesetsForBranchLink repository={repository} branch={branch}>
-            View all rulesets for this branch.
+            查看此分支的所有规则集。
           </RepoRulesetsForBranchLink>
         </p>
-        {this.renderRuleFailureList(failures.failed, 'Failed')}
-        {this.renderRuleFailureList(failures.bypassed, 'Bypassed')}
+        {this.renderRuleFailureList(failures.failed, '失败')}
+        {this.renderRuleFailureList(failures.bypassed, '已绕过')}
       </div>
     )
   }
@@ -59,7 +59,7 @@ export class RepoRulesMetadataFailureList extends React.Component<IRepoRulesMeta
     if (failures.length === 0) {
       return null
     }
-    const rulesText = __DARWIN__ ? 'Rules' : 'rules'
+    const rulesText = __DARWIN__ ? '规则' : '条规则'
     const labelId = `repo-rule-list-label-${label.toLowerCase()}`
     return (
       <div className="repo-rule-list">

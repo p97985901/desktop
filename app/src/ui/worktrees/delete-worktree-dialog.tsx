@@ -46,11 +46,11 @@ export class DeleteWorktreeDialog extends React.Component<
 
     const title = isMissing
       ? __DARWIN__
-        ? 'Remove Missing Worktree'
-        : 'Remove missing worktree'
+        ? '移除缺失的工作树'
+        : '移除缺失的工作树'
       : __DARWIN__
-      ? 'Delete Worktree'
-      : 'Delete worktree'
+      ? '删除工作树'
+      : '删除工作树'
 
     return (
       <Dialog
@@ -68,18 +68,17 @@ export class DeleteWorktreeDialog extends React.Component<
           <p id="delete-worktree-confirmation">
             {isMissing ? (
               <>
-                The folder for the worktree <Ref>{name}</Ref> no longer exists.
-                Remove it from this repository?
+                工作树文件夹 <Ref>{name}</Ref> 已不再存在。要从此仓库中移除吗？
               </>
             ) : (
               <>
-                Are you sure you want to delete the worktree <Ref>{name}</Ref>?
+                确定要删除工作树吗 <Ref>{name}</Ref>?
               </>
             )}
           </p>
           {!isMissing && (
             <Checkbox
-              label="Do not show this message again"
+              label="不再显示此消息"
               value={
                 this.state.confirmWorktreeRemoval
                   ? CheckboxValue.Off
@@ -92,7 +91,7 @@ export class DeleteWorktreeDialog extends React.Component<
         <DialogFooter>
           <OkCancelButtonGroup
             destructive={true}
-            okButtonText={isMissing ? 'Remove' : 'Delete'}
+            okButtonText={isMissing ? '移除' : '删除'}
           />
         </DialogFooter>
       </Dialog>

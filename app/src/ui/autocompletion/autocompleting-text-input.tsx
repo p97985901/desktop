@@ -587,8 +587,8 @@ export abstract class AutocompletingTextInput<
 
     const suggestionsMessage =
       autoCompleteItems.length === 1
-        ? '1 suggestion'
-        : `${autoCompleteItems.length} suggestions`
+        ? '1 条建议'
+        : `${autoCompleteItems.length} 条建议`
 
     return (
       <div className={className}>
@@ -765,7 +765,7 @@ export abstract class AutocompletingTextInput<
       const regex = new RegExp(provider.getRegExp())
       if (!regex.global) {
         fatalError(
-          `The regex (${regex}) returned from ${provider} isn't global, but it should be!`
+          `正则表达式（${regex})（返回自 ${provider} 不是全局的，但应该是！`
         )
       }
 

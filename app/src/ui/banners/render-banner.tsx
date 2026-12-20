@@ -128,7 +128,7 @@ export function renderBanner(
           timeout={5000}
           onDismissed={onDismissed}
         >
-          Squash of {banner.commitsCount} {pluralized} undone.
+          压缩 {banner.commitsCount} {pluralized} 已撤销。
         </SuccessBanner>
       )
     }
@@ -143,7 +143,7 @@ export function renderBanner(
           onUndo={banner.onUndo}
         >
           <span>
-            Successfully reordered {banner.count} {pluralized}.
+            成功重新排序 {banner.count} {pluralized}.
           </span>
         </SuccessBanner>
       )
@@ -156,7 +156,7 @@ export function renderBanner(
           timeout={5000}
           onDismissed={onDismissed}
         >
-          Reorder of {banner.commitsCount} {pluralized} undone.
+          重新排序 {banner.commitsCount} {pluralized} 已撤销。
         </SuccessBanner>
       )
     }
